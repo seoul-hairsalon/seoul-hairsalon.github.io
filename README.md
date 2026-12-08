@@ -2,15 +2,15 @@
 
 English one-page site for stylist **Eunju**, a Seoul hair salon in Myeongdong (RE.LABEL Hair, 6F above Ediya Coffee, 7 Myeongdong 8ga-gil), published with GitHub Pages.
 
-- **https://skymicky1-wq.github.io/**
-- **https://skymicky1-wq.github.io/seoul-hair-salon-in-myeongdong/** (same page at the keyword path)
+- **https://seoul-hairsalon.github.io/**
+- **https://seoul-hairsalon.github.io/in-myeongdong/** (same page at the keyword path)
 
 ## What's here
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole site — hero, stylist, Korean head spa, reels, official price list, booking form, map & directions, FAQ. |
-| `seoul-hair-salon-in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (canonical + OG URL differ). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
+| `in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (canonical + OG URL differ). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
 | `images/directions-map.jpg` | Walk-in directions graphic (Exit 6 → Nature Republic → LIFEWORK COFFEE → 6F above EDIYA COFFEE). |
 | `videos/reels_blonde_eunju_ig.mp4` | Blonde transformation reel (autoplay, muted, loop, controls). |
 | `videos/reels_before_after_v4.mp4` | Before & after reel. |

@@ -3,39 +3,39 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://skymicky1-wq.github.io/</loc>
+    <loc>https://seoul-hairsalon.github.io/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://skymicky1-wq.github.io/assets/poster_blonde.jpg</image:loc>
+      <image:loc>https://seoul-hairsalon.github.io/assets/poster_blonde.jpg</image:loc>
       <image:title>Blonde transformation — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://skymicky1-wq.github.io/assets/poster_before_after.jpg</image:loc>
+      <image:loc>https://seoul-hairsalon.github.io/assets/poster_before_after.jpg</image:loc>
       <image:title>Before and after — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://skymicky1-wq.github.io/images/directions-map.jpg</image:loc>
+      <image:loc>https://seoul-hairsalon.github.io/images/directions-map.jpg</image:loc>
       <image:title>Directions from Myeongdong Station Exit 6 to the salon</image:title>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://skymicky1-wq.github.io/assets/poster_blonde.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/poster_blonde.jpg</video:thumbnail_loc>
       <video:title>Blonde colour and tone in Myeongdong, Seoul</video:title>
       <video:description>Blonde transformation filmed in the chair at a Seoul hair salon in Myeongdong.</video:description>
-      <video:content_loc>https://skymicky1-wq.github.io/videos/reels_blonde_eunju_ig.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/reels_blonde_eunju_ig.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://skymicky1-wq.github.io/assets/poster_before_after.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/poster_before_after.jpg</video:thumbnail_loc>
       <video:title>Before and after hair transformation, Seoul</video:title>
       <video:description>Before and after of a salon transformation by stylist Eunju in Myeongdong.</video:description>
-      <video:content_loc>https://skymicky1-wq.github.io/videos/reels_before_after_v4.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/reels_before_after_v4.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
   </url>
   <url>
-    <loc>https://skymicky1-wq.github.io/seoul-hair-salon-in-myeongdong/</loc>
+    <loc>https://seoul-hairsalon.github.io/in-myeongdong/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

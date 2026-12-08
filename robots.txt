@@ -4,5 +4,6 @@ Allow: /
 # Images and video are part of the page
 Allow: /assets/
 Allow: /videos/
+Allow: /images/
 
-Sitemap: https://skymicky1-wq.github.io/sitemap.xml
+Sitemap: https://seoul-hairsalon.github.io/sitemap.xml
