@@ -9,16 +9,20 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://skymicky1-wq.github.io/assets/poster_blonde.jpg</image:loc>
-      <image:title>Blonde transformation — Eunju, RE.LABEL Hair Myeongdong</image:title>
+      <image:title>Blonde transformation — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
       <image:loc>https://skymicky1-wq.github.io/assets/poster_before_after.jpg</image:loc>
-      <image:title>Before and after — Eunju, RE.LABEL Hair Myeongdong</image:title>
+      <image:title>Before and after — Eunju, Seoul hair salon in Myeongdong</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://skymicky1-wq.github.io/images/directions-map.jpg</image:loc>
+      <image:title>Directions from Myeongdong Station Exit 6 to the salon</image:title>
     </image:image>
     <video:video>
       <video:thumbnail_loc>https://skymicky1-wq.github.io/assets/poster_blonde.jpg</video:thumbnail_loc>
       <video:title>Blonde colour and tone in Myeongdong, Seoul</video:title>
-      <video:description>Blonde transformation filmed in the chair at RE.LABEL Hair, Myeongdong.</video:description>
+      <video:description>Blonde transformation filmed in the chair at a Seoul hair salon in Myeongdong.</video:description>
       <video:content_loc>https://skymicky1-wq.github.io/videos/reels_blonde_eunju_ig.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
@@ -29,5 +33,11 @@
       <video:content_loc>https://skymicky1-wq.github.io/videos/reels_before_after_v4.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://skymicky1-wq.github.io/seoul-hair-salon-in-myeongdong/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>
