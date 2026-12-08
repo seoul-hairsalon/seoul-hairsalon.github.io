@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Images and video are part of the page
+Allow: /assets/
+Allow: /videos/
+
+Sitemap: https://skymicky1-wq.github.io/sitemap.xml
