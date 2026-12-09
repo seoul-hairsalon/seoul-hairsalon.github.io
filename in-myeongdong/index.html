@@ -344,7 +344,7 @@
     color:#F3EBDD;padding:clamp(40px,5.6vw,72px) 0;
     border-top:1px solid rgba(243,235,221,.14);
   }
-  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(200px,22vw,280px));gap:clamp(24px,4vw,64px);align-items:center}
+  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(210px,24vw,318px));gap:clamp(24px,4vw,64px);align-items:center}
   .spa-top .eyebrow{color:var(--gold-2)}
   .spa-top .eyebrow::before{background:var(--gold-2)}
   .spa-top h2{color:#F7F1E6;font-size:clamp(26px,3.5vw,40px);line-height:1.08;margin-top:14px}
@@ -355,9 +355,10 @@
   .spa-step b{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);font-weight:400;color:var(--gold-2);line-height:1}
   .spa-top-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
   .spa-top-media{margin:0;position:relative}
-  .spa-top-media img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
-  .spa-top-media::after{content:"";position:absolute;inset:8px;border:1px solid rgba(243,235,221,.2);pointer-events:none;border-radius:1px}
-  .spa-top-media figcaption{margin-top:10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.5);display:flex;justify-content:space-between;gap:8px}
+  .spa-top-frame{position:relative;border-radius:2px;overflow:hidden;background:#161310;box-shadow:0 30px 60px -42px rgba(0,0,0,.8)}
+  .spa-top-media img,.spa-top-media video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:2px}
+  .spa-top-frame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(243,235,221,.2);pointer-events:none;border-radius:1px}
+  .spa-top-media figcaption{margin-top:12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.5);display:flex;justify-content:space-between;gap:8px}
   .spa-top .btn{border-color:var(--gold-2);background:var(--gold-2);color:#12100D}
   .spa-top .btn:hover{background:#DDBE80;border-color:#DDBE80}
   .spa-top .btn.ghost{background:transparent;color:#F3EBDD;border-color:rgba(243,235,221,.35)}
@@ -366,7 +367,23 @@
     .spa-top .wrap{grid-template-columns:1fr;align-items:start;gap:26px}
     .spa-top-cta{min-width:0}
     .spa-top-cta .btn{flex:1 1 180px}
-    .spa-top-media{max-width:300px}
+    .spa-top-media{max-width:260px}
+  }
+
+  /* ---------- the spa room band (inside #spa) ---------- */
+  .spa-room{display:grid;grid-template-columns:minmax(0,clamp(230px,25vw,330px)) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(38px,5vw,58px);padding-top:clamp(30px,4vw,46px);border-top:1px solid rgba(243,235,221,.16)}
+  .spa-room-media{margin:0;position:relative}
+  .spa-room-media a{display:block;position:relative;border-radius:2px;overflow:hidden;background:#161310}
+  .spa-room-media img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .spa-room-media a::after{content:"";position:absolute;inset:8px;border:1px solid rgba(243,235,221,.22);pointer-events:none;border-radius:1px}
+  .spa-room-media figcaption{margin-top:10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.5);display:flex;justify-content:space-between;gap:8px}
+  .spa-room-copy .eyebrow{margin-bottom:0}
+  .spa-room-copy h3{font-size:clamp(23px,2.6vw,32px);line-height:1.12;color:#F7F1E6;margin-top:14px}
+  .spa-room-copy h3 em{font-style:italic;color:var(--gold-2)}
+  .spa-room-copy .lead{margin-top:14px;max-width:48ch;font-size:14.5px}
+  @media (max-width:820px){
+    .spa-room{grid-template-columns:1fr;gap:20px}
+    .spa-room-media{max-width:300px}
   }
 
   /* ---------- perm film band ---------- */
@@ -998,9 +1015,12 @@
         </div>
       </div>
       <figure class="spa-top-media">
-        <img src="../images/headspa-room.jpg" width="1050" height="1400" loading="lazy" decoding="async"
-             alt="Private head spa room at RE.LABEL Hair: two reclining spa beds, the waterfall basin and the water-punch machine">
-        <figcaption><span data-ko="프라이빗 스파실">Private spa room</span><span>6F</span></figcaption>
+        <div class="spa-top-frame">
+          <video src="../videos/headspa-waterfall.mp4" poster="../assets/headspa-waterfall-poster.jpg"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="The waterfall basin at RE.LABEL Hair in Myeongdong — warm water running over a guest's scalp, flowers floating in the basin"></video>
+        </div>
+        <figcaption><span data-ko="워터풀 세면대">Waterfall basin</span><span data-ko="15 · 18단계">15 · 18 step</span></figcaption>
       </figure>
     </div>
   </section>
@@ -1209,6 +1229,23 @@
       <div class="spa-actions">
         <a class="btn" href="#book" data-ko="헤드스파 예약하기">Reserve a scalp treatment</a>
         <span class="spa-note">Final price may vary depending on hair length and condition.</span>
+      </div>
+
+      <div class="spa-room">
+        <figure class="spa-room-media">
+          <a href="../images/headspa-room.jpg" data-lb aria-label="Open the head spa room photo in full size">
+            <img src="../images/headspa-room.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+                 alt="Private head spa room at RE.LABEL Hair on the sixth floor: two reclining spa beds, the waterfall basin and the water-punch machine">
+          </a>
+          <figcaption><span data-ko="프라이빗 스파실">Private spa room</span><span>6F</span></figcaption>
+        </figure>
+        <div class="spa-room-copy">
+          <p class="eyebrow" data-ko="스파실">The room</p>
+          <h3 data-ko="단계 뒤에 있는, <em>조용한 방.</em>">Behind the steps, <em>one quiet room.</em></h3>
+          <p class="lead" data-ko="리클라이닝 베드 두 대, 워터풀 세면대, 워터펀치 기기 — 15단계와 18단계를 진행하는 방입니다.">
+            Two reclining beds, the waterfall basin and the water-punch machine — the room the 15-step and 18-step programmes are done in.
+          </p>
+        </div>
       </div>
 
       <div class="pamphlet-head">

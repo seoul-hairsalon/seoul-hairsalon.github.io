@@ -23,6 +23,14 @@
       <image:loc>https://seoul-hairsalon.github.io/assets/balayage-featured-poster.jpg</image:loc>
       <image:title>Ash balayage — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://seoul-hairsalon.github.io/images/headspa-room.jpg</image:loc>
+      <image:title>Private head spa room — spa beds, waterfall basin and water-punch machine, Myeongdong</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://seoul-hairsalon.github.io/assets/headspa-waterfall-poster.jpg</image:loc>
+      <image:title>Waterfall basin at the Korean head spa — Myeongdong, Seoul</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/perm-before-after-poster.jpg</video:thumbnail_loc>
       <video:title>Wave perm before and after in Myeongdong, Seoul</video:title>
@@ -71,6 +79,13 @@
       <video:description>A honey caramel balayage on long wavy hair, with stylist Eunju at RE.LABEL Hair in Myeongdong.</video:description>
       <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-04.mp4</video:content_loc>
       <video:duration>63</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/headspa-waterfall-poster.jpg</video:thumbnail_loc>
+      <video:title>Korean head spa waterfall basin in Myeongdong, Seoul</video:title>
+      <video:description>The waterfall basin at a Korean head spa in Myeongdong — warm water running over the scalp with flowers in the basin, part of the 15 and 18-step scalp treatment at RE.LABEL Hair.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/headspa-waterfall.mp4</video:content_loc>
+      <video:duration>4</video:duration>
     </video:video>
   </url>
   <url>
