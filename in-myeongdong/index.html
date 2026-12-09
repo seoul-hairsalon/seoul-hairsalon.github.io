@@ -311,6 +311,8 @@
     aspect-ratio:4/5;
   }
   .ba img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .ba img.pos-front{object-position:50% 24%}
+  .ba img.pos-back{object-position:50% 30%}
   .ba::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,253,247,.4)}
   .ba-tag{
     position:absolute;left:0;top:0;z-index:2;background:rgba(18,16,13,.62);color:#F3EBDD;
@@ -342,7 +344,7 @@
     color:#F3EBDD;padding:clamp(40px,5.6vw,72px) 0;
     border-top:1px solid rgba(243,235,221,.14);
   }
-  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center}
+  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(200px,22vw,280px));gap:clamp(24px,4vw,64px);align-items:center}
   .spa-top .eyebrow{color:var(--gold-2)}
   .spa-top .eyebrow::before{background:var(--gold-2)}
   .spa-top h2{color:#F7F1E6;font-size:clamp(26px,3.5vw,40px);line-height:1.08;margin-top:14px}
@@ -351,15 +353,20 @@
   .spa-steps{display:flex;flex-wrap:wrap;gap:clamp(12px,2.2vw,32px);margin-top:24px;padding-top:20px;border-top:1px solid rgba(243,235,221,.16)}
   .spa-step span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,235,221,.55);margin-bottom:5px}
   .spa-step b{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);font-weight:400;color:var(--gold-2);line-height:1}
-  .spa-top-cta{display:flex;flex-direction:column;gap:10px;min-width:max-content}
+  .spa-top-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .spa-top-media{margin:0;position:relative}
+  .spa-top-media img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+  .spa-top-media::after{content:"";position:absolute;inset:8px;border:1px solid rgba(243,235,221,.2);pointer-events:none;border-radius:1px}
+  .spa-top-media figcaption{margin-top:10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.5);display:flex;justify-content:space-between;gap:8px}
   .spa-top .btn{border-color:var(--gold-2);background:var(--gold-2);color:#12100D}
   .spa-top .btn:hover{background:#DDBE80;border-color:#DDBE80}
   .spa-top .btn.ghost{background:transparent;color:#F3EBDD;border-color:rgba(243,235,221,.35)}
   .spa-top .btn.ghost:hover{background:rgba(243,235,221,.1);border-color:rgba(243,235,221,.5);color:#F3EBDD}
   @media (max-width:760px){
-    .spa-top .wrap{grid-template-columns:1fr;align-items:start}
-    .spa-top-cta{min-width:0;flex-direction:row;flex-wrap:wrap}
-    .spa-top-cta .btn{flex:1 1 200px}
+    .spa-top .wrap{grid-template-columns:1fr;align-items:start;gap:26px}
+    .spa-top-cta{min-width:0}
+    .spa-top-cta .btn{flex:1 1 180px}
+    .spa-top-media{max-width:300px}
   }
 
   /* ---------- perm film band ---------- */
@@ -462,6 +469,26 @@
   .spa-note{font-size:12px;color:rgba(243,235,221,.5);letter-spacing:.04em}
   @media (max-width:900px){.spa-grid{grid-template-columns:1fr}}
 
+  /* head spa pamphlets */
+  .pamphlet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 18px;margin-top:clamp(34px,5vw,54px);padding-top:22px;border-top:1px solid rgba(243,235,221,.16)}
+  .pamphlet-head h3{font-size:clamp(18px,2vw,23px);color:#F7F1E6}
+  .pamphlet-head span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.5)}
+  .pamphlet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);margin-top:18px}
+  .pamphlet{margin:0}
+  .pamphlet a{display:block;background:#F7F2E7;border:1px solid rgba(243,235,221,.2);border-radius:2px;overflow:hidden}
+  .pamphlet img{display:block;width:100%;height:auto}
+  .pamphlet figcaption{margin-top:9px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.55);display:flex;justify-content:space-between;gap:8px}
+  @media (max-width:700px){
+    .pamphlet-grid{grid-template-columns:1fr;gap:18px}
+  }
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(12,11,9,.95);display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,44px)}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:2px}
+  .lightbox .lb-close{position:absolute;top:clamp(10px,2vw,20px);right:clamp(10px,2vw,20px);width:42px;height:42px;border-radius:999px;border:1px solid rgba(243,235,221,.35);background:rgba(18,16,13,.5);color:#F3EBDD;font-size:20px;line-height:1;cursor:pointer}
+  body.lb-open{overflow:hidden}
+
   /* work / videos */
   .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px)}
   .work-item figure{margin:0}
@@ -481,7 +508,23 @@
   .work-cap span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .work-note{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px}
   .work-note p{font-size:13.5px;color:var(--muted);max-width:60ch}
+  .work-pair{display:grid;grid-template-columns:minmax(0,clamp(230px,30vw,350px)) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:clamp(30px,4vw,46px);padding-top:clamp(26px,4vw,38px);border-top:1px solid var(--line)}
+  .work-pair .ba-pair{gap:clamp(6px,1vw,10px)}
+  .work-pair h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-top:10px}
+  .work-pair .lead{font-size:13.5px;margin-top:10px;max-width:44ch}
+  .work-pair .wp-meta{margin-top:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   @media (max-width:760px){.work-grid{grid-template-columns:1fr}}
+  @media (max-width:820px){.work-pair{grid-template-columns:1fr}.work-pair .ba-pair{max-width:320px}}
+
+  /* salon photographs (visit) */
+  .salon-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px);margin-top:clamp(26px,4vw,40px)}
+  .salon-strip figure{margin:0}
+  .salon-strip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--ivory-2)}
+  .salon-strip figcaption{margin-top:9px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+  @media (max-width:560px){
+    .salon-strip{gap:6px}
+    .salon-strip figcaption{font-size:8px;letter-spacing:.08em}
+  }
 
   /* menu */
   .menu{background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
@@ -581,6 +624,7 @@
   .total-row span:first-child{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .total-row span:last-child{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px)}
   .fine{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .linklike{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
   .field{display:block;margin-bottom:16px}
   .field:last-child{margin-bottom:0}
@@ -618,6 +662,27 @@
   }
   .toast.show{display:block}
   .toast.warn{background:#FBF0DE;color:#7A5417}
+  .btn[disabled]{opacity:.55;cursor:progress}
+
+  .pay-note{
+    margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(201,169,107,.12);
+    font-size:12.5px;line-height:1.55;color:var(--ink-soft);
+  }
+  .book-done{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:clamp(24px,3.4vw,40px)}
+  .book-done[hidden]{display:none}
+  .done-mark{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+  .done-mark::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .done-title{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:12px 0 6px}
+  .done-sub{font-size:13.5px;color:var(--muted);line-height:1.65;max-width:52ch}
+  .done-list{margin:20px 0 0;border-top:1px solid var(--line-soft)}
+  .done-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+  .done-row dt{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .done-row dd{margin:0;line-height:1.5}
+  .done-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ink)}
+  .done-total span:first-child{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .done-total span:last-child{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px)}
+  .done-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+  @media (max-width:520px){.done-row{grid-template-columns:1fr;gap:3px}}
 
   .book-side{position:sticky;top:88px}
   .side-card{border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:clamp(20px,2.6vw,28px)}
@@ -792,23 +857,23 @@
       </div>
 
       <figure class="hero-media">
-        <p class="ba-lead" data-ko="실제 시술 · 비포 &amp; 애프터">Real work · before &amp; after</p>
+        <p class="ba-lead" data-ko="실제 시술 · 웨이브 파마">Real work · wavy perm</p>
         <div class="ba-pair">
           <div class="ba">
-            <span class="ba-tag" data-ko="비포">Before</span>
-            <img src="../images/perm-before.jpg" width="980" height="1400"
+            <span class="ba-tag" data-ko="앞모습">Front</span>
+            <img src="../images/perm-wave-front.jpg" width="794" height="1400" class="pos-front"
                  loading="eager" fetchpriority="high" decoding="async"
-                 alt="Before: long straight silver-blonde hair with grown-out roots, in the chair at RE.LABEL Hair, Myeongdong">
+                 alt="Front view: glossy C-curl wave perm on long dark hair, finished at RE.LABEL Hair in Myeongdong">
           </div>
           <div class="ba">
-            <span class="ba-tag is-after" data-ko="애프터">After</span>
-            <img src="../images/perm-after.jpg" width="1151" height="1400"
+            <span class="ba-tag is-after" data-ko="뒷모습">Back</span>
+            <img src="../images/perm-wave-back.jpg" width="644" height="1400" class="pos-back"
                  loading="lazy" decoding="async"
-                 alt="After: soft, bouncy C-curl wavy perm on the same silver-blonde hair, finished in the salon">
+                 alt="Back view: the same wave perm, soft C-curl waves falling to the waist">
           </div>
         </div>
         <figcaption class="ba-cap">
-          <span data-ko="파마 · 시술 은주">Perm · by Eunju</span>
+          <span data-ko="웨이브 파마 · 시술 은주">Wavy perm · by Eunju</span>
           <span data-ko="명동, 서울">Myeongdong, Seoul</span>
         </figcaption>
       </figure>
@@ -829,13 +894,18 @@
           <div class="spa-step"><span data-ko="15단계 · 90분">15 steps · 90 min</span><b>₩180,000</b></div>
           <div class="spa-step"><span data-ko="18단계 · 100분">18 steps · 100 min</span><b>₩250,000</b></div>
         </div>
+        <div class="spa-top-cta">
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
+            <span data-ko="헤드스파 예약 · 온라인 예약서">Book a head spa</span>
+          </a>
+          <a class="btn ghost" href="#spa"><span data-ko="헤드스파 자세히 보기 ↓">What the steps are ↓</span></a>
+        </div>
       </div>
-      <div class="spa-top-cta">
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
-          <span data-ko="헤드스파 예약 · 온라인 예약서">Book a head spa</span>
-        </a>
-        <a class="btn ghost" href="#spa"><span data-ko="헤드스파 자세히 보기 ↓">What the steps are ↓</span></a>
-      </div>
+      <figure class="spa-top-media">
+        <img src="../images/headspa-room.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+             alt="Private head spa room at RE.LABEL Hair: two reclining spa beds, the waterfall basin and the water-punch machine">
+        <figcaption><span data-ko="프라이빗 스파실">Private spa room</span><span>6F</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -851,8 +921,8 @@
         <div>
           <p class="eyebrow" data-ko="펌 · 비포 &amp; 애프터">Perm · before &amp; after</p>
           <h2 id="permTitle" data-ko="명동에서 한 <em>진짜 파마</em>.">Perm results in Myeongdong, <em>Seoul</em>.</h2>
-          <p class="lead" data-ko="긴 머리에 한 C컬 웨이브 펌입니다. 로드에 감고, 말리고, 마지막에 살아나는 웨이브까지 — 살롱 의자에서 그대로 찍었습니다. 위 사진도 같은 시술의 완성 컷입니다.">
-            A C-curl wavy perm on long hair — the set, the dry, and the bounce at the end, filmed in the chair. The stills at the top of this page are the same service, finished.
+          <p class="lead" data-ko="긴 머리에 한 C컬 웨이브 펌입니다. 로드에 감고, 말리고, 마지막에 살아나는 웨이브까지 — 살롱 의자에서 그대로 찍었습니다. 맨 위 사진이 같은 시술의 완성 컷(앞 · 뒤)입니다.">
+            A C-curl wavy perm on long hair — the set, the dry, and the bounce at the end, filmed in the chair. The two stills at the top of this page are the same service, finished.
           </p>
           <ul class="perm-points">
             <li data-ko="약 2시간 30분 ~ 3시간">About 2.5–3 hours in the chair</li>
@@ -980,6 +1050,34 @@
       <div class="spa-actions">
         <a class="btn" href="#book" data-ko="헤드스파 예약하기">Reserve a scalp treatment</a>
         <span class="spa-note">Final price may vary depending on hair length and condition.</span>
+      </div>
+
+      <div class="pamphlet-head">
+        <h3 data-ko="영어 스텝 안내서">The step guide, in English</h3>
+        <span data-ko="카드를 누르면 크게 볼 수 있습니다">Tap a card to read it full size</span>
+      </div>
+      <div class="pamphlet-grid">
+        <figure class="pamphlet">
+          <a href="../images/headspa-9step.jpg" data-lb aria-label="Open the 9-step head spa guide in full size">
+            <img src="../images/headspa-9step.jpg" width="1400" height="1000" loading="lazy" decoding="async"
+                 alt="9-step Korean head spa guide: scalp diagnosis, exfoliation, steam, oil therapy, waterfall, tonic and styling">
+          </a>
+          <figcaption><span data-ko="9단계 · 60분">9 steps · 60 min</span><span>₩120,000</span></figcaption>
+        </figure>
+        <figure class="pamphlet">
+          <a href="../images/headspa-15step.jpg" data-lb aria-label="Open the 15-step head spa guide in full size">
+            <img src="../images/headspa-15step.jpg" width="1400" height="989" loading="lazy" decoding="async"
+                 alt="15-step Korean head spa guide: scalp diagnosis, oil therapy, galvanic brushes, steam, waterfall, water punch and styling">
+          </a>
+          <figcaption><span data-ko="15단계 · 90분">15 steps · 90 min</span><span>₩180,000</span></figcaption>
+        </figure>
+        <figure class="pamphlet">
+          <a href="../images/headspa-18step.jpg" data-lb aria-label="Open the 18-step head spa guide in full size">
+            <img src="../images/headspa-18step.jpg" width="1400" height="986" loading="lazy" decoding="async"
+                 alt="18-step Korean head spa guide: the 15-step programme plus lavender steam eye mask, water punch and scalp soothing pack">
+          </a>
+          <figcaption><span data-ko="18단계 · 100분">18 steps · 100 min</span><span>₩250,000</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1305,7 +1403,7 @@
         <div class="sec-label"><b>05</b> Booking</div>
         <div>
           <h2 id="bookTitle" data-ko="예약 요청,<br><em>1분이면 충분합니다.</em>">Your request,<br><em>in a minute.</em></h2>
-          <p class="lead" data-ko="시술과 기장(S/M/L), 날짜, 시간을 고르고 아래 <b>예약하기</b> 버튼을 누르면 예약서가 열립니다. 은주가 가능한 시간을 확인해 답장드립니다.">Pick your services and size, the day and the hour, then tap <b>Book online</b> — your request goes straight to Eunju, and she answers with the time she can hold for you.</p>
+          <p class="lead" data-ko="시술과 기장(S/M/L), 날짜, 시간을 고르고 이름만 적은 뒤 <b>예약하기</b>를 누르면 예약이 바로 접수됩니다. 금액은 매장에서 현장 결제합니다.">Pick your services and size, the day and the hour, add your name, and tap <b>Book Now</b> — the booking goes straight to Eunju. You pay at the salon.</p>
         </div>
       </div>
 
@@ -1363,27 +1461,41 @@
 
             <div class="panel">
               <div class="step">
-                <h3><b>05</b> <span data-ko="예약 메시지">Your message</span></h3>
-                <span class="hint" data-ko="복사해서 DM으로">Copy, then send</span>
+                <h3><b>05</b> <span data-ko="예약 확정">Confirm</span></h3>
+                <span class="hint" data-ko="버튼 한 번이면 끝">One tap, straight to Eunju</span>
               </div>
               <div class="summary" id="summaryBox" aria-live="polite"></div>
               <div class="btn-row">
-                <a class="btn gold" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
-                  <span data-ko="예약하기 · 온라인 예약서">Book online · Reservation form</span>
-                </a>
-                <a class="btn" href="https://m.place.naver.com/hairshop/1343561573/stylist/6006725" target="_blank" rel="noopener">
-                  <span data-ko="네이버 플레이스에서 예약">Naver Place · 예약</span>
-                </a>
-                <button class="btn ghost" type="button" id="copyBtn">
-                  <span data-ko="예약 메시지 복사 (인스타 DM용)">Copy booking message (Instagram DM)</span>
+                <button class="btn gold" type="submit" id="bookBtn">
+                  <span data-ko="예약하기">Book Now</span>
                 </button>
-                <a class="btn ghost" id="dmLink" href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener">
-                  <span data-ko="인스타그램 DM으로 예약">Book via Instagram DM</span>
-                </a>
               </div>
+              <p class="pay-note" data-ko="시술 금액은 방문 당일 매장에서 현장 결제됩니다. (사전 결제 없음)">Payment is made in person at the salon (no prepayment required).</p>
+              <p class="fine" style="margin-top:14px">
+                <a id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px" data-ko="구글 예약서로 열기 ↗">Open the Google Form ↗</a>
+                <span> · </span>
+                <a href="https://m.place.naver.com/hairshop/1343561573/stylist/6006725" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px" data-ko="네이버 예약 ↗">Naver Place ↗</a>
+                <span> · </span>
+                <button class="linklike" type="button" id="copyBtn" data-ko="메시지 복사 (DM용)">Copy as a message</button>
+                <span> · </span>
+                <a id="dmLink" href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px" data-ko="인스타그램 DM ↗">Instagram DM ↗</a>
+              </p>
               <div class="toast" id="toast" role="status"></div>
             </div>
           </form>
+
+          <div class="book-done" id="bookingDone" hidden>
+            <p class="done-mark" data-ko="예약 접수 완료">Reservation received</p>
+            <h3 class="done-title" data-ko="예약이 확정되었습니다!">Your reservation is confirmed!</h3>
+            <p class="done-sub" data-ko="예약 내용이 은주 원장님께 바로 전달되었습니다. 시간 변경이 필요하면 살롱으로 연락 주세요.">Your booking has gone straight to Eunju. If you need to change the time, call the salon.</p>
+            <dl class="done-list" id="doneList"></dl>
+            <div class="done-total"><span data-ko="예상 합계">Estimated total</span><span id="doneTotal">—</span></div>
+            <p class="pay-note" data-ko="시술 금액은 방문 당일 매장에서 현장 결제됩니다. (사전 결제 없음)">Payment is made in person at the salon (no prepayment required).</p>
+            <div class="done-actions">
+              <a class="btn ghost sm" href="tel:+8223187555">02-318-7555</a>
+              <button class="btn ghost sm" type="button" id="againBtn" data-ko="새 예약 작성">Make another booking</button>
+            </div>
+          </div>
         </div>
 
         <aside class="book-side">
@@ -1436,6 +1548,24 @@
                  alt="Walking directions from Myeongdong Station Exit 6: straight past Nature Republic, turn right at LIFEWORK COFFEE, then the 6th floor above EDIYA COFFEE">
           </a>
           <figcaption><span data-ko="오시는 길 · 명동역 6번 출구">Directions · Exit 6</span><span>Tap to enlarge ↗</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="salon-strip">
+        <figure>
+          <img src="../images/salon-sign.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+               alt="The salon sign on the sixth floor: PARKJUN BEAUTY LAB, Myeong-dong 2, Since 1981">
+          <figcaption><span data-ko="간판 · 6층">Sign · 6F</span><span>Myeong-dong 2</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/salon-reception.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+               alt="Reception desk at RE.LABEL Hair, with the PARKJUN BEAUTY LAB sign behind it">
+          <figcaption><span data-ko="리셉션">Reception</span><span>6F</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/salon-interior.jpg" width="1050" height="1400" loading="lazy" decoding="async"
+               alt="Inside the salon: styling chairs, mirrors and the wooden floor of the sixth-floor studio">
+          <figcaption><span data-ko="살롱 내부">Salon floor</span><span>RE.LABEL</span></figcaption>
         </figure>
       </div>
 
@@ -1540,6 +1670,11 @@
   <a class="btn" href="#book"><span data-ko="온라인 예약">Reserve Online</span></a>
 </div>
 
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -1561,6 +1696,7 @@
     langBtn.setAttribute("aria-label", next === "ko" ? "Switch to English" : "Switch to Korean");
     try { localStorage.setItem("relabel_lang", next); } catch (e) {}
     renderAll();
+    renderDone();
   }
   langBtn.addEventListener("click", function () { setLang(lang === "ko" ? "en" : "ko"); });
 
@@ -1846,7 +1982,39 @@
     return lines.join("\n");
   }
 
-  function updateSummary() { summaryBox.textContent = buildMessage(); }
+  function buildSummary() {
+    var lines = [];
+    if (lang === "ko") {
+      lines.push("예약 내용");
+      lines.push("");
+      selection.forEach(function (s) {
+        var it = itemsById[s.id];
+        if (!it) return;
+        lines.push("· " + it.ko + (s.size ? " (" + s.size + ")" : "") + "  " + money(priceOf(it, s.size)));
+      });
+      lines.push("");
+      lines.push("날짜: " + prettyDate(dateInput.value));
+      lines.push("시간: " + selectedTime);
+      lines.push("이름: " + (nameInput.value.trim() || "—"));
+      lines.push("예상 합계: " + money(selectionTotal()));
+      return lines.join("\n");
+    }
+    lines.push("Your booking");
+    lines.push("");
+    selection.forEach(function (s) {
+      var it = itemsById[s.id];
+      if (!it) return;
+      lines.push("· " + it.en + (s.size ? " (" + s.size + ")" : "") + "  " + money(priceOf(it, s.size)));
+    });
+    lines.push("");
+    lines.push("Date: " + prettyDate(dateInput.value));
+    lines.push("Time: " + selectedTime);
+    lines.push("Name: " + (nameInput.value.trim() || "—"));
+    lines.push("Estimated total: " + money(selectionTotal()));
+    return lines.join("\n");
+  }
+
+  function updateSummary() { summaryBox.textContent = buildSummary(); }
   function renderAll() { renderCats(); renderPicker(); renderSelection(); renderSlots(); updateSummary(); }
 
   /* ---------- toast + copy ---------- */
@@ -1894,6 +2062,203 @@
   dateInput.addEventListener("change", function () { renderSlots(); updateSummary(); });
   nameInput.addEventListener("input", updateSummary);
   noteInput.addEventListener("input", updateSummary);
+
+  /* ---------- pamphlet lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  function openLightbox(href, alt) {
+    lightboxImg.src = href;
+    lightboxImg.alt = alt || "";
+    lightbox.hidden = false;
+    lightbox.classList.add("open");
+    document.body.classList.add("lb-open");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.hidden = true;
+    document.body.classList.remove("lb-open");
+    lightboxImg.src = "";
+  }
+  document.querySelectorAll("[data-lb]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var img = a.querySelector("img");
+      openLightbox(a.getAttribute("href"), img ? img.alt : "");
+    });
+  });
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox || e.target.classList.contains("lb-close")) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+  });
+
+  /* ---------- booking: post straight to the Google Form ---------- */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/formResponse";
+  var FORM = {
+    name: "entry.1684526768",
+    services: "entry.1865245814",
+    length: "entry.536741161",
+    date: "entry.1386360447",
+    time: "entry.1308230169",
+    note: "entry.1519241047"
+  };
+  var FORM_SERVICE = {
+    spa9: "Head Spa Full 9 steps 60 min - 120000 KRW",
+    spa15: "Head Spa MAX 15 steps 90 min - 180000 KRW",
+    spa18: "Head Spa MAX+ 18 steps 100 min - 250000 KRW",
+    healing: "Healing Cut - 70000 KRW",
+    cut: "Haircut with Eunju - 45000 KRW",
+    texture: "Korean Digital Perm - from 180000 KRW",
+    digital: "Korean Digital Perm - from 180000 KRW",
+    magic: "Cinderella Clinic - from 250000 KRW",
+    wavystr: "Wavy and Straight Perm - from 250000 KRW",
+    wavyiron: "Wavy and Straight Perm - from 250000 KRW",
+    basic: "Basic Clinic - 80000 KRW",
+    shiseido: "Shiseido Clinic - from 140000 KRW",
+    cinderella: "Cinderella Clinic - from 250000 KRW",
+    root: "Basic Color - from 140000 KRW",
+    bleach: "Basic Color - from 140000 KRW",
+    basiccolor: "Basic Color - from 140000 KRW",
+    balayage: "Highlight Design Balayage - from 270000 KRW",
+    highlight: "Highlight Design Balayage - from 270000 KRW",
+    toning: "Basic Color - from 140000 KRW"
+  };
+  var FORM_FALLBACK = "Not sure yet - please recommend";
+  var bookingForm = document.getElementById("bookingForm");
+  var bookBtn = document.getElementById("bookBtn");
+  var bookingDone = document.getElementById("bookingDone");
+  var doneList = document.getElementById("doneList");
+  var doneTotal = document.getElementById("doneTotal");
+  var lastBooking = null;
+  var sending = false;
+
+  if (!document.getElementById("gformSink")) {
+    var sink = document.createElement("iframe");
+    sink.name = "gformSink";
+    sink.id = "gformSink";
+    sink.title = "Reservation submission";
+    sink.style.display = "none";
+    document.body.appendChild(sink);
+  }
+
+  function chosenLength() {
+    var order = { S: 0, M: 1, L: 2 };
+    var best = null;
+    selection.forEach(function (s) { if (s.size && (best === null || order[s.size] > order[best])) best = s.size; });
+    if (best === "S") return "Short - above the shoulder";
+    if (best === "L") return "Long - below the chest";
+    return "Medium - shoulder to chest";
+  }
+
+  function selectionTotal() {
+    return selection.reduce(function (a, s) {
+      var it = itemsById[s.id];
+      return it ? a + priceOf(it, s.size) : a;
+    }, 0);
+  }
+
+  function submitBooking() {
+    if (sending) return;
+    var name = nameInput.value.trim();
+    if (!selection.length) { toast(lang === "ko" ? "시술을 하나 이상 골라 주세요." : "Please choose at least one service.", true); return; }
+    if (!dateInput.value) { toast(lang === "ko" ? "날짜를 골라 주세요." : "Please choose a date.", true); return; }
+    if (!name) { toast(lang === "ko" ? "이름 또는 인스타 아이디를 적어 주세요." : "Please add your name or Instagram handle.", true); nameInput.focus(); return; }
+    if (navigator.onLine === false) { toast(lang === "ko" ? "인터넷 연결을 확인해 주세요." : "Check your internet connection and try again.", true); return; }
+
+    sending = true;
+    bookBtn.disabled = true;
+
+    var dateParts = dateInput.value.split("-");
+    var total = selectionTotal();
+    var serviceLines = selection.map(function (s) {
+      var it = itemsById[s.id];
+      if (!it) return "";
+      return it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
+    }).filter(Boolean);
+
+    var noteLines = ["Booked from seoul-hairsalon.github.io"];
+    noteLines.push("Services: " + serviceLines.join("; "));
+    noteLines.push("Estimated total: " + money(total) + " (final price confirmed at consultation)");
+    var extra = noteInput.value.trim();
+    if (extra) noteLines.push("Hair & requests: " + extra);
+    noteLines.push("Payment at the salon — no prepayment.");
+
+    var gform = document.createElement("form");
+    gform.method = "POST";
+    gform.action = FORM_ACTION;
+    gform.target = "gformSink";
+    gform.style.display = "none";
+    function field(n, v) {
+      var i = document.createElement("input");
+      i.type = "hidden";
+      i.name = n;
+      i.value = v;
+      gform.appendChild(i);
+    }
+    field(FORM.name, name);
+    var used = {};
+    selection.forEach(function (s) {
+      var opt = FORM_SERVICE[s.id] || FORM_FALLBACK;
+      if (used[opt]) return;
+      used[opt] = true;
+      field(FORM.services, opt);
+    });
+    if (!Object.keys(used).length) field(FORM.services, FORM_FALLBACK);
+    field(FORM.length, chosenLength());
+    field(FORM.date + "_year", dateParts[0]);
+    field(FORM.date + "_month", String(+dateParts[1]));
+    field(FORM.date + "_day", String(+dateParts[2]));
+    field(FORM.time, selectedTime === THU_SLOT ? "20:00 Thursdays only" : selectedTime);
+    field(FORM.note, noteLines.join("\n"));
+    document.body.appendChild(gform);
+    gform.submit();
+    setTimeout(function () { gform.parentNode && gform.parentNode.removeChild(gform); }, 4000);
+
+    lastBooking = {
+      services: selection.map(function (s) {
+        var it = itemsById[s.id];
+        return it ? itemName(it) + (s.size ? " · " + s.size : "") : "";
+      }).filter(Boolean),
+      total: total,
+      date: dateInput.value,
+      time: selectedTime,
+      name: name
+    };
+    renderDone();
+    setTimeout(function () {
+      bookingForm.hidden = true;
+      bookingDone.hidden = false;
+      bookBtn.disabled = false;
+      sending = false;
+      bookingDone.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 700);
+  }
+
+  function renderDone() {
+    if (!lastBooking) return;
+    var rows = [
+      [lang === "ko" ? "시술" : "Services", lastBooking.services.join("<br>")],
+      [lang === "ko" ? "날짜" : "Date", prettyDate(lastBooking.date)],
+      [lang === "ko" ? "시간" : "Time", lastBooking.time],
+      [lang === "ko" ? "이름" : "Name", lastBooking.name]
+    ];
+    doneList.innerHTML = rows.map(function (r) {
+      return '<div class="done-row"><dt>' + r[0] + '</dt><dd>' + r[1] + "</dd></div>";
+    }).join("");
+    doneTotal.textContent = money(lastBooking.total);
+  }
+
+  bookingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitBooking();
+  });
+  document.getElementById("againBtn").addEventListener("click", function () {
+    bookingDone.hidden = true;
+    bookingForm.hidden = false;
+    lastBooking = null;
+    bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   /* quick pick from the head spa cards */
   document.querySelectorAll("[data-pick]").forEach(function (a) {
