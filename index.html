@@ -612,6 +612,48 @@
   .sz[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#FFFDF7}
   .sz[aria-pressed="true"] b{color:#FFFDF7}
 
+  /* guests */
+  .guest-block{margin-bottom:12px}
+  .guest-label{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .guest-row{display:flex;gap:6px;flex-wrap:wrap}
+  .guest-pill{
+    flex:1 1 0;min-width:66px;border:1px solid var(--line);background:#FDFAF4;color:var(--ink-soft);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;padding:9px 4px;border-radius:999px;cursor:pointer;
+    text-align:center;transition:background .2s,color .2s,border-color .2s;
+  }
+  .guest-pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#FFFDF7}
+  .guest-tabs{
+    display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;margin-bottom:10px;
+    border-bottom:1px solid var(--line-soft);scrollbar-width:none;
+  }
+  .guest-tabs::-webkit-scrollbar{display:none}
+  .guest-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#FDFAF4;color:var(--ink-soft);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;padding:7px 12px;border-radius:999px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .guest-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+  .guest-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;
+    border-radius:999px;background:rgba(201,169,107,.3);color:var(--ink);font-size:9.5px;letter-spacing:0;
+  }
+  .guest-tab[aria-selected="true"] .guest-badge{background:var(--gold-2);color:#12100D}
+  .guest-add{border-style:dashed;color:var(--gold)}
+  .sel-guest{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    margin:16px 0 2px;padding-top:11px;border-top:1px solid var(--line-soft);
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  }
+  .sel-guest:first-child{margin-top:0;padding-top:0;border-top:0}
+  .sel-guest-tag{letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:10.5px}
+
+  .unsure{
+    width:100%;margin-top:12px;border:1px dashed rgba(169,132,70,.55);background:transparent;color:var(--gold);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;padding:10px 12px;border-radius:2px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .unsure[aria-pressed="true"]{background:rgba(201,169,107,.16);border-style:solid;color:var(--ink)}
+
   .sel-empty{font-size:13px;color:var(--muted);padding:6px 0}
   .sel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
   .sel-row:last-child{border-bottom:0}
@@ -1410,10 +1452,16 @@
             <div class="panel">
               <div class="step">
                 <h3><b>01</b> <span data-ko="시술 선택">Services</span></h3>
-                <span class="hint" data-ko="여러 개 선택 가능 · 기장은 S/M/L">Tap to add · S/M/L for length</span>
+                <span class="hint" id="servicesHint" data-ko="여러 개 선택 가능 · 기장은 S/M/L">Tap to add · S/M/L for length</span>
               </div>
+              <div class="guest-block">
+                <span class="guest-label" data-ko="방문 인원">Guests</span>
+                <div class="guest-row" id="guestRow" role="group" aria-label="Number of guests"></div>
+              </div>
+              <div class="guest-tabs" id="guestTabs" role="tablist" aria-label="Guest" hidden></div>
               <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Service categories"></div>
               <div id="picker" aria-live="polite"></div>
+              <button type="button" class="unsure" id="unsureBtn" aria-pressed="false" data-ko="아직 모르겠어요 · 은주 원장님 추천">Not sure yet? Let Eunju recommend</button>
             </div>
 
             <div class="panel">
@@ -1765,12 +1813,21 @@
   var itemsById = {};
   CATS.forEach(function (c) { c.items.forEach(function (it) { it.cat = c.id; itemsById[it.id] = it; }); });
 
-  var selection = [{ id: "spa9" }];
+  function makeGuest(sel) { return { sel: sel || [], unsure: false }; }
+  var guests = [makeGuest([{ id: "spa9" }])];
+  var activeGuest = 0;
+  var guestPill = 1;
   var selectedTime = "14:00";
   var activeCat = "scalp";
 
+  function curGuest() { return guests[activeGuest]; }
+
   var catTabs = document.getElementById("catTabs");
   var picker = document.getElementById("picker");
+  var guestRow = document.getElementById("guestRow");
+  var guestTabs = document.getElementById("guestTabs");
+  var servicesHint = document.getElementById("servicesHint");
+  var unsureBtn = document.getElementById("unsureBtn");
   var selectionList = document.getElementById("selectionList");
   var totalVal = document.getElementById("totalVal");
   var countHint = document.getElementById("countHint");
@@ -1795,8 +1852,26 @@
   function itemName(it) { return lang === "ko" ? it.ko : it.en; }
 
   function findSel(id) {
-    for (var i = 0; i < selection.length; i++) if (selection[i].id === id) return selection[i];
+    var list = curGuest().sel;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
+  }
+  function guestName(i) { return lang === "ko" ? (i + 1) + "번 손님" : "Guest " + (i + 1); }
+  function guestTotal(g) {
+    return g.sel.reduce(function (a, s) {
+      var it = itemsById[s.id];
+      return it ? a + priceOf(it, s.size) : a;
+    }, 0);
+  }
+  function guestsTotal() {
+    return guests.reduce(function (a, g) { return a + guestTotal(g); }, 0);
+  }
+  function anyUnsure() { return guests.some(function (g) { return g.unsure; }); }
+  function guestLength(g) {
+    var order = { S: 0, M: 1, L: 2 };
+    var best = null;
+    g.sel.forEach(function (s) { if (s.size && (best === null || order[s.size] > order[best])) best = s.size; });
+    return best;
   }
 
   function priceOf(it, size) {
@@ -1810,6 +1885,77 @@
     }
     if (it.priceMax) return money(it.price) + " – " + money(it.priceMax).replace(" KRW", "");
     return money(it.price);
+  }
+
+  /* ---------- party size + guest tabs ---------- */
+  function setGuestCount(n) {
+    guestPill = n;
+    var target = n === 4 ? Math.max(4, guests.length) : n;
+    while (guests.length < target) guests.push(makeGuest());
+    if (guests.length > target) guests.length = target;
+    if (activeGuest > guests.length - 1) activeGuest = guests.length - 1;
+    renderAll();
+  }
+
+  function renderGuests() {
+    guestRow.innerHTML = "";
+    [1, 2, 3, 4].forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "guest-pill";
+      b.setAttribute("aria-pressed", guestPill === n ? "true" : "false");
+      b.textContent = n === 4
+        ? (lang === "ko" ? "4명 이상" : "4+ Guests")
+        : (lang === "ko" ? n + "명" : n + (n === 1 ? " Guest" : " Guests"));
+      b.addEventListener("click", function () { setGuestCount(n); });
+      guestRow.appendChild(b);
+    });
+
+    var multi = guests.length > 1;
+    if (servicesHint) {
+      servicesHint.textContent = multi
+        ? (lang === "ko" ? guestName(activeGuest) + " · 시술을 골라 주세요" : guestName(activeGuest) + " — tap to add")
+        : (lang === "ko" ? "여러 개 선택 가능 · 기장은 S/M/L" : "Tap to add · S/M/L for length");
+    }
+
+    if (!multi) { guestTabs.hidden = true; guestTabs.innerHTML = ""; return; }
+    guestTabs.hidden = false;
+    guestTabs.innerHTML = "";
+    guests.forEach(function (g, i) {
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = "guest-tab";
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-selected", i === activeGuest ? "true" : "false");
+      var badge = g.unsure ? "?" : String(g.sel.length);
+      t.innerHTML = "<span>" + guestName(i) + "</span><span class=\"guest-badge\">" + badge + "</span>";
+      t.addEventListener("click", function () { activeGuest = i; renderAll(); });
+      guestTabs.appendChild(t);
+    });
+    if (guestPill === 4 && guests.length < 9) {
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "guest-tab guest-add";
+      add.textContent = lang === "ko" ? "+ 손님 추가" : "+ Add guest";
+      add.addEventListener("click", function () {
+        guests.push(makeGuest());
+        activeGuest = guests.length - 1;
+        renderAll();
+      });
+      guestTabs.appendChild(add);
+    }
+  }
+
+  function renderUnsure() {
+    if (unsureBtn) unsureBtn.setAttribute("aria-pressed", curGuest().unsure ? "true" : "false");
+  }
+  if (unsureBtn) {
+    unsureBtn.addEventListener("click", function () {
+      var g = curGuest();
+      if (!g.unsure) { g.sel = []; g.unsure = true; }
+      else g.unsure = false;
+      renderAll();
+    });
   }
 
   /* ---------- category tabs ---------- */
@@ -1847,17 +1993,17 @@
         '<span class="pick-price">' + priceLabel(it) + "</span>";
       main.innerHTML = nameHtml;
       main.addEventListener("click", function () {
+        var g = curGuest();
         var cur = findSel(it.id);
         if (cur) {
-          selection = selection.filter(function (s) { return s.id !== it.id; });
+          g.sel = g.sel.filter(function (s) { return s.id !== it.id; });
         } else {
           var entry = { id: it.id };
           if (it.sizes) entry.size = it.sizes.M ? "M" : (it.sizes.S ? "S" : Object.keys(it.sizes)[0]);
-          selection.push(entry);
+          g.sel.push(entry);
         }
-        renderPicker();
-        renderSelection();
-        updateSummary();
+        g.unsure = false;
+        renderAll();
       });
       wrap.appendChild(main);
 
@@ -1872,9 +2018,7 @@
           sb.innerHTML = k + " <b>" + it.sizes[k].toLocaleString("en-US") + "</b>";
           sb.addEventListener("click", function () {
             sel.size = k;
-            renderPicker();
-            renderSelection();
-            updateSummary();
+            renderAll();
           });
           row.appendChild(sb);
         });
@@ -1887,33 +2031,78 @@
   /* ---------- selection ---------- */
   function renderSelection() {
     selectionList.innerHTML = "";
-    if (!selection.length) {
+    var ko = lang === "ko";
+    var multi = guests.length > 1;
+    var rows = 0;
+
+    guests.forEach(function (g, gi) {
+      if (multi) {
+        var head = document.createElement("div");
+        head.className = "sel-guest";
+        var tag = g.unsure
+          ? (ko ? "추천 희망" : "recommend")
+          : (g.sel.length ? g.sel.length + (ko ? "개" : (g.sel.length === 1 ? " service" : " services")) : (ko ? "미정" : "none yet"));
+        head.innerHTML = "<span>" + guestName(gi) + "</span><span class=\"sel-guest-tag\">" + tag + "</span>";
+        selectionList.appendChild(head);
+      }
+
+      if (g.unsure) {
+        var u = document.createElement("div");
+        u.className = "sel-row";
+        u.innerHTML = '<div class="sel-name">' + (ko ? "아직 미정 — 원장님 추천" : "Not sure yet — Eunju will recommend") +
+          "<em>" + (ko ? "매장에서" : "at the salon") + "</em></div>" +
+          '<div class="sel-right"><span class="sel-price">—</span></div>';
+        selectionList.appendChild(u);
+        rows++;
+        return;
+      }
+
+      if (!g.sel.length) {
+        if (multi) {
+          var e = document.createElement("p");
+          e.className = "sel-empty";
+          e.textContent = ko ? "아직 고른 시술이 없습니다." : "No services yet.";
+          selectionList.appendChild(e);
+        }
+        return;
+      }
+
+      g.sel.forEach(function (s) {
+        var it = itemsById[s.id];
+        if (!it) return;
+        rows++;
+        var p = priceOf(it, s.size);
+        var row = document.createElement("div");
+        row.className = "sel-row";
+        row.innerHTML = '<div class="sel-name">' + itemName(it) + (s.size ? "<em>" + s.size + "</em>" : "") +
+          '</div><div class="sel-right"><span class="sel-price">' + money(p) +
+          '</span><button class="sel-x" type="button" aria-label="Remove">×</button></div>';
+        row.querySelector(".sel-x").addEventListener("click", function () {
+          g.sel = g.sel.filter(function (x) { return x.id !== s.id; });
+          renderAll();
+        });
+        selectionList.appendChild(row);
+      });
+    });
+
+    if (!rows) {
       var empty = document.createElement("p");
       empty.className = "sel-empty";
-      empty.textContent = lang === "ko" ? "아직 선택한 시술이 없습니다." : "No services selected yet.";
+      empty.textContent = ko ? "아직 선택한 시술이 없습니다." : "No services selected yet.";
       selectionList.appendChild(empty);
     }
-    var total = 0;
-    selection.forEach(function (s) {
-      var it = itemsById[s.id];
-      if (!it) return;
-      var p = priceOf(it, s.size);
-      total += p;
-      var row = document.createElement("div");
-      row.className = "sel-row";
-      row.innerHTML = '<div class="sel-name">' + itemName(it) + (s.size ? "<em>" + s.size + "</em>" : "") +
-        '</div><div class="sel-right"><span class="sel-price">' + money(p) +
-        '</span><button class="sel-x" type="button" aria-label="Remove">×</button></div>';
-      row.querySelector(".sel-x").addEventListener("click", function () {
-        selection = selection.filter(function (x) { return x.id !== s.id; });
-        renderPicker();
-        renderSelection();
-        updateSummary();
-      });
-      selectionList.appendChild(row);
-    });
-    totalVal.textContent = total ? money(total) : "—";
-    countHint.textContent = selection.length + (selection.length === 1 ? " service" : " services");
+
+    var total = guestsTotal();
+    totalVal.textContent = total
+      ? money(total) + (anyUnsure() ? " +" : "")
+      : (anyUnsure() ? (ko ? "매장에서 안내" : "Quote at salon") : "—");
+
+    if (multi) {
+      var n = guests.reduce(function (a, g) { return a + g.sel.length; }, 0);
+      countHint.textContent = guests.length + (ko ? "명" : " guests") + " · " + n + (ko ? "개" : (n === 1 ? " service" : " services"));
+    } else {
+      countHint.textContent = guests[0].sel.length + (guests[0].sel.length === 1 ? " service" : " services");
+    }
   }
 
   /* ---------- slots ---------- */
@@ -1951,18 +2140,26 @@
   }
 
   function buildMessage() {
+    var multi = guests.length > 1;
     var lines = [];
     lines.push("Hi Eunju! I'd like to book at RE.LABEL Hair in Myeongdong.");
     lines.push("");
-    if (selection.length) {
-      lines.push("Services:");
-      selection.forEach(function (s) {
-        var it = itemsById[s.id];
-        if (!it) return;
-        lines.push("  · " + it.en + (s.size ? " — " + s.size : "") + " (" + money(priceOf(it, s.size)) + ")");
-      });
-    } else {
+    if (multi) lines.push("Party size: " + guests.length + " guests");
+    var any = guests.some(function (g) { return g.sel.length || g.unsure; });
+    if (!any) {
       lines.push("Services: (to be decided in the salon)");
+    } else {
+      guests.forEach(function (g, gi) {
+        if (multi) lines.push("[Guest " + (gi + 1) + "]");
+        else lines.push("Services:");
+        if (g.unsure) { lines.push("  · Not sure yet — please recommend"); return; }
+        if (!g.sel.length) { if (multi) lines.push("  · (none yet)"); return; }
+        g.sel.forEach(function (s) {
+          var it = itemsById[s.id];
+          if (!it) return;
+          lines.push("  · " + it.en + (s.size ? " — " + s.size : "") + " (" + money(priceOf(it, s.size)) + ")");
+        });
+      });
     }
     lines.push("");
     lines.push("Date & time: " + prettyDate(dateInput.value) + " at " + selectedTime);
@@ -1970,48 +2167,41 @@
     var note = noteInput.value.trim();
     if (note) lines.push("Hair & requests: " + note);
     lines.push("");
-    var total = selection.reduce(function (a, s) {
-      var it = itemsById[s.id];
-      return it ? a + priceOf(it, s.size) : a;
-    }, 0);
-    lines.push("Estimated total: " + money(total) + " (final price may vary with hair length and condition.)");
+    var total = guestsTotal();
+    lines.push("Estimated total: " + (total ? money(total) : "quoted at the salon") +
+      (anyUnsure() && total ? " +" : "") + " (final price may vary with hair length and condition.)");
     return lines.join("\n");
   }
 
   function buildSummary() {
+    var ko = lang === "ko";
+    var multi = guests.length > 1;
     var lines = [];
-    if (lang === "ko") {
-      lines.push("예약 내용");
-      lines.push("");
-      selection.forEach(function (s) {
+    lines.push(ko ? "예약 내용" : "Your booking");
+    lines.push("");
+    if (multi) lines.push((ko ? "방문 인원: " : "Party size: ") + guests.length + (ko ? "명" : " guests"));
+    guests.forEach(function (g, gi) {
+      if (multi) lines.push(ko ? "[" + (gi + 1) + "번 손님]" : "[Guest " + (gi + 1) + "]");
+      if (g.unsure) { lines.push(ko ? "· 아직 미정 — 원장님 추천" : "· Not sure yet — Eunju will recommend"); return; }
+      if (!g.sel.length) { if (multi) lines.push(ko ? "· (미정)" : "· (none yet)"); return; }
+      g.sel.forEach(function (s) {
         var it = itemsById[s.id];
         if (!it) return;
-        lines.push("· " + it.ko + (s.size ? " (" + s.size + ")" : "") + "  " + money(priceOf(it, s.size)));
+        lines.push("· " + itemName(it) + (s.size ? " (" + s.size + ")" : "") + "  " + money(priceOf(it, s.size)));
       });
-      lines.push("");
-      lines.push("날짜: " + prettyDate(dateInput.value));
-      lines.push("시간: " + selectedTime);
-      lines.push("이름: " + (nameInput.value.trim() || "—"));
-      lines.push("예상 합계: " + money(selectionTotal()));
-      return lines.join("\n");
-    }
-    lines.push("Your booking");
-    lines.push("");
-    selection.forEach(function (s) {
-      var it = itemsById[s.id];
-      if (!it) return;
-      lines.push("· " + it.en + (s.size ? " (" + s.size + ")" : "") + "  " + money(priceOf(it, s.size)));
     });
     lines.push("");
-    lines.push("Date: " + prettyDate(dateInput.value));
-    lines.push("Time: " + selectedTime);
-    lines.push("Name: " + (nameInput.value.trim() || "—"));
-    lines.push("Estimated total: " + money(selectionTotal()));
+    lines.push((ko ? "날짜: " : "Date: ") + prettyDate(dateInput.value));
+    lines.push((ko ? "시간: " : "Time: ") + selectedTime);
+    lines.push((ko ? "이름: " : "Name: ") + (nameInput.value.trim() || "—"));
+    var total = guestsTotal();
+    lines.push((ko ? "예상 합계: " : "Estimated total: ") +
+      (total ? money(total) + (anyUnsure() ? " +" : "") : (ko ? "매장에서 안내" : "quoted at the salon")));
     return lines.join("\n");
   }
 
   function updateSummary() { summaryBox.textContent = buildSummary(); }
-  function renderAll() { renderCats(); renderPicker(); renderSelection(); renderSlots(); updateSummary(); }
+  function renderAll() { renderGuests(); renderCats(); renderPicker(); renderUnsure(); renderSelection(); renderSlots(); updateSummary(); }
 
   /* ---------- toast + copy ---------- */
   var toastTimer = null;
@@ -2138,26 +2328,32 @@
     document.body.appendChild(sink);
   }
 
+  /* The length field takes a single value: Guest 1's own length wins,
+     otherwise the first guest who chose one. */
   function chosenLength() {
-    var order = { S: 0, M: 1, L: 2 };
     var best = null;
-    selection.forEach(function (s) { if (s.size && (best === null || order[s.size] > order[best])) best = s.size; });
+    for (var i = 0; i < guests.length; i++) {
+      var b = guestLength(guests[i]);
+      if (b) { best = b; break; }
+    }
     if (best === "S") return "Short - above the shoulder";
     if (best === "L") return "Long - below the chest";
     return "Medium - shoulder to chest";
   }
 
-  function selectionTotal() {
-    return selection.reduce(function (a, s) {
-      var it = itemsById[s.id];
-      return it ? a + priceOf(it, s.size) : a;
-    }, 0);
-  }
+  function selectionTotal() { return guestsTotal(); }
 
   function submitBooking() {
     if (sending) return;
     var name = nameInput.value.trim();
-    if (!selection.length) { toast(lang === "ko" ? "시술을 하나 이상 골라 주세요." : "Please choose at least one service.", true); return; }
+    var missing = -1;
+    guests.forEach(function (g, i) { if (!g.sel.length && !g.unsure && missing === -1) missing = i; });
+    if (missing !== -1) {
+      toast((guests.length > 1 ? guestName(missing) + ": " : "") +
+        (lang === "ko" ? "시술을 하나 이상 골라 주세요 — 모르면 ‘아직 모르겠어요’를 눌러 주세요." : "Please choose at least one service — or tap “Not sure yet”."), true);
+      picker.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (!dateInput.value) { toast(lang === "ko" ? "날짜를 골라 주세요." : "Please choose a date.", true); return; }
     if (!name) { toast(lang === "ko" ? "이름 또는 인스타 아이디를 적어 주세요." : "Please add your name or Instagram handle.", true); nameInput.focus(); return; }
     if (navigator.onLine === false) { toast(lang === "ko" ? "인터넷 연결을 확인해 주세요." : "Check your internet connection and try again.", true); return; }
@@ -2166,16 +2362,24 @@
     bookBtn.disabled = true;
 
     var dateParts = dateInput.value.split("-");
-    var total = selectionTotal();
-    var serviceLines = selection.map(function (s) {
-      var it = itemsById[s.id];
-      if (!it) return "";
-      return it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
-    }).filter(Boolean);
+    var total = guestsTotal();
+    var multi = guests.length > 1;
 
     var noteLines = ["Booked from seoul-hairsalon.github.io"];
-    noteLines.push("Services: " + serviceLines.join("; "));
-    noteLines.push("Estimated total: " + money(total) + " (final price confirmed at consultation)");
+    noteLines.push("Party size: " + guests.length + (guests.length === 1 ? " guest" : " guests"));
+    guests.forEach(function (g, i) {
+      var pre = multi ? "[Guest " + (i + 1) + "] " : "Services: ";
+      if (g.unsure) { noteLines.push(pre + FORM_FALLBACK); return; }
+      if (!g.sel.length) { noteLines.push(pre + (multi ? "(no service chosen yet)" : FORM_FALLBACK)); return; }
+      var list = g.sel.map(function (s) {
+        var it = itemsById[s.id];
+        return it ? it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size)) : "";
+      }).filter(Boolean);
+      noteLines.push(pre + (list.length ? list.join("; ") : FORM_FALLBACK));
+    });
+    noteLines.push("Estimated total: " + (total ? money(total) : "to be quoted") +
+      (anyUnsure() ? " + quote for the guest without a service" : "") +
+      " (final price confirmed at consultation)");
     var extra = noteInput.value.trim();
     if (extra) noteLines.push("Hair & requests: " + extra);
     noteLines.push("Payment at the salon — no prepayment.");
@@ -2194,11 +2398,13 @@
     }
     field(FORM.name, name);
     var used = {};
-    selection.forEach(function (s) {
-      var opt = FORM_SERVICE[s.id] || FORM_FALLBACK;
-      if (used[opt]) return;
-      used[opt] = true;
-      field(FORM.services, opt);
+    guests.forEach(function (g) {
+      g.sel.forEach(function (s) {
+        var opt = FORM_SERVICE[s.id] || FORM_FALLBACK;
+        if (used[opt]) return;
+        used[opt] = true;
+        field(FORM.services, opt);
+      });
     });
     if (!Object.keys(used).length) field(FORM.services, FORM_FALLBACK);
     field(FORM.length, chosenLength());
@@ -2212,11 +2418,19 @@
     setTimeout(function () { gform.parentNode && gform.parentNode.removeChild(gform); }, 4000);
 
     lastBooking = {
-      services: selection.map(function (s) {
-        var it = itemsById[s.id];
-        return it ? itemName(it) + (s.size ? " · " + s.size : "") : "";
-      }).filter(Boolean),
+      party: guests.length,
+      services: guests.map(function (g, i) {
+        var names = g.unsure
+          ? [lang === "ko" ? "원장님 추천" : "To be recommended by Eunju"]
+          : g.sel.map(function (s) {
+              var it = itemsById[s.id];
+              return it ? itemName(it) + (s.size ? " · " + s.size : "") : "";
+            }).filter(Boolean);
+        if (!names.length) names = [lang === "ko" ? "미정" : "No service chosen"];
+        return (guests.length > 1 ? guestName(i) + " — " : "") + names.join(", ");
+      }),
       total: total,
+      unsure: anyUnsure(),
       date: dateInput.value,
       time: selectedTime,
       name: name
@@ -2239,10 +2453,12 @@
       [lang === "ko" ? "시간" : "Time", lastBooking.time],
       [lang === "ko" ? "이름" : "Name", lastBooking.name]
     ];
+    if (lastBooking.party > 1) rows.splice(1, 0, [lang === "ko" ? "인원" : "Guests", lastBooking.party + (lang === "ko" ? "명" : " guests")]);
+    if (lastBooking.unsure) rows.push([lang === "ko" ? "참고" : "Note", lang === "ko" ? "일부 시술은 매장에서 안내합니다" : "Some services to be recommended at the salon"]);
     doneList.innerHTML = rows.map(function (r) {
       return '<div class="done-row"><dt>' + r[0] + '</dt><dd>' + r[1] + "</dd></div>";
     }).join("");
-    doneTotal.textContent = money(lastBooking.total);
+    doneTotal.textContent = lastBooking.total ? money(lastBooking.total) + (lastBooking.unsure ? " +" : "") : (lang === "ko" ? "매장에서 안내" : "Quoted at the salon");
   }
 
   bookingForm.addEventListener("submit", function (e) {
@@ -2252,7 +2468,11 @@
   document.getElementById("againBtn").addEventListener("click", function () {
     bookingDone.hidden = true;
     bookingForm.hidden = false;
+    guests = [makeGuest()];
+    activeGuest = 0;
+    guestPill = 1;
     lastBooking = null;
+    renderAll();
     bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -2263,7 +2483,9 @@
       if (!itemsById[id]) return;
       var it = itemsById[id];
       activeCat = it.cat;
-      selection = [{ id: id }];
+      guests = [makeGuest([{ id: id }])];
+      activeGuest = 0;
+      guestPill = 1;
       renderAll();
     });
   });

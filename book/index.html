@@ -152,6 +152,41 @@
   .sz[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#FFFDF7}
   .sz[aria-pressed="true"] b{color:#FFFDF7}
 
+  /* guests */
+  .guest-block{margin-bottom:11px}
+  .guest-label{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .guest-row{display:flex;gap:6px;flex-wrap:wrap}
+  .guest-pill{
+    flex:1 1 0;min-width:62px;border:1px solid var(--line);background:#FDFAF4;color:var(--ink-soft);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;padding:8px 4px;border-radius:999px;cursor:pointer;
+    text-align:center;transition:background .2s,color .2s,border-color .2s;
+  }
+  .guest-pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#FFFDF7}
+  .guest-tabs{
+    display:flex;gap:6px;overflow-x:auto;padding:11px 0 10px;margin-bottom:9px;
+    border-bottom:1px solid var(--line-soft);scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .guest-tabs::-webkit-scrollbar{display:none}
+  .guest-tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#FDFAF4;color:var(--ink-soft);
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;padding:7px 11px;border-radius:999px;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .guest-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+  .guest-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 4px;
+    border-radius:999px;background:rgba(201,169,107,.3);color:var(--ink);font-size:9.5px;letter-spacing:0;
+  }
+  .guest-tab[aria-selected="true"] .guest-badge{background:var(--gold-2);color:#12100D}
+  .guest-add{border-style:dashed;color:var(--gold)}
+  .sel-guest{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:14px 0 2px;padding-top:11px;border-top:1px solid var(--line-soft);
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  }
+  .sel-guest:first-child{margin-top:0;padding-top:0;border-top:0}
+  .sel-guest-tag{letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:10.5px}
+
   .unsure{
     width:100%;margin-top:9px;border:1px dashed rgba(169,132,70,.55);background:transparent;color:var(--gold);
     font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;padding:9px 10px;border-radius:2px;cursor:pointer;
@@ -283,8 +318,13 @@
       <section class="panel">
         <div class="step">
           <h2><b>01</b> Services</h2>
-          <span class="hint">Tap to add · S / M / L = hair length</span>
+          <span class="hint" id="servicesHint">Tap to add · S / M / L = hair length</span>
         </div>
+        <div class="guest-block">
+          <span class="guest-label">Guests</span>
+          <div class="guest-row" id="guestRow" role="group" aria-label="Number of guests"></div>
+        </div>
+        <div class="guest-tabs" id="guestTabs" role="tablist" aria-label="Guest" hidden></div>
         <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Service categories"></div>
         <div id="picker" aria-live="polite"></div>
         <button type="button" class="unsure" id="unsureBtn" aria-pressed="false">Not sure yet? Let Eunju recommend</button>
@@ -442,8 +482,11 @@
   var itemsById = {};
   CATS.forEach(function (c) { c.items.forEach(function (it) { itemsById[it.id] = it; }); });
 
-  var selection = [];
-  var unsure = false;
+  /* ---------- guests: one selection list per person ---------- */
+  function makeGuest(sel) { return { sel: sel || [], unsure: false }; }
+  var guests = [makeGuest()];
+  var activeGuest = 0;
+  var guestPill = 1;              /* which party-size pill is chosen (4 = 4+) */
   var selectedTime = "14:00";
   var activeCat = "scalp";
   var sending = false;
@@ -452,6 +495,9 @@
   var catTabs = document.getElementById("catTabs");
   var picker = document.getElementById("picker");
   var unsureBtn = document.getElementById("unsureBtn");
+  var guestRow = document.getElementById("guestRow");
+  var guestTabs = document.getElementById("guestTabs");
+  var servicesHint = document.getElementById("servicesHint");
   var selectionList = document.getElementById("selectionList");
   var totalVal = document.getElementById("totalVal");
   var countHint = document.getElementById("countHint");
@@ -477,9 +523,12 @@
   function weekdayKey(s) { if (!s) return -1; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
   function isThursday(s) { return weekdayKey(s) === 4; }
   function money(n) { return n.toLocaleString("en-US") + " KRW"; }
+  function guestName(i) { return "Guest " + (i + 1); }
+  function curGuest() { return guests[activeGuest]; }
 
   function findSel(id) {
-    for (var i = 0; i < selection.length; i++) if (selection[i].id === id) return selection[i];
+    var list = curGuest().sel;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
   function priceOf(it, size) {
@@ -494,11 +543,83 @@
     if (it.priceMax) return money(it.price) + " – " + money(it.priceMax).replace(" KRW", "");
     return money(it.price);
   }
-  function selectionTotal() {
-    return selection.reduce(function (a, s) {
+  function guestTotal(g) {
+    return g.sel.reduce(function (a, s) {
       var it = itemsById[s.id];
       return it ? a + priceOf(it, s.size) : a;
     }, 0);
+  }
+  function guestsTotal() {
+    return guests.reduce(function (a, g) { return a + guestTotal(g); }, 0);
+  }
+  function anyUnsure() {
+    return guests.some(function (g) { return g.unsure; });
+  }
+  function guestLength(g) {
+    var order = { S: 0, M: 1, L: 2 };
+    var best = null;
+    g.sel.forEach(function (s) { if (s.size && (best === null || order[s.size] > order[best])) best = s.size; });
+    return best;
+  }
+  function serviceLine(s) {
+    var it = itemsById[s.id];
+    if (!it) return "";
+    return it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
+  }
+
+  /* ---------- party size + guest tabs ---------- */
+  function setGuestCount(n) {
+    guestPill = n;
+    var target = n === 4 ? Math.max(4, guests.length) : n;
+    while (guests.length < target) guests.push(makeGuest());
+    if (guests.length > target) guests.length = target;
+    if (activeGuest > guests.length - 1) activeGuest = guests.length - 1;
+    renderAll();
+  }
+
+  function renderGuests() {
+    guestRow.innerHTML = "";
+    [1, 2, 3, 4].forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "guest-pill";
+      b.setAttribute("aria-pressed", guestPill === n ? "true" : "false");
+      b.textContent = n === 4 ? "4+ Guests" : n + (n === 1 ? " Guest" : " Guests");
+      b.addEventListener("click", function () { setGuestCount(n); });
+      guestRow.appendChild(b);
+    });
+
+    var multi = guests.length > 1;
+    servicesHint.textContent = multi
+      ? guestName(activeGuest) + " — tap to add"
+      : "Tap to add · S / M / L = hair length";
+
+    if (!multi) { guestTabs.hidden = true; guestTabs.innerHTML = ""; return; }
+    guestTabs.hidden = false;
+    guestTabs.innerHTML = "";
+    guests.forEach(function (g, i) {
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = "guest-tab";
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-selected", i === activeGuest ? "true" : "false");
+      var badge = g.unsure ? "?" : String(g.sel.length);
+      t.innerHTML = "<span>" + guestName(i) + "</span><span class=\"guest-badge\">" + badge + "</span>";
+      t.addEventListener("click", function () { activeGuest = i; renderAll(); });
+      guestTabs.appendChild(t);
+    });
+    if (guestPill === 4 && guests.length < 9) {
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "guest-tab guest-add";
+      add.textContent = "+ Add guest";
+      add.addEventListener("click", function () {
+        guests.push(makeGuest());
+        activeGuest = guests.length - 1;
+        renderAll();
+      });
+      guestTabs.appendChild(add);
+    }
   }
 
   /* ---------- category tabs ---------- */
@@ -516,7 +637,7 @@
     });
   }
 
-  /* ---------- picker ---------- */
+  /* ---------- picker (for the active guest) ---------- */
   function renderPicker() {
     var cat = null;
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === activeCat) cat = CATS[i];
@@ -535,16 +656,16 @@
         (it.sub ? '<span class="pick-sub">' + it.sub + "</span>" : "") + "</span></span>" +
         '<span class="pick-price">' + (sel ? money(priceOf(it, sel.size)) : priceLabel(it)) + "</span>";
       main.addEventListener("click", function () {
+        var g = curGuest();
         if (findSel(it.id)) {
-          selection = selection.filter(function (s) { return s.id !== it.id; });
+          g.sel = g.sel.filter(function (s) { return s.id !== it.id; });
         } else {
           var entry = { id: it.id };
           if (it.sizes) entry.size = it.sizes.M ? "M" : (it.sizes.S ? "S" : Object.keys(it.sizes)[0]);
-          selection.push(entry);
+          g.sel.push(entry);
         }
-        setUnsure(false);
-        renderPicker();
-        renderSelection();
+        g.unsure = false;
+        renderAll();
       });
       wrap.appendChild(main);
 
@@ -559,8 +680,7 @@
           sb.innerHTML = k + " <b>" + it.sizes[k].toLocaleString("en-US") + "</b>";
           sb.addEventListener("click", function () {
             sel.size = k;
-            renderPicker();
-            renderSelection();
+            renderAll();
           });
           row.appendChild(sb);
         });
@@ -570,57 +690,88 @@
     });
   }
 
-  /* ---------- unsure ---------- */
-  function setUnsure(on) {
-    unsure = on;
-    unsureBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  /* ---------- not sure yet (per guest) ---------- */
+  function renderUnsure() {
+    unsureBtn.setAttribute("aria-pressed", curGuest().unsure ? "true" : "false");
   }
   unsureBtn.addEventListener("click", function () {
-    if (!unsure) { selection = []; setUnsure(true); }
-    else setUnsure(false);
-    renderPicker();
-    renderSelection();
+    var g = curGuest();
+    if (!g.unsure) { g.sel = []; g.unsure = true; }
+    else g.unsure = false;
+    renderAll();
   });
 
   /* ---------- selection + total ---------- */
   function renderSelection() {
     selectionList.innerHTML = "";
-    if (unsure) {
-      var u = document.createElement("div");
-      u.className = "sel-row";
-      u.innerHTML = '<div class="sel-name">Not sure yet — Eunju will recommend<em>at the salon</em></div>' +
-        '<div class="sel-right"><span class="sel-price">—</span></div>';
-      selectionList.appendChild(u);
-      totalVal.textContent = "—";
-      countHint.textContent = "To be recommended";
-      return;
-    }
-    if (!selection.length) {
+    var multi = guests.length > 1;
+    var rows = 0;
+
+    guests.forEach(function (g, gi) {
+      if (multi) {
+        var head = document.createElement("div");
+        head.className = "sel-guest";
+        var tag = g.unsure ? "recommend" : (g.sel.length ? g.sel.length + (g.sel.length === 1 ? " service" : " services") : "none yet");
+        head.innerHTML = "<span>" + guestName(gi) + "</span><span class=\"sel-guest-tag\">" + tag + "</span>";
+        selectionList.appendChild(head);
+      }
+
+      if (g.unsure) {
+        var u = document.createElement("div");
+        u.className = "sel-row";
+        u.innerHTML = '<div class="sel-name">Not sure yet — Eunju will recommend<em>at the salon</em></div>' +
+          '<div class="sel-right"><span class="sel-price">—</span></div>';
+        selectionList.appendChild(u);
+        rows++;
+        return;
+      }
+
+      if (!g.sel.length) {
+        if (multi) {
+          var e = document.createElement("p");
+          e.className = "sel-empty";
+          e.textContent = "No services yet.";
+          selectionList.appendChild(e);
+        }
+        return;
+      }
+
+      g.sel.forEach(function (s) {
+        var it = itemsById[s.id];
+        if (!it) return;
+        rows++;
+        var row = document.createElement("div");
+        row.className = "sel-row";
+        row.innerHTML = '<div class="sel-name">' + it.en + (s.size ? "<em>" + s.size + "</em>" : "") +
+          '</div><div class="sel-right"><span class="sel-price">' + money(priceOf(it, s.size)) +
+          '</span><button class="sel-x" type="button" aria-label="Remove">×</button></div>';
+        row.querySelector(".sel-x").addEventListener("click", function () {
+          g.sel = g.sel.filter(function (x) { return x.id !== s.id; });
+          renderAll();
+        });
+        selectionList.appendChild(row);
+      });
+    });
+
+    if (!rows) {
       var empty = document.createElement("p");
       empty.className = "sel-empty";
       empty.textContent = "No services selected yet.";
       selectionList.appendChild(empty);
-      totalVal.textContent = "—";
-      countHint.textContent = "0 services";
-      return;
     }
-    selection.forEach(function (s) {
-      var it = itemsById[s.id];
-      if (!it) return;
-      var row = document.createElement("div");
-      row.className = "sel-row";
-      row.innerHTML = '<div class="sel-name">' + it.en + (s.size ? "<em>" + s.size + "</em>" : "") +
-        '</div><div class="sel-right"><span class="sel-price">' + money(priceOf(it, s.size)) +
-        '</span><button class="sel-x" type="button" aria-label="Remove">×</button></div>';
-      row.querySelector(".sel-x").addEventListener("click", function () {
-        selection = selection.filter(function (x) { return x.id !== s.id; });
-        renderPicker();
-        renderSelection();
-      });
-      selectionList.appendChild(row);
-    });
-    totalVal.textContent = money(selectionTotal());
-    countHint.textContent = selection.length + (selection.length === 1 ? " service" : " services");
+
+    var total = guestsTotal();
+    var unsure = anyUnsure();
+    totalVal.textContent = total
+      ? money(total) + (unsure ? " +" : "")
+      : (unsure ? "Quote at salon" : "—");
+
+    if (multi) {
+      var n = guests.reduce(function (a, g) { return a + g.sel.length; }, 0);
+      countHint.textContent = guests.length + " guests · " + n + (n === 1 ? " service" : " services");
+    } else {
+      countHint.textContent = guests[0].sel.length + (guests[0].sel.length === 1 ? " service" : " services");
+    }
   }
 
   /* ---------- time slots ---------- */
@@ -703,20 +854,56 @@
     document.body.appendChild(sink);
   }
 
+  /* The length field takes a single value: Guest 1's own length wins,
+     otherwise the first guest who chose one. */
   function chosenLength() {
-    var order = { S: 0, M: 1, L: 2 };
     var best = null;
-    selection.forEach(function (s) { if (s.size && (best === null || order[s.size] > order[best])) best = s.size; });
+    for (var i = 0; i < guests.length; i++) {
+      var b = guestLength(guests[i]);
+      if (b) { best = b; break; }
+    }
     if (best === "S") return "Short - above the shoulder";
     if (best === "L") return "Long - below the chest";
     return "Medium - shoulder to chest";
   }
 
+  function noteLinesForSubmit() {
+    var multi = guests.length > 1;
+    var lines = ["Booked from seoul-hairsalon.github.io/book (Instagram bio page)"];
+    lines.push("Party size: " + guests.length + (guests.length === 1 ? " guest" : " guests"));
+
+    if (!multi) {
+      var g0 = guests[0];
+      var svc = g0.sel.map(serviceLine).filter(Boolean);
+      lines.push("Services: " + (g0.unsure || !svc.length ? FORM_FALLBACK : svc.join("; ")));
+    } else {
+      guests.forEach(function (g, i) {
+        var pre = "[Guest " + (i + 1) + "] ";
+        if (g.unsure) lines.push(pre + FORM_FALLBACK);
+        else if (!g.sel.length) lines.push(pre + "(no service chosen yet)");
+        else lines.push(pre + g.sel.map(serviceLine).filter(Boolean).join("; "));
+      });
+    }
+
+    var total = guestsTotal();
+    var unsure = anyUnsure();
+    var totalText = total ? money(total) : "to be quoted";
+    if (unsure) totalText += " + quote for the guest without a service";
+    lines.push("Estimated total: " + totalText + " (final price confirmed at consultation)");
+
+    var extra = noteInput.value.trim();
+    if (extra) lines.push("Hair & requests: " + extra);
+    lines.push("Payment at the salon — no prepayment.");
+    return lines;
+  }
+
   function submitBooking() {
     if (sending) return;
     var name = nameInput.value.trim();
-    if (!selection.length && !unsure) {
-      toast("Please choose a service — or tap “Not sure yet”.");
+    var missing = -1;
+    guests.forEach(function (g, i) { if (!g.sel.length && !g.unsure && missing === -1) missing = i; });
+    if (missing !== -1) {
+      toast((guests.length > 1 ? guestName(missing) + ": " : "") + "Please choose a service — or tap “Not sure yet”.");
       catTabs.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -728,19 +915,7 @@
     bookBtn.disabled = true;
 
     var dateParts = dateInput.value.split("-");
-    var total = selectionTotal();
-    var serviceLines = selection.map(function (s) {
-      var it = itemsById[s.id];
-      if (!it) return "";
-      return it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
-    }).filter(Boolean);
-
-    var noteLines = ["Booked from seoul-hairsalon.github.io/book (Instagram bio page)"];
-    noteLines.push("Services: " + (serviceLines.length ? serviceLines.join("; ") : FORM_FALLBACK));
-    noteLines.push("Estimated total: " + (total ? money(total) : "to be quoted") + " (final price confirmed at consultation)");
-    var extra = noteInput.value.trim();
-    if (extra) noteLines.push("Hair & requests: " + extra);
-    noteLines.push("Payment at the salon — no prepayment.");
+    var total = guestsTotal();
 
     var gform = document.createElement("form");
     gform.method = "POST";
@@ -756,11 +931,13 @@
     }
     field(FORM.name, name);
     var used = {};
-    selection.forEach(function (s) {
-      var opt = FORM_SERVICE[s.id] || FORM_FALLBACK;
-      if (used[opt]) return;
-      used[opt] = true;
-      field(FORM.services, opt);
+    guests.forEach(function (g) {
+      g.sel.forEach(function (s) {
+        var opt = FORM_SERVICE[s.id] || FORM_FALLBACK;
+        if (used[opt]) return;
+        used[opt] = true;
+        field(FORM.services, opt);
+      });
     });
     if (!Object.keys(used).length) field(FORM.services, FORM_FALLBACK);
     field(FORM.length, chosenLength());
@@ -768,19 +945,25 @@
     field(FORM.date + "_month", String(+dateParts[1]));
     field(FORM.date + "_day", String(+dateParts[2]));
     field(FORM.time, selectedTime === THU_SLOT ? "20:00 Thursdays only" : selectedTime);
-    field(FORM.note, noteLines.join("\n"));
+    field(FORM.note, noteLinesForSubmit().join("\n"));
     document.body.appendChild(gform);
     gform.submit();
     setTimeout(function () { gform.parentNode && gform.parentNode.removeChild(gform); }, 4000);
 
     lastBooking = {
-      services: selection.length
-        ? selection.map(function (s) {
-            var it = itemsById[s.id];
-            return it ? it.en + (s.size ? " · " + s.size : "") : "";
-          }).filter(Boolean)
-        : ["To be recommended by Eunju"],
+      party: guests.length,
+      services: guests.map(function (g, i) {
+        var names = g.unsure
+          ? ["To be recommended by Eunju"]
+          : g.sel.map(function (s) {
+              var it = itemsById[s.id];
+              return it ? it.en + (s.size ? " · " + s.size : "") : "";
+            }).filter(Boolean);
+        if (!names.length) names = ["No service chosen"];
+        return (guests.length > 1 ? guestName(i) + " — " : "") + names.join(", ");
+      }),
       total: total,
+      unsure: anyUnsure(),
       date: dateInput.value,
       time: selectedTime,
       name: name
@@ -803,10 +986,23 @@
       ["Time", lastBooking.time],
       ["Name", lastBooking.name]
     ];
+    if (lastBooking.party > 1) rows.splice(1, 0, ["Guests", lastBooking.party + " people"]);
     doneList.innerHTML = rows.map(function (r) {
       return '<div class="done-row"><dt>' + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
     }).join("");
-    doneTotal.textContent = lastBooking.total ? money(lastBooking.total) : "Quoted at the salon";
+    doneTotal.textContent = lastBooking.total
+      ? money(lastBooking.total) + (lastBooking.unsure ? " +" : "")
+      : "Quoted at the salon";
+  }
+
+  function renderAll() {
+    renderGuests();
+    renderCats();
+    renderPicker();
+    renderUnsure();
+    renderSelection();
+    renderSlots();
+    if (lastBooking) renderDone();
   }
 
   bookingForm.addEventListener("submit", function (e) {
@@ -816,22 +1012,19 @@
   document.getElementById("againBtn").addEventListener("click", function () {
     bookingDone.hidden = true;
     bookingForm.hidden = false;
-    selection = [];
-    setUnsure(false);
+    guests = [makeGuest()];
+    activeGuest = 0;
+    guestPill = 1;
     lastBooking = null;
     nameInput.value = "";
     noteInput.value = "";
-    renderPicker();
-    renderSelection();
+    renderAll();
     bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   dateInput.addEventListener("change", renderSlots);
 
-  renderCats();
-  renderPicker();
-  renderSelection();
-  renderSlots();
+  renderAll();
 })();
 </script>
 </body>
