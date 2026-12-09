@@ -209,6 +209,7 @@
   .lang{
     border:1px solid var(--line);background:transparent;color:var(--ink-soft);
     font-family:var(--sans);font-size:11px;letter-spacing:.12em;padding:8px 12px;border-radius:999px;cursor:pointer;
+    flex:0 0 auto;white-space:nowrap;
     transition:border-color .25s,color .25s;
   }
   .lang:hover{border-color:var(--gold);color:var(--gold)}
@@ -225,11 +226,16 @@
   @media (max-width:760px){.head-ig{font-size:9.5px;letter-spacing:.02em;gap:5px;padding:6px 5px}.head-ig svg{width:14px;height:14px}}
   @media (max-width:520px){.brand-sub{display:none}.brand-mark{font-size:19px}}
   @media (max-width:430px){
-    .head-ig{font-size:9px;letter-spacing:0;gap:4px;padding:6px 4px}
-    .head-ig svg{width:13px;height:13px}
-    .lang{font-size:10.5px;letter-spacing:.08em;padding:7px 10px}
+    .site-head{gap:12px}
+    .head-ig{font-size:9px;letter-spacing:0;gap:3px;padding:5px 3px}
+    .head-ig svg{width:12px;height:12px}
+    .lang{font-size:10.5px;letter-spacing:.06em;padding:7px 10px}
   }
-  @media (max-width:340px){.head-ig .ig-handle{display:none}.head-ig{padding:7px 6px}}
+  @media (max-width:380px){
+    .head-ig .ig-handle{display:none}
+    .head-ig{padding:7px 6px}
+    .head-ig svg{width:14px;height:14px}
+  }
 
   /* ---------- buttons ---------- */
   .btn{
