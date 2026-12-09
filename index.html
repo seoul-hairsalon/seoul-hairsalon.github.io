@@ -489,7 +489,43 @@
   .lightbox .lb-close{position:absolute;top:clamp(10px,2vw,20px);right:clamp(10px,2vw,20px);width:42px;height:42px;border-radius:999px;border:1px solid rgba(243,235,221,.35);background:rgba(18,16,13,.5);color:#F3EBDD;font-size:20px;line-height:1;cursor:pointer}
   body.lb-open{overflow:hidden}
 
+  /* about: text side */
+  .about-quote{
+    font-family:var(--serif);font-size:clamp(20px,2.3vw,26px);line-height:1.45;color:var(--ink);
+    margin:0 0 10px;
+  }
+  .about-quote-by{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
+  .about-points{border-top:1px solid var(--line)}
+  .about-points>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+  .about-points b{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:400;padding-top:3px}
+  .about-points h3{font-size:clamp(16px,1.8vw,19px);line-height:1.3}
+  .about-points p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+  /* instagram band */
+  .ig-section{padding:clamp(18px,3vw,28px) 0}
+  .ig-band{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    background:var(--dark);color:#F3EBDD;text-decoration:none;border-radius:3px;
+    padding:clamp(20px,3vw,28px) clamp(20px,3.4vw,34px);transition:background .3s;
+  }
+  .ig-band:hover{background:#1B1712}
+  .ig-kicker{display:block;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);margin-bottom:7px}
+  .ig-title{display:block;font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);line-height:1.28}
+  .ig-title b{font-weight:400;color:var(--gold-2)}
+  .ig-arrow{flex:0 0 auto;font-size:clamp(20px,2.4vw,26px);color:var(--gold-2);line-height:1}
+  @media (max-width:560px){.ig-band{flex-direction:column;align-items:flex-start;gap:14px}}
+
   /* work / videos */
+  .work-slots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,26px)}
+  .work-slot{
+    display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+    aspect-ratio:9/13;padding:clamp(16px,2.2vw,22px);border:1px dashed rgba(169,132,70,.5);border-radius:2px;
+    background:linear-gradient(180deg,#F7F1E6 0%,#FCF8F0 100%);
+  }
+  .work-slot-tag{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0}
+  .work-slot-text{font-family:var(--serif);font-size:clamp(16px,1.9vw,21px);line-height:1.3;margin:0;color:var(--ink)}
+  @media (max-width:760px){.work-slots{grid-template-columns:1fr}.work-slot{aspect-ratio:auto;min-height:132px}}
+
   .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px)}
   .work-item figure{margin:0}
   .work-media{
@@ -856,9 +892,9 @@
   <nav class="nav" aria-label="Primary">
     <a href="#about" data-ko="스타일리스트">Stylist</a>
     <a href="#spa" data-ko="헤드스파">Head Spa</a>
-    <a href="#work" data-ko="영상">Work</a>
     <a href="#menu" data-ko="가격표">Price list</a>
     <a href="#visit" data-ko="오시는 길">Visit</a>
+    <a href="#work" data-ko="포트폴리오">Portfolio</a>
   </nav>
   <div class="head-right">
     <button class="lang" id="langBtn" type="button" aria-label="Switch to Korean">한국어</button>
@@ -1009,15 +1045,47 @@
             <div><dt>Languages</dt><dd>English menu · 한국어</dd></div>
           </dl>
         </div>
-        <div>
-          <div class="portrait">
-            <video src="videos/reels_before_after_v4.mp4" poster="assets/poster_before_after.jpg"
-                   muted loop playsinline preload="none" data-autoplay-inview
-                   aria-label="Before and after hair transformation by Eunju"></video>
+        <div class="about-side">
+          <p class="about-quote" data-ko="&ldquo;사진 한 장이면 충분합니다. 컬, 톤, 기장 — 거기서 상담을 시작합니다.&rdquo;">&ldquo;Bring one photo — a curl, a tone, a length. The consultation starts there.&rdquo;</p>
+          <p class="about-quote-by">Eunju · Master director, RE.LABEL Hair</p>
+          <div class="about-points">
+            <div>
+              <b>01</b>
+              <div>
+                <h3 data-ko="상담이 먼저">Consultation first</h3>
+                <p data-ko="시술 전에 모발 상태와 원하는 결을 함께 확인합니다. 영어로.">Hair condition and the finish you want, checked together before anything starts — in English.</p>
+              </div>
+            </div>
+            <div>
+              <b>02</b>
+              <div>
+                <h3 data-ko="가격은 미리">Prices before you sit</h3>
+                <p data-ko="모든 시술과 S/M/L 기장별 금액을 이 페이지에 그대로 적어 두었습니다.">Every service and its S / M / L sizes are written out on this page, before the first cut.</p>
+              </div>
+            </div>
+            <div>
+              <b>03</b>
+              <div>
+                <h3 data-ko="한 자리에서 끝까지">One chair, one stylist</h3>
+                <p data-ko="헤드스파부터 펌, 컬러까지 은주가 직접 합니다.">From the head spa to the perm and the colour, Eunju does the work herself.</p>
+              </div>
+            </div>
           </div>
-          <p class="caption-line"><span data-ko="비포 · 애프터">Before · After</span><span>RE.LABEL Hair · Myeongdong</span></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig-section" aria-label="Instagram portfolio">
+    <div class="wrap">
+      <a class="ig-band" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">
+        <span class="ig-band-txt">
+          <span class="ig-kicker" data-ko="포트폴리오">Portfolio</span>
+          <span class="ig-title" data-ko="인스타그램에서 실제 시술 더 보기 · <b>@re.label.hair_eunju</b>">See more real work on Instagram · <b>@re.label.hair_eunju</b></span>
+        </span>
+        <span class="ig-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
 
@@ -1121,60 +1189,11 @@
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="section work" id="work" aria-labelledby="workTitle">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="sec-label"><b>03</b> The work</div>
-        <div>
-          <h2 id="workTitle" data-ko="머리카락이<br><em>바뀌는 순간.</em>">The moment<br><em>it changes.</em></h2>
-          <p class="lead" data-ko="은주의 실제 시술 기록입니다. 파마 사진은 누르면 크게 볼 수 있고, 영상은 소리 없이 재생되며 재생 버튼을 누르면 소리와 함께 볼 수 있습니다.">Real appointments, photographed in the chair. Tap the perm photo for the full size; the clip plays quietly on its own — press play for sound and full control.</p>
-        </div>
-      </div>
-
-      <div class="work-grid">
-        <div class="work-item">
-          <figure>
-            <a class="work-media" href="images/perm-wave-front.jpg" data-lb
-               aria-label="Open the wavy perm result in full size">
-              <span class="work-tag">Perm · Wave</span>
-              <img src="images/perm-wave-front.jpg" width="794" height="1400" loading="lazy" decoding="async"
-                   alt="Glossy C-curl wave perm on long dark hair, front view — finished by Eunju at RE.LABEL Hair, Myeongdong, Seoul">
-            </a>
-            <figcaption class="work-cap">
-              <h3 data-ko="웨이브 파마">Wavy perm</h3>
-              <span>C-curl · RE.LABEL</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="work-item">
-          <figure>
-            <div class="work-media">
-              <span class="work-tag">Before · After</span>
-              <video src="videos/reels_before_after_v4.mp4" poster="assets/poster_before_after.jpg"
-                     muted loop playsinline controls preload="none" data-autoplay-inview
-                     aria-label="Before and after transformation by Eunju"></video>
-            </div>
-            <figcaption class="work-cap">
-              <h3 data-ko="비포 &amp; 애프터">Before &amp; after</h3>
-              <span>00:11 · RE.LABEL</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="work-note">
-        <p data-ko="인스타그램에서 더 많은 작업을 볼 수 있습니다. 예약은 DM으로 받습니다.">More work, and the rest of the week's chairs, live on Instagram. Bookings are taken by DM.</p>
-        <a class="btn ghost sm" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">@re.label.hair_eunju <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
   <!-- MENU -->
   <section class="section menu" id="menu" aria-labelledby="menuTitle">
     <div class="wrap">
       <div class="section-head">
-        <div class="sec-label"><b>04</b> Price list</div>
+        <div class="sec-label"><b>03</b> Price list</div>
         <div>
           <h2 id="menuTitle" data-ko="공식 가격표,<br><em>그대로.</em>">The price list,<br><em>priced plainly.</em></h2>
           <p class="lead" data-ko="모든 금액은 한국 원(KRW). S · M · L은 모발 기장(짧음·중간·김)입니다. 모발 상태에 따라 최종 금액이 달라질 수 있습니다.">All prices in Korean won. S, M and L are hair length — short, medium and long — and the size is confirmed at the consultation.</p>
@@ -1439,7 +1458,7 @@
   <section class="section booking" id="book" aria-labelledby="bookTitle">
     <div class="wrap">
       <div class="section-head">
-        <div class="sec-label"><b>05</b> Booking</div>
+        <div class="sec-label"><b>04</b> Booking</div>
         <div>
           <h2 id="bookTitle" data-ko="예약 요청,<br><em>1분이면 충분합니다.</em>">Your request,<br><em>in a minute.</em></h2>
           <p class="lead" data-ko="시술과 기장(S/M/L), 날짜, 시간을 고르고 이름만 적은 뒤 <b>예약하기</b>를 누르면 예약이 바로 접수됩니다. 금액은 매장에서 현장 결제합니다.">Pick your services and size, the day and the hour, add your name, and tap <b>Book Now</b> — the booking goes straight to Eunju. You pay at the salon.</p>
@@ -1573,7 +1592,7 @@
   <section class="section visit" id="visit" aria-labelledby="visitTitle">
     <div class="wrap">
       <div class="section-head">
-        <div class="sec-label"><b>06</b> Visit</div>
+        <div class="sec-label"><b>05</b> Visit</div>
         <div>
           <h2 id="visitTitle" data-ko="명동역에서<br><em>1분.</em>">One minute<br><em>from the exit.</em></h2>
           <p class="lead" data-ko="명동역 4호선 6번 또는 8번 출구로 나와 명동8가길로 들어서면 바로입니다. 건물 6층.">Out of Myeongdong Station Exit 6 or 8, onto Myeongdong 8ga-gil — the salon is on the sixth floor of the same block.</p>
@@ -1648,7 +1667,7 @@
   <section class="section faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <div class="section-head">
-        <div class="sec-label"><b>07</b> Questions</div>
+        <div class="sec-label"><b>06</b> Questions</div>
         <div>
           <h2 id="faqTitle" data-ko="자주 묻는 질문">Before you come</h2>
         </div>
@@ -1681,6 +1700,36 @@
       </div>
     </div>
   </section>
+
+  <!-- PORTFOLIO (kept at the end: new photos and clips are added here) -->
+  <section class="section work" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="sec-label"><b>07</b> Portfolio</div>
+        <div>
+          <h2 id="workTitle" data-ko="시술 갤러리,<br><em>한 컷씩 쌓입니다.</em>">The gallery,<br><em>one appointment at a time.</em></h2>
+          <p class="lead" data-ko="새 시술 사진과 릴스가 이 자리에 하나씩 추가됩니다. 이번 주 작업은 인스타그램에 가장 먼저 올라갑니다.">New photos and clips from the chair are added here, one at a time. What was done this week goes up on Instagram first.</p>
+        </div>
+      </div>
+
+      <div class="work-slots">
+        <div class="work-slot">
+          <p class="work-slot-tag">Next · Perm</p>
+          <p class="work-slot-text" data-ko="다음 파마 결과가 이 자리에 들어갑니다.">The next perm result goes in this frame.</p>
+        </div>
+        <div class="work-slot">
+          <p class="work-slot-tag">Next · Colour</p>
+          <p class="work-slot-text" data-ko="다음 컬러 작업이 이 자리에 들어갑니다.">The next colour result goes in this frame.</p>
+        </div>
+      </div>
+
+      <div class="work-note">
+        <p data-ko="지금까지의 작업은 인스타그램에 모두 올라가 있습니다. 예약 문의는 DM으로도 받습니다.">Everything shot so far is on Instagram — and bookings are taken by DM too.</p>
+        <a class="btn ghost sm" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">@re.label.hair_eunju <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
