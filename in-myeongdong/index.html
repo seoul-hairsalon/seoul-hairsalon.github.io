@@ -336,10 +336,13 @@
 
   /* ---------- head spa spotlight (top) ---------- */
   .spa-top{
-    background:var(--dark);color:#F3EBDD;padding:clamp(40px,5.6vw,72px) 0;
+    background:
+      radial-gradient(760px 380px at 84% 12%,rgba(201,169,107,.13),transparent 62%),
+      var(--dark);
+    color:#F3EBDD;padding:clamp(40px,5.6vw,72px) 0;
     border-top:1px solid rgba(243,235,221,.14);
   }
-  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end}
+  .spa-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center}
   .spa-top .eyebrow{color:var(--gold-2)}
   .spa-top .eyebrow::before{background:var(--gold-2)}
   .spa-top h2{color:#F7F1E6;font-size:clamp(26px,3.5vw,40px);line-height:1.08;margin-top:14px}
