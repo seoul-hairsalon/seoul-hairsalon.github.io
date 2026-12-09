@@ -207,7 +207,11 @@
     margin:12px 0 0;padding:11px 12px;border-left:2px solid var(--gold);background:rgba(201,169,107,.12);
     font-size:12px;line-height:1.5;color:var(--ink-soft);
   }
-  .toast{margin-top:10px;padding:10px 12px;border-radius:2px;background:#FBF0DE;color:#7A5417;font-size:12px;display:none}
+  .toast{
+    position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
+    background:var(--ink);color:#F6EFE3;padding:12px 14px;border-radius:3px;font-size:12.5px;line-height:1.5;
+    box-shadow:0 10px 26px rgba(27,24,21,.24);display:none;
+  }
   .toast.show{display:block}
 
   /* confirmation */
@@ -712,10 +716,10 @@
     var name = nameInput.value.trim();
     if (!selection.length && !unsure) {
       toast("Please choose a service — or tap “Not sure yet”.");
-      document.getElementById("confirm").scrollIntoView({ behavior: "smooth", block: "center" });
+      catTabs.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (!dateInput.value) { toast("Please choose a date."); return; }
+    if (!dateInput.value) { toast("Please choose a date."); dateInput.focus(); return; }
     if (!name) { toast("Please add your name or Instagram handle."); nameInput.focus(); return; }
     if (navigator.onLine === false) { toast("Check your internet connection and try again."); return; }
 
