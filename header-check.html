@@ -13,44 +13,11 @@
 </style>
 </head>
 <body>
-<div id="out">measuring…</div>
+
 <div class="row">
-  <div class="box"><div class="cap">390 × 844</div><iframe id="f390" src="./" width="390" height="300"></iframe></div>
-  <div class="box"><div class="cap">360 × 640</div><iframe id="f360" src="./" width="360" height="300"></iframe></div>
+  <div class="box"><div class="cap">390</div><iframe id="f390" src="/?v=3" width="390" height="300"></iframe></div>
+  <div class="box"><div class="cap">360</div><iframe id="f360" src="/?v=3" width="360" height="300"></iframe></div>
 </div>
-<script>
-  window.addEventListener('load', function () {
-    var lines = [];
-    document.querySelectorAll('iframe').forEach(function (f) {
-      try {
-        var d = f.contentDocument;
-        var head = d.getElementById('siteHead');
-        var ig = d.querySelector('.head-ig');
-        var book = d.querySelector('.head-right .btn');
-        var handle = d.querySelector('.head-ig .ig-handle');
-        var cs = getComputedStyle(head);
-        var contentW = head.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        var hr = d.querySelector('.head-right').getBoundingClientRect().width;
-        var brand = d.querySelector('.brand').getBoundingClientRect().width;
-        var bk = book.getBoundingClientRect();
-        lines.push(
-          'vw=' + d.documentElement.clientWidth +
-          ' content=' + Math.round(contentW) +
-          ' needed=' + Math.round(brand + hr) +
-          ' gap=' + Math.round(contentW - brand - hr) +
-          ' igW=' + Math.round(ig.getBoundingClientRect().width) +
-          ' igFont=' + getComputedStyle(ig).fontSize +
-          ' handle=' + (handle ? getComputedStyle(handle).display : '-') +
-          ' bookRight=' + Math.round(bk.right) +
-          ' bookFits=' + (bk.right <= d.documentElement.clientWidth + 0.5) +
-          ' headerScrollW=' + head.scrollWidth +
-          ' docScrollW=' + d.documentElement.scrollWidth +
-          ' lang=' + d.documentElement.lang
-        );
-      } catch (e) { lines.push('ERR ' + e.message); }
-    });
-    document.getElementById('out').textContent = lines.join('\n');
-  });
-</script>
+
 </body>
 </html>
