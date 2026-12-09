@@ -208,7 +208,8 @@
     font-size:12px;line-height:1.5;color:var(--ink-soft);
   }
   .toast{
-    position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:calc(100% - 28px);max-width:480px;
     background:var(--ink);color:#F6EFE3;padding:12px 14px;border-radius:3px;font-size:12.5px;line-height:1.5;
     box-shadow:0 10px 26px rgba(27,24,21,.24);display:none;
   }
