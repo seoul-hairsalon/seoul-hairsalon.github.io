@@ -19,16 +19,16 @@
 <meta property="og:title" content="Seoul Hair Salon in Myeongdong · Eunju | Korean Head Spa &amp; Hair Stylist">
 <meta property="og:description" content="Korean head spa (9, 15, 18 step), digital perm, colour and haircut with Eunju — a Seoul hair salon in Myeongdong, 6F above Ediya Coffee, 1 min from Exit 6. English menu, S/M/L prices.">
 <meta property="og:url" content="https://seoul-hairsalon.github.io/">
-<meta property="og:image" content="https://seoul-hairsalon.github.io/assets/poster_blonde.jpg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1920">
-<meta property="og:image:alt" content="Blonde hair transformation by Eunju at RE.LABEL Hair, Myeongdong, Seoul">
+<meta property="og:image" content="https://seoul-hairsalon.github.io/images/perm-wave-front.jpg">
+<meta property="og:image:width" content="794">
+<meta property="og:image:height" content="1400">
+<meta property="og:image:alt" content="Glossy wave perm by Eunju at RE.LABEL Hair, Myeongdong, Seoul">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seoul Hair Salon in Myeongdong · Eunju | Korean Head Spa">
 <meta name="twitter:description" content="A Seoul hair salon in Myeongdong — Eunju. Korean head spa, digital perm, colour and haircut. English menu, S/M/L prices, English booking.">
-<meta name="twitter:image" content="https://seoul-hairsalon.github.io/assets/poster_blonde.jpg">
+<meta name="twitter:image" content="https://seoul-hairsalon.github.io/images/perm-wave-front.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
   "alternateName": ["Eunju Hair Myeongdong", "RE.LABEL Hair Eunju", "은주 헤어 명동", "명동 미용실 은주"],
   "description": "Seoul hair salon in Myeongdong, led by stylist Eunju on the 6th floor above Ediya Coffee. Korean head spa (9, 15 and 18 step), Korean digital perm, haircut, hair treatment, colour and balayage, with an English menu.",
   "url": "https://seoul-hairsalon.github.io/",
-  "image": "https://seoul-hairsalon.github.io/assets/poster_blonde.jpg",
+  "image": "https://seoul-hairsalon.github.io/images/perm-wave-front.jpg",
   "telephone": "+82-2-318-7555",
   "priceRange": "₩20,000 – ₩500,000",
   "currenciesAccepted": "KRW",
@@ -261,7 +261,6 @@
   .hero-cta .btn .cta-line{font-size:12.5px;letter-spacing:.13em;font-weight:500;line-height:1.2}
   .hero-cta .btn .cta-sub{font-size:10px;letter-spacing:.08em;text-transform:none;opacity:.72;line-height:1.2}
   .hero-cta .btn.gold{box-shadow:0 20px 34px -22px rgba(169,132,70,.95)}
-  .hero-cta .btn.cta-book{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
   .hero-link{margin-top:18px}
   .hero-link a{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(134,124,110,.5);padding-bottom:2px}
   .hero-link a:hover{color:var(--gold);border-color:var(--gold)}
@@ -497,8 +496,9 @@
     position:relative;overflow:hidden;background:#E7DDCB;aspect-ratio:9/13;
     border-radius:2px;cursor:pointer;
   }
-  .work-media video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-  .work-item:hover .work-media video{transform:scale(1.02)}
+  a.work-media{display:block;text-decoration:none}
+  .work-media video,.work-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .work-item:hover .work-media video,.work-item:hover .work-media img{transform:scale(1.02)}
   .work-tag{
     position:absolute;left:14px;top:14px;z-index:2;
     background:rgba(18,16,13,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
@@ -839,11 +839,7 @@
           Eunju's chair in a Seoul hair salon in Myeongdong — 6F above Ediya Coffee, one minute from Myeongdong Station Exit 6. English menu, English booking and S/M/L prices, from a 9-step Korean head spa to digital perm and balayage.
         </p>
         <div class="hero-cta">
-          <a class="btn gold cta-dm" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
-            <span class="cta-line" data-ko="지금 예약 · 온라인 예약서">Book Now · Reservation Form</span>
-            <span class="cta-sub">1 minute · English</span>
-          </a>
-          <a class="btn cta-book" href="#book">
+          <a class="btn gold" href="#book">
             <span class="cta-line" data-ko="온라인 예약">Reserve Online</span>
             <span class="cta-sub" data-ko="시술 · S/M/L · 시간 선택">Service · size · time</span>
           </a>
@@ -896,8 +892,8 @@
           <div class="spa-step"><span data-ko="18단계 · 100분">18 steps · 100 min</span><b>₩250,000</b></div>
         </div>
         <div class="spa-top-cta">
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
-            <span data-ko="헤드스파 예약 · 온라인 예약서">Book a head spa</span>
+          <a class="btn" href="#book">
+            <span data-ko="헤드스파 예약">Book a head spa</span>
           </a>
           <a class="btn ghost" href="#spa"><span data-ko="헤드스파 자세히 보기 ↓">What the steps are ↓</span></a>
         </div>
@@ -931,8 +927,8 @@
             <li data-ko="영어 상담">English consultation</li>
           </ul>
           <div class="perm-actions">
-            <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener">
-              <span data-ko="예약하기 · 온라인 예약서">Book now — Reservation Form</span>
+            <a class="btn gold" href="#book">
+              <span data-ko="지금 예약">Book now</span>
             </a>
             <a class="btn ghost" href="#menu"><span data-ko="펌 가격 보기">Perm prices</span></a>
           </div>
@@ -1090,22 +1086,22 @@
         <div class="sec-label"><b>03</b> The work</div>
         <div>
           <h2 id="workTitle" data-ko="머리카락이<br><em>바뀌는 순간.</em>">The moment<br><em>it changes.</em></h2>
-          <p class="lead" data-ko="은주의 실제 시술 영상입니다. 소리 없이 재생되며, 재생 버튼을 누르면 소리와 함께 볼 수 있습니다.">Real appointments, filmed in the chair. Both clips play quietly on their own — press play for sound and full control.</p>
+          <p class="lead" data-ko="은주의 실제 시술 기록입니다. 파마 사진은 누르면 크게 볼 수 있고, 영상은 소리 없이 재생되며 재생 버튼을 누르면 소리와 함께 볼 수 있습니다.">Real appointments, photographed in the chair. Tap the perm photo for the full size; the clip plays quietly on its own — press play for sound and full control.</p>
         </div>
       </div>
 
       <div class="work-grid">
         <div class="work-item">
           <figure>
-            <div class="work-media">
-              <span class="work-tag">Blonde · Colour</span>
-              <video src="videos/reels_blonde_eunju_ig.mp4" poster="assets/poster_blonde.jpg"
-                     muted loop playsinline controls preload="none" data-autoplay-inview
-                     aria-label="Blonde colour transformation by Eunju"></video>
-            </div>
+            <a class="work-media" href="images/perm-wave-front.jpg" data-lb
+               aria-label="Open the wavy perm result in full size">
+              <span class="work-tag">Perm · Wave</span>
+              <img src="images/perm-wave-front.jpg" width="794" height="1400" loading="lazy" decoding="async"
+                   alt="Glossy C-curl wave perm on long dark hair, front view — finished by Eunju at RE.LABEL Hair, Myeongdong, Seoul">
+            </a>
             <figcaption class="work-cap">
-              <h3 data-ko="블론드 톤 작업">Blonde, toned</h3>
-              <span>00:11 · RE.LABEL</span>
+              <h3 data-ko="웨이브 파마">Wavy perm</h3>
+              <span>C-curl · RE.LABEL</span>
             </figcaption>
           </figure>
         </div>
@@ -1667,8 +1663,7 @@
 </footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSehvJRHCPwVZT6-mSyh2tASdgqpCCtyaW_2MldpOYFK_G-jhA/viewform" target="_blank" rel="noopener"><span data-ko="지금 예약 · 온라인 예약서">Book Now · Reservation Form</span></a>
-  <a class="btn" href="#book"><span data-ko="온라인 예약">Reserve Online</span></a>
+  <a class="btn gold" href="#book"><span data-ko="온라인 예약">Reserve Online</span></a>
 </div>
 
 <div class="lightbox" id="lightbox" hidden>

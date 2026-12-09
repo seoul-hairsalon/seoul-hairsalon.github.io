@@ -12,9 +12,9 @@ English one-page site for stylist **Eunju**, a Seoul hair salon in Myeongdong (R
 | `index.html` | The whole site — hero, stylist, Korean head spa, reels, official price list, booking form, map & directions, FAQ. |
 | `in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (canonical + OG URL differ). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
 | `images/directions-map.jpg` | Walk-in directions graphic (Exit 6 → Nature Republic → LIFEWORK COFFEE → 6F above EDIYA COFFEE). |
-| `videos/reels_blonde_eunju_ig.mp4` | Blonde transformation reel (autoplay, muted, loop, controls). |
-| `videos/reels_before_after_v4.mp4` | Before & after reel. |
-| `assets/poster_*.jpg` | Poster frames for the two videos (also the Open Graph image). |
+| `videos/perm-before-after.mp4` | Wave-perm before & after reel (the perm band on the page). |
+| `videos/reels_before_after_v4.mp4` | Before & after reel (the work section). |
+| `assets/poster_*.jpg`, `assets/perm-before-after-poster.jpg` | Poster frames for the videos. |
 | `robots.txt`, `sitemap.xml` | Crawling and sitemap — both URLs, with video and image entries. |
 
 ## The price list (as supplied by the salon)

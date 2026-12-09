@@ -8,8 +8,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/assets/poster_blonde.jpg</image:loc>
-      <image:title>Blonde transformation — Eunju, Seoul hair salon in Myeongdong</image:title>
+      <image:loc>https://seoul-hairsalon.github.io/images/perm-wave-front.jpg</image:loc>
+      <image:title>Wave perm, front view — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
       <image:loc>https://seoul-hairsalon.github.io/assets/poster_before_after.jpg</image:loc>
@@ -20,10 +20,10 @@
       <image:title>Directions from Myeongdong Station Exit 6 to the salon</image:title>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/poster_blonde.jpg</video:thumbnail_loc>
-      <video:title>Blonde colour and tone in Myeongdong, Seoul</video:title>
-      <video:description>Blonde transformation filmed in the chair at a Seoul hair salon in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/reels_blonde_eunju_ig.mp4</video:content_loc>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/perm-before-after-poster.jpg</video:thumbnail_loc>
+      <video:title>Wave perm before and after in Myeongdong, Seoul</video:title>
+      <video:description>A C-curl wave perm on long hair, filmed in the chair at a Seoul hair salon in Myeongdong.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/perm-before-after.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
     <video:video>
