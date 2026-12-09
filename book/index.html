@@ -243,7 +243,7 @@
     border-bottom:1px solid rgba(134,124,110,.5);padding-bottom:2px;
   }
   .more:active{color:var(--gold);border-color:var(--gold)}
-  .foot{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+  .foot{font-size:10px;letter-spacing:.12em;color:var(--muted);margin:14px 0 0}
   .foot a{text-decoration:none;color:var(--muted)}
   @media (min-width:560px){
     .shell{padding-bottom:44px}
@@ -373,7 +373,7 @@
 
   <footer>
     <a class="more" href="https://seoul-hairsalon.github.io/">View salon photos &amp; full info →</a>
-    <p class="foot"><a href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">@re.label.hair_eunju</a> · RE.LABEL Hair · Eunju</p>
+    <p class="foot"><a href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">@re.label.hair_eunju</a> · Myeongdong, Seoul</p>
   </footer>
 </div>
 
@@ -528,7 +528,7 @@
       main.setAttribute("aria-pressed", sel ? "true" : "false");
       main.innerHTML = '<span class="pick-name"><span>' + it.en +
         (it.sub ? '<span class="pick-sub">' + it.sub + "</span>" : "") + "</span></span>" +
-        '<span class="pick-price">' + priceLabel(it) + "</span>";
+        '<span class="pick-price">' + (sel ? money(priceOf(it, sel.size)) : priceLabel(it)) + "</span>";
       main.addEventListener("click", function () {
         if (findSel(it.id)) {
           selection = selection.filter(function (s) { return s.id !== it.id; });
