@@ -2134,7 +2134,7 @@
       });
     });
 
-    if (!rows) {
+    if (!rows && !multi) {
       var empty = document.createElement("p");
       empty.className = "sel-empty";
       empty.textContent = ko ? "아직 선택한 시술이 없습니다." : "No services selected yet.";
