@@ -212,8 +212,19 @@
     transition:border-color .25s,color .25s;
   }
   .lang:hover{border-color:var(--gold);color:var(--gold)}
+  .head-ig{
+    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+    text-decoration:none;color:var(--ink-soft);white-space:nowrap;line-height:1;
+    font-size:10.5px;letter-spacing:.06em;padding:7px 8px;border-radius:999px;
+    border:1px solid transparent;
+    transition:color .25s,border-color .25s;
+  }
+  .head-ig svg{width:15px;height:15px;flex:0 0 auto;display:block}
+  .head-ig:hover,.head-ig:focus-visible{color:var(--gold);border-color:var(--line)}
   @media (max-width:900px){.nav{display:none}}
+  @media (max-width:760px){.head-ig{font-size:9.5px;letter-spacing:.02em;gap:5px;padding:6px 5px}.head-ig svg{width:14px;height:14px}}
   @media (max-width:520px){.brand-sub{display:none}.brand-mark{font-size:19px}}
+  @media (max-width:430px){.head-ig .ig-handle{display:none}.head-ig{padding:7px 6px}}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -941,6 +952,15 @@
   </nav>
   <div class="head-right">
     <button class="lang" id="langBtn" type="button" aria-label="Switch to Korean">한국어</button>
+    <a class="head-ig" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener"
+       aria-label="Instagram @re.label.hair_eunju — opens in a new tab" title="@re.label.hair_eunju on Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/>
+        <circle cx="12" cy="12" r="4.1"/>
+        <circle cx="17.15" cy="6.85" r="1.05" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="ig-handle">@re.label.hair_eunju</span>
+    </a>
     <a class="btn sm gold" href="#book" data-ko="예약">Book</a>
   </div>
 </header>
