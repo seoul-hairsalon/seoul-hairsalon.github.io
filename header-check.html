@@ -4,47 +4,50 @@
 <meta charset="utf-8">
 <title>Header check (temporary)</title>
 <style>
-  body{margin:0;padding:10px;background:#d9d2c6;font:12px/1.4 monospace}
-  h1{font-size:12px;margin:0 0 8px}
-  .row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
-  .box{background:#fff;padding:4px}
-  .cap{font-size:11px;background:#fff;padding:2px 4px}
-  iframe{display:block;border:1px solid #999;background:#F8F3EA}
-  #out{white-space:pre;background:#fff;padding:6px;margin-bottom:10px}
+  body{margin:0;padding:8px;background:#d9d2c6;font:12px/1.4 monospace}
+  .row{display:flex;gap:10px;align-items:flex-start}
+  .box{background:#fff}
+  .cap{font-size:11px;padding:2px 4px}
+  iframe{display:block;border:0;background:#F8F3EA}
+  #out{white-space:pre;background:#fff;padding:6px;margin-bottom:8px}
 </style>
 </head>
 <body>
-<h1>Header check — temporary page (delete after screenshot)</h1>
 <div id="out">measuring…</div>
 <div class="row">
-  <div class="box"><div class="cap">360</div><iframe src="./" width="360" height="120"></iframe></div>
-  <div class="box"><div class="cap">390</div><iframe src="./" width="390" height="120"></iframe></div>
-  <div class="box"><div class="cap">430</div><iframe src="./" width="430" height="120"></iframe></div>
-  <div class="box"><div class="cap">768</div><iframe src="./" width="768" height="120"></iframe></div>
+  <div class="box"><div class="cap">390 × 844</div><iframe id="f390" src="./" width="390" height="300"></iframe></div>
+  <div class="box"><div class="cap">360 × 640</div><iframe id="f360" src="./" width="360" height="300"></iframe></div>
 </div>
 <script>
   window.addEventListener('load', function () {
     var lines = [];
     document.querySelectorAll('iframe').forEach(function (f) {
       try {
-        var d = f.contentDocument, w = f.getBoundingClientRect().width;
+        var d = f.contentDocument;
         var head = d.getElementById('siteHead');
         var ig = d.querySelector('.head-ig');
         var book = d.querySelector('.head-right .btn');
         var handle = d.querySelector('.head-ig .ig-handle');
-        var hb = head ? head.getBoundingClientRect() : null;
-        var bookB = book ? book.getBoundingClientRect() : null;
+        var cs = getComputedStyle(head);
+        var contentW = head.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var hr = d.querySelector('.head-right').getBoundingClientRect().width;
+        var brand = d.querySelector('.brand').getBoundingClientRect().width;
+        var bk = book.getBoundingClientRect();
         lines.push(
-          'w=' + w +
-          ' head.scrollW=' + (head ? head.scrollWidth : '-') +
-          ' head.right=' + (hb ? Math.round(hb.right) : '-') +
+          'vw=' + d.documentElement.clientWidth +
+          ' content=' + Math.round(contentW) +
+          ' needed=' + Math.round(brand + hr) +
+          ' gap=' + Math.round(contentW - brand - hr) +
+          ' igW=' + Math.round(ig.getBoundingClientRect().width) +
+          ' igFont=' + getComputedStyle(ig).fontSize +
+          ' handle=' + (handle ? getComputedStyle(handle).display : '-') +
+          ' bookRight=' + Math.round(bk.right) +
+          ' bookFits=' + (bk.right <= d.documentElement.clientWidth + 0.5) +
+          ' headerScrollW=' + head.scrollWidth +
           ' docScrollW=' + d.documentElement.scrollWidth +
-          ' igW=' + (ig ? Math.round(ig.getBoundingClientRect().width) : '-') +
-          ' handleVisible=' + (handle ? (getComputedStyle(handle).display !== 'none') : '-') +
-          ' bookRight=' + (bookB ? Math.round(bookB.right) : '-') +
-          ' bookVisible=' + (bookB ? (bookB.right <= w + 0.5) : '-')
+          ' lang=' + d.documentElement.lang
         );
-      } catch (e) { lines.push('w=' + f.getBoundingClientRect().width + ' ERR ' + e.message); }
+      } catch (e) { lines.push('ERR ' + e.message); }
     });
     document.getElementById('out').textContent = lines.join('\n');
   });
