@@ -19,6 +19,10 @@
       <image:loc>https://seoul-hairsalon.github.io/images/directions-map.jpg</image:loc>
       <image:title>Directions from Myeongdong Station Exit 6 to the salon</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://seoul-hairsalon.github.io/assets/balayage-featured-poster.jpg</image:loc>
+      <image:title>Ash balayage — Eunju, Seoul hair salon in Myeongdong</image:title>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/perm-before-after-poster.jpg</video:thumbnail_loc>
       <video:title>Wave perm before and after in Myeongdong, Seoul</video:title>
@@ -32,6 +36,41 @@
       <video:description>Before and after of a salon transformation by stylist Eunju in Myeongdong.</video:description>
       <video:content_loc>https://seoul-hairsalon.github.io/videos/reels_before_after_v4.mp4</video:content_loc>
       <video:duration>12</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-featured-poster.jpg</video:thumbnail_loc>
+      <video:title>Ash balayage before and after in Myeongdong, Seoul</video:title>
+      <video:description>An ash balayage on long dark hair at a Seoul hair salon in Myeongdong — the foils, the lift and the finished tone, filmed in the chair by stylist Eunju.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-featured.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-01-poster.jpg</video:thumbnail_loc>
+      <video:title>Before the balayage — a guest with long dark hair, Myeongdong</video:title>
+      <video:description>A guest at RE.LABEL Hair in Myeongdong before her balayage, with stylist Eunju in the chair.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-01.mp4</video:content_loc>
+      <video:duration>93</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-02-poster.jpg</video:thumbnail_loc>
+      <video:title>Ash balayage result, front view — Myeongdong, Seoul</video:title>
+      <video:description>Ash balayage finished on long dark hair, shown from the chair at RE.LABEL Hair in Myeongdong.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-02.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-03-poster.jpg</video:thumbnail_loc>
+      <video:title>Smoky ash balayage on long hair — Myeongdong, Seoul</video:title>
+      <video:description>A smoky ash balayage on long hair, filmed at RE.LABEL Hair in Myeongdong.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-03.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-04-poster.jpg</video:thumbnail_loc>
+      <video:title>Honey balayage on long wavy hair — Myeongdong, Seoul</video:title>
+      <video:description>A honey caramel balayage on long wavy hair, with stylist Eunju at RE.LABEL Hair in Myeongdong.</video:description>
+      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-04.mp4</video:content_loc>
+      <video:duration>63</video:duration>
     </video:video>
   </url>
   <url>

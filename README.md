@@ -13,8 +13,10 @@ English one-page site for stylist **Eunju**, a Seoul hair salon in Myeongdong (R
 | `in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (canonical + OG URL differ). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
 | `images/directions-map.jpg` | Walk-in directions graphic (Exit 6 → Nature Republic → LIFEWORK COFFEE → 6F above EDIYA COFFEE). |
 | `videos/perm-before-after.mp4` | Wave-perm before & after reel (the perm band on the page). |
+| `videos/balayage-featured.mp4` | Balayage film on the featured balayage band (just under the perm band). |
+| `videos/balayage-01…04.mp4` | The four balayage clips in the `07 Portfolio` gallery (`#work`). `01` is the same guest before her colour. |
 | `videos/reels_before_after_v4.mp4` | Before & after reel (the work section). |
-| `assets/poster_*.jpg`, `assets/perm-before-after-poster.jpg` | Poster frames for the videos. |
+| `assets/poster_*.jpg`, `assets/perm-before-after-poster.jpg`, `assets/balayage-*.jpg` | Poster frames for the videos. |
 | `robots.txt`, `sitemap.xml` | Crawling and sitemap — both URLs, with video and image entries. |
 
 ## The price list (as supplied by the salon)
