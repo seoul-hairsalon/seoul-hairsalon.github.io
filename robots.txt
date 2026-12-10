@@ -6,4 +6,4 @@ Allow: /assets/
 Allow: /videos/
 Allow: /images/
 
-Sitemap: https://seoul-hairsalon.github.io/sitemap.xml
+Sitemap: https://seoul-hair.com/sitemap.xml

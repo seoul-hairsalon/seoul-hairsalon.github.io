@@ -3,99 +3,99 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://seoul-hairsalon.github.io/</loc>
+    <loc>https://seoul-hair.com/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/images/perm-wave-front.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/images/perm-wave-front.jpg</image:loc>
       <image:title>Wave perm, front view — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/assets/poster_before_after.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/assets/poster_before_after.jpg</image:loc>
       <image:title>Before and after — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/images/directions-map.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/images/directions-map.jpg</image:loc>
       <image:title>Directions from Myeongdong Station Exit 6 to the salon</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/assets/balayage-featured-poster.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/assets/balayage-featured-poster.jpg</image:loc>
       <image:title>Ash balayage — Eunju, Seoul hair salon in Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/images/headspa-room.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/images/headspa-room.jpg</image:loc>
       <image:title>Private head spa room — spa beds, waterfall basin and water-punch machine, Myeongdong</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://seoul-hairsalon.github.io/assets/headspa-waterfall-poster.jpg</image:loc>
+      <image:loc>https://seoul-hair.com/assets/headspa-waterfall-poster.jpg</image:loc>
       <image:title>Waterfall basin at the Korean head spa — Myeongdong, Seoul</image:title>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/perm-before-after-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/perm-before-after-poster.jpg</video:thumbnail_loc>
       <video:title>Wave perm before and after in Myeongdong, Seoul</video:title>
       <video:description>A C-curl wave perm on long hair, filmed in the chair at a Seoul hair salon in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/perm-before-after.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/perm-before-after.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/poster_before_after.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/poster_before_after.jpg</video:thumbnail_loc>
       <video:title>Before and after hair transformation, Seoul</video:title>
       <video:description>Before and after of a salon transformation by stylist Eunju in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/reels_before_after_v4.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/reels_before_after_v4.mp4</video:content_loc>
       <video:duration>12</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-featured-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/balayage-featured-poster.jpg</video:thumbnail_loc>
       <video:title>Ash balayage before and after in Myeongdong, Seoul</video:title>
       <video:description>An ash balayage on long dark hair at a Seoul hair salon in Myeongdong — the foils, the lift and the finished tone, filmed in the chair by stylist Eunju.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-featured.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/balayage-featured.mp4</video:content_loc>
       <video:duration>25</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-01-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/balayage-01-poster.jpg</video:thumbnail_loc>
       <video:title>Before the balayage — a guest with long dark hair, Myeongdong</video:title>
       <video:description>A guest at RE.LABEL Hair in Myeongdong before her balayage, with stylist Eunju in the chair.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-01.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/balayage-01.mp4</video:content_loc>
       <video:duration>93</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-02-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/balayage-02-poster.jpg</video:thumbnail_loc>
       <video:title>Ash balayage result, front view — Myeongdong, Seoul</video:title>
       <video:description>Ash balayage finished on long dark hair, shown from the chair at RE.LABEL Hair in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-02.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/balayage-02.mp4</video:content_loc>
       <video:duration>10</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-03-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/balayage-03-poster.jpg</video:thumbnail_loc>
       <video:title>Smoky ash balayage on long hair — Myeongdong, Seoul</video:title>
       <video:description>A smoky ash balayage on long hair, filmed at RE.LABEL Hair in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-03.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/balayage-03.mp4</video:content_loc>
       <video:duration>30</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/balayage-04-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/balayage-04-poster.jpg</video:thumbnail_loc>
       <video:title>Honey balayage on long wavy hair — Myeongdong, Seoul</video:title>
       <video:description>A honey caramel balayage on long wavy hair, with stylist Eunju at RE.LABEL Hair in Myeongdong.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/balayage-04.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/balayage-04.mp4</video:content_loc>
       <video:duration>63</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://seoul-hairsalon.github.io/assets/headspa-waterfall-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://seoul-hair.com/assets/headspa-waterfall-poster.jpg</video:thumbnail_loc>
       <video:title>Korean head spa waterfall basin in Myeongdong, Seoul</video:title>
       <video:description>The waterfall basin at a Korean head spa in Myeongdong — warm water running over the scalp with flowers in the basin, part of the 15 and 18-step scalp treatment at RE.LABEL Hair.</video:description>
-      <video:content_loc>https://seoul-hairsalon.github.io/videos/headspa-waterfall.mp4</video:content_loc>
+      <video:content_loc>https://seoul-hair.com/videos/headspa-waterfall.mp4</video:content_loc>
       <video:duration>4</video:duration>
     </video:video>
   </url>
   <url>
-    <loc>https://seoul-hairsalon.github.io/book/</loc>
+    <loc>https://seoul-hair.com/book/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://seoul-hairsalon.github.io/in-myeongdong/</loc>
+    <loc>https://seoul-hair.com/in-myeongdong/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

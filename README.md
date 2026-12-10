@@ -2,8 +2,8 @@
 
 English one-page site for stylist **Eunju**, a Seoul hair salon in Myeongdong (RE.LABEL Hair, 6F above Ediya Coffee, 7 Myeongdong 8ga-gil), published with GitHub Pages.
 
-- **https://seoul-hairsalon.github.io/**
-- **https://seoul-hairsalon.github.io/in-myeongdong/** (same page at the keyword path)
+- **https://seoul-hair.com/**
+- **https://seoul-hair.com/in-myeongdong/** (same page at the keyword path)
 
 ## What's here
 
