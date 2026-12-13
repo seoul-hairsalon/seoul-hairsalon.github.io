@@ -265,6 +265,26 @@
   .done-total span:last-child{font-family:var(--serif);font-size:24px}
   .done-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 
+  /* confirmation · which salon + how to get there */
+  .done-visit{margin-top:18px;padding:16px 14px;background:#F6EFE1;border:1px solid rgba(169,132,70,.34);border-top:2px solid var(--gold);border-radius:2px}
+  .done-visit-kicker{display:flex;align-items:center;gap:8px;margin:0;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .done-visit-kicker::before{content:"";width:20px;height:1px;background:var(--gold)}
+  .done-visit-name{font-family:var(--serif);font-size:22px;line-height:1.16;margin:10px 0 0;color:var(--ink)}
+  .done-visit-name em{font-style:italic;color:var(--gold)}
+  .done-visit-note{margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--ink-soft)}
+  .done-visit-note b{font-weight:500}
+  .done-visit-rows{margin:14px 0 0;border-top:1px solid rgba(27,24,21,.12)}
+  .done-visit-rows>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid rgba(27,24,21,.09);font-size:12.5px}
+  .done-visit-rows>div:last-child{border-bottom:0;padding-bottom:12px}
+  .done-visit-rows dt{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .done-visit-rows dd{margin:0;line-height:1.5}
+  .done-visit-rows dd i{font-style:normal;color:var(--muted)}
+  .done-visit .btn{display:flex;width:100%}
+  .done-visit-figure{margin:12px 0 0;background:#FFF;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .done-visit-figure a{display:block;background:#FFF;line-height:0}
+  .done-visit-figure img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
+  .done-visit-figure figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line-soft);background:var(--paper);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
   /* location */
   .place{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
   .place h2{font-size:23px;margin-bottom:12px}
@@ -381,6 +401,23 @@
       <p class="done-mark">Reservation received</p>
       <h2 class="done-title">Your reservation is confirmed!</h2>
       <p class="done-sub">Your booking has gone straight to Eunju. If you need to change the time, call the salon or message her on Instagram.</p>
+      <div class="done-visit">
+        <p class="done-visit-kicker">Your salon</p>
+        <p class="done-visit-name">Parkjun Beauty Lab<br><em>Myeongdong 2nd Branch</em></p>
+        <p class="done-visit-note"><b>Myeongdong 2nd Branch (명동 2호점)</b> — not the 1st branch. Your stylist is Eunju (은주).</p>
+        <dl class="done-visit-rows">
+          <div><dt>Designer</dt><dd>Eunju <i>· 은주</i></dd></div>
+          <div><dt>Address</dt><dd>7 Myeongdong 8ga-gil, Jung-gu, Seoul<br><i>6F · entrance beside the 1F EDIYA COFFEE</i></dd></div>
+        </dl>
+        <a class="btn gold sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <figure class="done-visit-figure">
+          <a href="../assets/directions-myeongdong.jpg" target="_blank" rel="noopener" aria-label="Open the walking-directions map at full size">
+            <img src="../assets/directions-myeongdong.jpg" width="1122" height="1402" loading="lazy" decoding="async"
+                 alt="Walking directions from Myeongdong Station Exit 6 to Parkjun Beauty Lab Myeongdong 2nd Branch: straight past Nature Republic, right at LIFEWORK COFFEE, then the 6th floor above EDIYA COFFEE">
+          </a>
+          <figcaption><span>Directions · Exit 6</span><span>Tap to enlarge ↗</span></figcaption>
+        </figure>
+      </div>
       <dl class="done-list" id="doneList"></dl>
       <div class="done-total"><span>Estimated total</span><span id="doneTotal">—</span></div>
       <p class="pay-note">Payment at the salon — no prepayment needed.</p>
