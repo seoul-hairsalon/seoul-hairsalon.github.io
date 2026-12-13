@@ -427,9 +427,9 @@
           <input type="text" id="nameInput" placeholder="e.g. Sarah (@sarah_travels)" autocomplete="name">
         </label>
         <label class="field">
-          <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱) *" data-ja="ご連絡先（Instagram / TikTok / WhatsApp）*" data-es="Contacto (Instagram / TikTok / WhatsApp) *" data-fr="Contact (Instagram / TikTok / WhatsApp) *">Contact (Instagram / TikTok / WhatsApp) *</span>
-          <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" data-ph-en="e.g. @your_instagram or WhatsApp +1" data-ph-ko="@인스타그램 또는 WhatsApp 번호" data-ph-ja="例：@your_instagram または WhatsApp +1" data-ph-es="p. ej. @tu_instagram o WhatsApp +1" data-ph-fr="ex. @votre_instagram ou WhatsApp +1" autocomplete="off" required aria-required="true">
-          <small class="field-note" data-ko="예약 확인을 위해 최소 1곳을 꼭 남겨 주세요." data-ja="ご予約確認のため、いずれか1つをご記入ください。" data-es="Deja al menos uno para confirmar tu cita." data-fr="Indiquez au moins un moyen pour confirmer votre rendez-vous.">Please leave at least one so we can confirm your appointment.</small>
+          <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱 · 선택)" data-ja="ご連絡先（Instagram / TikTok / WhatsApp・任意）" data-es="Contacto (Instagram / TikTok / WhatsApp — opcional)" data-fr="Contact (Instagram / TikTok / WhatsApp — facultatif)">Contact (Instagram / TikTok / WhatsApp — optional)</span>
+          <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" data-ph-en="e.g. @your_instagram or WhatsApp +1" data-ph-ko="@인스타그램 또는 WhatsApp 번호" data-ph-ja="例：@your_instagram または WhatsApp +1" data-ph-es="p. ej. @tu_instagram o WhatsApp +1" data-ph-fr="ex. @votre_instagram ou WhatsApp +1" autocomplete="off">
+          <small class="field-note" data-ko="선택 사항이에요 — 안내를 받으실 분만 남겨 주세요." data-ja="任意です — ご案内を受け取りたい方はご記入ください。" data-es="Opcional — déjalo si quieres que te escribamos." data-fr="Facultatif — laissez-le si vous souhaitez que nous vous écrivions.">Optional — leave one if you'd like us to message you back.</small>
         </label>
         <label class="field">
           <span data-ko="모발 기장 · 요청사항" data-ja="髪の長さ・ご要望" data-es="Largo del pelo y peticiones" data-fr="Longueur & demandes">Hair length &amp; requests</span>
@@ -725,7 +725,6 @@
     pickService: { en: "Please choose a service — or tap “Not sure yet”.", ko: "시술을 하나 이상 골라 주세요 — 모르면 ‘아직 모르겠어요’를 눌러 주세요.", ja: "メニューを1つ以上お選びください。「まだ決めていない」も選べます。", es: "Elige un servicio — o pulsa “Aún no lo sé”.", fr: "Choisissez une prestation — ou « Je ne sais pas encore »." },
     pickDate:    { en: "Please choose a date.", ko: "날짜를 골라 주세요.", ja: "日付をお選びください。", es: "Elige una fecha.", fr: "Choisissez une date." },
     pickName:    { en: "Please add your name or Instagram handle.", ko: "이름 또는 인스타 아이디를 적어 주세요.", ja: "お名前またはInstagram IDをご記入ください。", es: "Añade tu nombre o tu Instagram.", fr: "Indiquez votre nom ou votre Instagram." },
-    pickContact: { en: "Please leave an Instagram, TikTok or WhatsApp contact so we can confirm your booking.", ko: "예약 확인을 위해 인스타·틱톡·왓츠앱 중 최소 1곳을 남겨 주세요.", ja: "ご予約確認のため、Instagram・TikTok・WhatsAppのいずれかをご記入ください。", es: "Deja un contacto de Instagram, TikTok o WhatsApp para confirmar tu reserva.", fr: "Laissez un contact Instagram, TikTok ou WhatsApp pour confirmer votre réservation." },
     offline:     { en: "Check your internet connection and try again.", ko: "인터넷 연결을 확인해 주세요.", ja: "インターネット接続をご確認ください。", es: "Comprueba tu conexión y vuelve a intentarlo.", fr: "Vérifiez votre connexion et réessayez." },
     reco:        { en: "To be recommended by Eunju", ko: "은주 추천", ja: "ウンジュにおまかせ", es: "A recomendar por Eunju", fr: "Conseillé par Eunju" },
     noServiceChosen: { en: "No service chosen", ko: "미정", ja: "未定", es: "Sin elegir", fr: "À définir" },
@@ -861,7 +860,7 @@
   function serviceLine(s) {
     var it = itemsById[s.id];
     if (!it) return "";
-    return it.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
+    return it.n.en + (s.size ? " (" + s.size + ")" : "") + " — " + money(priceOf(it, s.size));
   }
 
   /* ---------- party size + guest tabs ---------- */
@@ -1181,7 +1180,10 @@
 
   function noteLinesForSubmit() {
     var multi = guests.length > 1;
-    var lines = ["Contact: " + contactInput.value.trim(), "Booked from seoul-hair.com/book (Instagram bio page)"];
+    var contactVal = contactInput.value.trim();
+    var lines = [];
+    if (contactVal) lines.push("Contact: " + contactVal);
+    lines.push("Booked from seoul-hair.com/book (Instagram bio page)");
     lines.push("Party size: " + guests.length + (guests.length === 1 ? " guest" : " guests"));
 
     if (!multi) {
@@ -1221,7 +1223,6 @@
     }
     if (!dateInput.value) { toast(t("pickDate")); dateInput.focus(); return; }
     if (!name) { toast(t("pickName")); nameInput.focus(); return; }
-    if (!contactInput.value.trim()) { toast(t("pickContact")); contactInput.focus(); return; }
     if (navigator.onLine === false) { toast(t("offline")); return; }
 
     sending = true;
