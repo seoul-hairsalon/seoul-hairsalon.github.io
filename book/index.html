@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book · RE.LABEL Hair Eunju | Hair Salon in Myeongdong, Seoul</title>
-<meta name="description" content="Book your hair appointment with Eunju at RE.LABEL Hair, Myeongdong, Seoul — Korean head spa, digital perm, cut, colour and treatment with an English menu. Pick a service, date and time; you pay at the salon.">
+<title>Book · Parkjun Beauty Lab Myeongdong 2nd (Eunju) | Hair Salon in Myeongdong, Seoul</title>
+<meta name="description" content="Book your hair appointment with Eunju at Parkjun Beauty Lab Myeongdong 2nd, Seoul — Korean head spa, digital perm, cut, colour and treatment with an English menu. Pick a service, date and time; you pay at the salon.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F8F3EA">
 <link rel="canonical" href="https://seoul-hair.com/book/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="RE.LABEL Hair · Eunju">
+<meta property="og:site_name" content="Parkjun Beauty Lab Myeongdong 2nd · Eunju">
 <meta property="og:title" content="Book with Eunju · Myeongdong Hair Salon, Seoul">
 <meta property="og:description" content="English booking in a minute — Korean head spa, digital perm, cut and colour in Myeongdong. Payment at the salon.">
 <meta property="og:url" content="https://seoul-hair.com/book/">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "HairSalon",
   "@id": "https://seoul-hair.com/#salon",
-  "name": "RE.LABEL Hair · Eunju — Seoul hair salon in Myeongdong",
+  "name": "Parkjun Beauty Lab Myeongdong 2nd · Eunju — Seoul hair salon in Myeongdong",
   "url": "https://seoul-hair.com/book/",
   "image": "https://seoul-hair.com/images/perm-wave-front.jpg",
   "telephone": "+82-2-318-7555",
@@ -52,14 +52,14 @@
   :root{
     --ivory:#F8F3EA;
     --paper:#FFFCF6;
-    --ink:#1F1915;
-    --ink-soft:#3A312A;
-    --muted:#5F5449;
-    --gold:#8E6726;
-    --gold-2:#BC934C;
-    --dark:#12100D;
-    --line:rgba(31,25,21,.24);
-    --line-soft:rgba(31,25,21,.14);
+    --ink:#141210;
+    --ink-soft:#2B2622;
+    --muted:#453D35;
+    --gold:#7D5718;
+    --gold-2:#B58A3E;
+    --dark:#0F0D0B;
+    --line:rgba(20,18,16,.30);
+    --line-soft:rgba(20,18,16,.18);
     --serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
     --sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1);
@@ -88,6 +88,20 @@
   }
   .brand .mark{display:block;font-family:var(--serif);font-size:16px;letter-spacing:.13em;line-height:1.2}
   .brand .sub{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .top-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .lang-wrap{position:relative;display:inline-flex;align-items:center}
+  .lang-wrap::after{
+    content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;pointer-events:none;
+    border-right:1.4px solid var(--ink-soft);border-bottom:1.4px solid var(--ink-soft);
+    transform:translateY(-70%) rotate(45deg);
+  }
+  .lang-select{
+    -webkit-appearance:none;appearance:none;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.02em;
+    padding:6px 21px 6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .lang-select:hover,.lang-select:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
   .top-call{
     flex:0 0 auto;text-decoration:none;border:1px solid var(--line);border-radius:999px;
     font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding:7px 12px;
@@ -117,11 +131,11 @@
   .step h2 b{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:400}
   .step .hint{font-size:10.5px;color:var(--muted);text-align:right;letter-spacing:.02em}
 
-  .cat-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;margin-bottom:9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cat-tabs{display:flex;gap:6px;flex-wrap:wrap;overflow-x:auto;padding-bottom:9px;margin-bottom:9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-tabs::-webkit-scrollbar{display:none}
   .cat-tab{
     flex:0 0 auto;border:1px solid var(--line);background:#FDFAF4;color:var(--ink-soft);
-    font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;padding:7px 13px;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-size:11px;letter-spacing:.04em;padding:7px 11px;border-radius:999px;cursor:pointer;
     transition:background .2s,color .2s,border-color .2s;
   }
   .cat-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
@@ -135,7 +149,7 @@
   }
   .pick-name{font-size:13.5px;line-height:1.35;display:flex;align-items:flex-start;gap:8px}
   .pick-name::before{
-    content:"";flex:0 0 13px;height:13px;margin-top:3px;border:1px solid rgba(31,25,21,.45);border-radius:1px;
+    content:"";flex:0 0 13px;height:13px;margin-top:3px;border:1px solid rgba(20,18,16,.55);border-radius:1px;
     transition:background .2s,border-color .2s,box-shadow .2s;
   }
   .pick-main[aria-pressed="true"] .pick-name::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--paper)}
@@ -234,7 +248,7 @@
     cursor:pointer;text-decoration:none;transition:background .25s,color .25s,border-color .25s;
   }
   .btn.gold{background:var(--gold);border-color:var(--gold);color:#FFFDF8}
-  .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(31,25,21,.45)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(20,18,16,.55)}
   .btn.sm{width:auto;font-size:10.5px;padding:11px 15px;letter-spacing:.12em}
   .btn[disabled]{opacity:.55;cursor:progress}
   .btn-row{display:grid;gap:8px;margin-top:14px}
@@ -253,6 +267,7 @@
 
   /* confirmation */
   .done{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:22px 18px;margin-top:12px}
+  .done[hidden]{display:none !important}
   .done-mark{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:9px;margin:0}
   .done-mark::before{content:"";width:24px;height:1px;background:var(--gold)}
   .done-title{font-family:var(--serif);font-size:27px;margin:11px 0 6px;line-height:1.12}
@@ -274,7 +289,7 @@
   .done-visit-name em{font-style:italic;color:var(--gold)}
   .done-visit-note{margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--ink-soft)}
   .done-visit-note b{font-weight:500;color:var(--ink)}
-  .done-visit-rows{margin:14px 0 0;border-top:1px solid rgba(31,25,21,.2)}
+  .done-visit-rows{margin:14px 0 0;border-top:1px solid rgba(20,18,16,.26)}
   .done-visit-rows>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid rgba(31,25,21,.16);font-size:12.5px}
   .done-visit-rows>div:last-child{border-bottom:0;padding-bottom:12px}
   .done-visit-rows dt{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
@@ -341,52 +356,63 @@
 
 <header class="top">
   <div class="brand">
-    <span class="mark">RE.LABEL Hair · Eunju</span>
-    <span class="sub">Myeongdong, Seoul</span>
+    <span class="mark">Parkjun Beauty Lab</span>
+    <span class="sub" data-ko="명동2호점 · 은주" data-ja="明洞2号店・ウンジュ" data-es="Myeongdong 2.ª · Eunju" data-fr="Myeongdong 2e · Eunju">Myeongdong 2nd · Eunju</span>
   </div>
-  <a class="top-call" href="tel:+8223187555">Call</a>
+  <div class="top-right">
+    <div class="lang-wrap">
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <a class="top-call" href="tel:+8223187555" data-ko="전화" data-ja="電話" data-es="Llamar" data-fr="Appeler">Call</a>
+  </div>
 </header>
 
 <div class="shell">
   <main>
     <section class="intro">
-      <p class="eyebrow">Reservation</p>
-      <h1>Book your visit<br><em>in a minute.</em></h1>
-      <p>Pick a service, the day and the hour, then leave your name. Your request goes straight to Eunju — and you pay at the salon.</p>
+      <p class="eyebrow" data-ko="예약" data-ja="ご予約" data-es="Reserva" data-fr="Réservation">Reservation</p>
+      <h1 data-ko="예약은<br><em>1분이면 충분합니다.</em>" data-ja="ご予約は<br><em>1分で完了。</em>" data-es="Tu visita,<br><em>en un minuto.</em>" data-fr="Votre visite,<br><em>en une minute.</em>">Book your visit<br><em>in a minute.</em></h1>
+      <p data-ko="메뉴와 날짜·시간을 고르고 이름만 남기면 바로 은주에게 전달됩니다. 결제는 매장에서 하시면 됩니다." data-ja="メニューと日時を選び、お名前を入れるだけ。ご希望はすぐにウンジュへ届きます。お支払いはサロンで。" data-es="Elige un servicio, el día y la hora, y deja tu nombre. La solicitud llega directa a Eunju — y pagas en el salón." data-fr="Choisissez une prestation, le jour et l'heure, puis laissez votre nom. La demande arrive directement à Eunju — et vous payez au salon.">Pick a service, the day and the hour, then leave your name. Your request goes straight to Eunju — and you pay at the salon.</p>
       <div class="chip-row">
-        <span class="chip">English menu</span>
-        <span class="chip">1 min from Exit 6</span>
-        <span class="chip">No prepayment</span>
+        <span class="chip" data-ko="영어 메뉴" data-ja="英語メニュー" data-es="Menú en inglés" data-fr="Menu en anglais">English menu</span>
+        <span class="chip" data-ko="6번 출구에서 1분" data-ja="6番出口から1分" data-es="A 1 min de la salida 6" data-fr="À 1 min de la sortie 6">1 min from Exit 6</span>
+        <span class="chip" data-ko="사전 결제 없음" data-ja="事前決済なし" data-es="Sin pago previo" data-fr="Sans acompte">No prepayment</span>
       </div>
     </section>
 
     <form id="bookingForm" novalidate>
       <section class="panel">
         <div class="step">
-          <h2><b>01</b> Services</h2>
+          <h2><b>01</b><span data-ko="시술 선택" data-ja="メニューを選択" data-es="Servicios" data-fr="Prestations"> Services</span></h2>
           <span class="hint" id="servicesHint">Tap to add · S / M / L = hair length</span>
         </div>
         <div class="guest-block">
-          <span class="guest-label">Guests</span>
+          <span class="guest-label" data-ko="인원" data-ja="人数" data-es="Personas" data-fr="Personnes">Guests</span>
           <div class="guest-row" id="guestRow" role="group" aria-label="Number of guests"></div>
         </div>
         <div class="guest-tabs" id="guestTabs" role="tablist" aria-label="Guest" hidden></div>
         <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Service categories"></div>
         <div id="picker" aria-live="polite"></div>
-        <button type="button" class="unsure" id="unsureBtn" aria-pressed="false">Not sure yet? Let Eunju recommend</button>
+        <button type="button" class="unsure" id="unsureBtn" aria-pressed="false" data-ko="아직 모르겠어요 · 은주에게 추천받기" data-ja="まだ決めていない・ウンジュにおまかせ" data-es="¿Aún no lo sé? Que recomiende Eunju" data-fr="Je ne sais pas encore ? Eunju conseille">Not sure yet? Let Eunju recommend</button>
       </section>
 
       <section class="panel">
         <div class="step">
-          <h2><b>02</b> Date &amp; time</h2>
+          <h2><b>02</b><span data-ko="날짜 &amp; 시간" data-ja="日付・時間" data-es="Fecha y hora" data-fr="Date &amp; heure"> Date &amp; time</span></h2>
           <span class="hint" id="hoursHint">Last booking 19:00</span>
         </div>
         <label class="field">
-          <span>Preferred date</span>
+          <span data-ko="희망 날짜" data-ja="ご希望の日付" data-es="Fecha deseada" data-fr="Date souhaitée">Preferred date</span>
           <input type="date" id="dateInput" required>
         </label>
         <div class="field" style="margin-bottom:0">
-          <span>Preferred time</span>
+          <span data-ko="희망 시간" data-ja="ご希望の時間" data-es="Hora deseada" data-fr="Heure souhaitée">Preferred time</span>
           <div class="slot-grid" id="slotGrid" role="group" aria-label="Preferred time"></div>
           <p class="slot-note" id="slotNote">Open daily 10:00–19:00. Thursdays add a 20:00 slot.</p>
         </div>
@@ -394,71 +420,71 @@
 
       <section class="panel">
         <div class="step">
-          <h2><b>03</b> Your details</h2>
+          <h2><b>03</b><span data-ko="예약자 정보" data-ja="ご予約者情報" data-es="Tus datos" data-fr="Vos coordonnées"> Your details</span></h2>
         </div>
         <label class="field">
-          <span>Name / Instagram</span>
+          <span data-ko="이름 / Instagram" data-ja="お名前 / Instagram" data-es="Nombre / Instagram" data-fr="Nom / Instagram">Name / Instagram</span>
           <input type="text" id="nameInput" placeholder="e.g. Sarah (@sarah_travels)" autocomplete="name">
         </label>
         <label class="field">
-          <span>Contact (Instagram / TikTok / WhatsApp) *</span>
-          <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" autocomplete="off" required aria-required="true">
-          <small class="field-note">Please leave at least one so we can confirm your appointment.</small>
+          <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱) *" data-ja="ご連絡先（Instagram / TikTok / WhatsApp）*" data-es="Contacto (Instagram / TikTok / WhatsApp) *" data-fr="Contact (Instagram / TikTok / WhatsApp) *">Contact (Instagram / TikTok / WhatsApp) *</span>
+          <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" data-ph-en="e.g. @your_instagram or WhatsApp +1" data-ph-ko="@인스타그램 또는 WhatsApp 번호" data-ph-ja="例：@your_instagram または WhatsApp +1" data-ph-es="p. ej. @tu_instagram o WhatsApp +1" data-ph-fr="ex. @votre_instagram ou WhatsApp +1" autocomplete="off" required aria-required="true">
+          <small class="field-note" data-ko="예약 확인을 위해 최소 1곳을 꼭 남겨 주세요." data-ja="ご予約確認のため、いずれか1つをご記入ください。" data-es="Deja al menos uno para confirmar tu cita." data-fr="Indiquez au moins un moyen pour confirmer votre rendez-vous.">Please leave at least one so we can confirm your appointment.</small>
         </label>
         <label class="field">
-          <span>Hair length &amp; requests</span>
-          <textarea id="noteInput" rows="2" placeholder="e.g. Shoulder length, fine hair — hoping for soft waves before I fly home"></textarea>
+          <span data-ko="모발 기장 · 요청사항" data-ja="髪の長さ・ご要望" data-es="Largo del pelo y peticiones" data-fr="Longueur & demandes">Hair length &amp; requests</span>
+          <textarea id="noteInput" rows="2" placeholder="e.g. Shoulder length, fine hair — hoping for soft waves before I fly home" data-ph-en="e.g. Shoulder length, fine hair — hoping for soft waves before I fly home" data-ph-ko="예: 어깨 길이, 얇은 모발 — 비행기 타기 전에 부드러운 웨이브 희망" data-ph-ja="例：肩丈、細い髪——帰国前にゆるいウェーブを希望" data-ph-es="p. ej. Largo al hombro, pelo fino — ondas suaves antes de volver a casa" data-ph-fr="ex. Longueur épaule, cheveux fins — des ondulations souples avant de rentrer"></textarea>
         </label>
       </section>
 
       <section class="panel" id="confirm">
         <div class="step">
-          <h2><b>04</b> Confirm</h2>
+          <h2><b>04</b><span data-ko="예약 확정" data-ja="予約を確定" data-es="Confirmar" data-fr="Confirmer"> Confirm</span></h2>
           <span class="hint" id="countHint">0 services</span>
         </div>
         <div id="selectionList"></div>
-        <div class="total-row"><span>Estimated total</span><span id="totalVal">—</span></div>
-        <p class="fine">S / M / L is hair length. The final price is confirmed at the consultation, with length and hair condition.</p>
+        <div class="total-row"><span data-ko="예상 합계" data-ja="予定合計" data-es="Total estimado" data-fr="Total estimé">Estimated total</span><span id="totalVal">—</span></div>
+        <p class="fine" data-ko="S / M / L은 모발 기장입니다. 최종 금액은 상담 시 기장과 모발 상태에 따라 확정됩니다." data-ja="S / M / Lは髪の長さです。最終金額はカウンセリング時に長さと髪の状態を見て確定します。" data-es="S / M / L es el largo del pelo. El importe final se confirma en la consulta, según largo y estado." data-fr="S / M / L correspond à la longueur. Le montant final est confirmé en consultation, selon la longueur et l'état des cheveux.">S / M / L is hair length. The final price is confirmed at the consultation, with length and hair condition.</p>
         <div class="btn-row">
-          <button class="btn gold" type="submit" id="bookBtn">Book now</button>
+          <button class="btn gold" type="submit" id="bookBtn" data-ko="예약하기" data-ja="予約する" data-es="Reservar" data-fr="Réserver">Book now</button>
         </div>
-        <p class="pay-note">Payment at the salon — no prepayment needed.</p>
-        <p class="fine">Booking for today? Leave your request here and message <a href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">@re.label.hair_eunju</a> for a quick answer.</p>
+        <p class="pay-note" data-ko="결제는 매장에서 하시면 됩니다 — 사전 결제 없음." data-ja="お支払いはサロンで（事前決済なし）。" data-es="Pago en el salón — sin pago previo." data-fr="Paiement au salon — sans acompte.">Payment at the salon — no prepayment needed.</p>
+        <p class="fine" data-ko="오늘 예약을 원하시면 여기에 요청을 남기고 <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a>로 메시지를 주시면 빠르게 답해 드립니다." data-ja="本日のご予約は、ここにご希望を残して <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> へメッセージをお送りください。" data-es="¿Reserva para hoy? Deja tu solicitud aquí y escribe a <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> para una respuesta rápida." data-fr="Réservation pour aujourd'hui ? Laissez votre demande ici et écrivez à <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> pour une réponse rapide.">Booking for today? Leave your request here and message <a href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">@re.label.hair_eunju</a> for a quick answer.</p>
         <div class="toast" id="toast" role="status"></div>
       </section>
     </form>
 
     <section class="done" id="bookingDone" hidden aria-live="polite">
-      <p class="done-mark">Reservation received</p>
-      <h2 class="done-title">Your reservation is confirmed!</h2>
-      <p class="done-sub">Your booking has gone straight to Eunju. If you need to change the time, call the salon or message her on Instagram.</p>
+      <p class="done-mark" data-ko="예약 접수 완료" data-ja="予約を受け付けました" data-es="Reserva recibida" data-fr="Réservation reçue">Reservation received</p>
+      <h2 class="done-title" data-ko="예약이 확정되었습니다!" data-ja="ご予約が確定しました！" data-es="¡Tu reserva está confirmada!" data-fr="Votre réservation est confirmée !">Your reservation is confirmed!</h2>
+      <p class="done-sub" data-ko="예약 내용이 은주에게 바로 전달되었습니다. 시간 변경이 필요하면 살롱으로 전화하시거나 인스타그램으로 메시지를 주세요." data-ja="ご予約内容はすぐにウンジュに届きました。時間の変更はサロンへお電話いただくか、Instagramでメッセージをお送りください。" data-es="Tu reserva ha llegado directamente a Eunju. Si necesitas cambiar la hora, llama al salón o escríbele por Instagram." data-fr="Votre réservation est arrivée directement à Eunju. Pour changer l'heure, appelez le salon ou envoyez-lui un message sur Instagram.">Your booking has gone straight to Eunju. If you need to change the time, call the salon or message her on Instagram.</p>
       <div class="done-visit">
-        <p class="done-visit-kicker">Your salon</p>
-        <p class="done-visit-name">Parkjun Beauty Lab<br><em>Myeongdong 2nd Branch</em></p>
-        <p class="done-visit-note"><b>Not the 1st branch (명동 1호점)</b> — please come to the 2nd branch (명동 2호점). Your stylist is Eunju (은주).</p>
+        <p class="done-visit-kicker" data-ko="예약하신 매장" data-ja="ご予約の店舗" data-es="Tu salón" data-fr="Votre salon">Your salon</p>
+        <p class="done-visit-name" data-ko="박준뷰티랩<br><em>명동2호점</em>" data-ja="パクジュンビューティーラボ<br><em>明洞2号店</em>" data-es="Parkjun Beauty Lab<br><em>2.ª sucursal de Myeongdong</em>" data-fr="Parkjun Beauty Lab<br><em>2e salon de Myeongdong</em>">Parkjun Beauty Lab<br><em>Myeongdong 2nd Branch</em></p>
+        <p class="done-visit-note" data-ko="<b>1호점이 아닙니다</b> — 명동 2호점으로 오세요. 담당은 은주(Eunju)입니다." data-ja="<b>1号店ではありません</b> — 明洞2号店へお越しください。担当はウンジュ（Eunju）です。" data-es="<b>No es la 1.ª sucursal</b> — ven a la 2.ª. Tu estilista es Eunju." data-fr="<b>Ce n'est pas le 1er salon</b> — venez au 2e. Votre coiffeuse est Eunju." data-en="&lt;b&gt;Not the 1st branch (Myeongdong 1)&lt;/b&gt; — please come to the 2nd branch (Myeongdong 2). Your stylist is Eunju."><b>Not the 1st branch (Myeongdong 1)</b> — please come to the 2nd branch (Myeongdong 2). Your stylist is Eunju.</p>
         <dl class="done-visit-rows">
-          <div><dt>Designer</dt><dd>Eunju <i>· 은주</i></dd></div>
-          <div><dt>Address</dt><dd>7 Myeongdong 8ga-gil, Jung-gu, Seoul<br><i>6F · entrance beside the 1F EDIYA COFFEE</i></dd></div>
+          <div><dt data-ko="디자이너" data-ja="デザイナー" data-es="Estilista" data-fr="Coiffeuse">Designer</dt><dd>Eunju</dd></div>
+          <div><dt data-ko="주소" data-ja="住所" data-es="Dirección" data-fr="Adresse">Address</dt><dd>7 Myeongdong 8ga-gil, Jung-gu, Seoul<br><i data-ko="6층 · 1층 에디야커피 옆 입구" data-ja="6階・1階エディヤコーヒー横の入口" data-es="6.º piso · entrada junto al EDIYA COFFEE" data-fr="6e étage · entrée à côté du EDIYA COFFEE">6F · entrance beside the 1F EDIYA COFFEE</i></dd></div>
         </dl>
-        <a class="btn gold sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <a class="btn gold sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener" data-ko="구글 지도에서 길찾기 ↗" data-ja="Google マップで経路 ↗" data-es="Abrir en Google Maps ↗" data-fr="Ouvrir dans Google Maps ↗">Open in Google Maps ↗</a>
         <figure class="done-visit-figure">
           <a href="../assets/directions-myeongdong.jpg" target="_blank" rel="noopener" aria-label="Open the walking-directions map at full size">
             <img src="../assets/directions-myeongdong.jpg" width="1122" height="1402" loading="lazy" decoding="async"
                  alt="Walking directions from Myeongdong Station Exit 6 to Parkjun Beauty Lab Myeongdong 2nd Branch: straight up Myeongdong 8ga-gil past Nature Republic, turn right at the corner by ConverSe to EDIYA COFFEE, then the 6th floor above EDIYA COFFEE">
           </a>
-          <figcaption><span>Directions · Exit 6</span><span>Tap to enlarge ↗</span></figcaption>
+          <figcaption><span data-ko="오시는 길 · 6번 출구" data-ja="アクセス・6番出口" data-es="Cómo llegar · Salida 6" data-fr="Accès · Sortie 6">Directions · Exit 6</span><span data-ko="눌러서 크게 보기 ↗" data-ja="タップで拡大 ↗" data-es="Toca para ampliar ↗" data-fr="Touchez pour agrandir ↗">Tap to enlarge ↗</span></figcaption>
         </figure>
       </div>
       <dl class="done-list" id="doneList"></dl>
-      <div class="done-total"><span>Estimated total</span><span id="doneTotal">—</span></div>
-      <p class="pay-note">Payment at the salon — no prepayment needed.</p>
+      <div class="done-total"><span data-ko="예상 합계" data-ja="予定合計" data-es="Total estimado" data-fr="Total estimé">Estimated total</span><span id="doneTotal">—</span></div>
+      <p class="pay-note" data-ko="결제는 매장에서 하시면 됩니다 — 사전 결제 없음." data-ja="お支払いはサロンで（事前決済なし）。" data-es="Pago en el salón — sin pago previo." data-fr="Paiement au salon — sans acompte.">Payment at the salon — no prepayment needed.</p>
       <div class="done-actions">
         <a class="btn ghost sm" href="tel:+8223187555">02-318-7555</a>
-        <a class="btn ghost sm" href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener">Message Eunju ↗</a>
-        <button class="btn ghost sm" type="button" id="againBtn">Make another booking</button>
+        <a class="btn ghost sm" href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener" data-ko="은주에게 메시지 ↗" data-ja="ウンジュにメッセージ ↗" data-es="Mensaje a Eunju ↗" data-fr="Message à Eunju ↗">Message Eunju ↗</a>
+        <button class="btn ghost sm" type="button" id="againBtn" data-ko="새 예약 작성" data-ja="新しく予約する" data-es="Hacer otra reserva" data-fr="Nouvelle réservation">Make another booking</button>
       </div>
       <div class="done-contact">
-        <p class="done-contact-q">Questions? Contact Eunju directly.</p>
+        <p class="done-contact-q" data-ko="궁금한 점이 있으신가요? 편하게 연락 주세요." data-ja="ご不明な点はありますか？お気軽にご連絡ください。" data-es="¿Tienes alguna duda? Escríbele a Eunju." data-fr="Une question ? Écrivez à Eunju.">Questions? Contact Eunju directly.</p>
         <div class="contact-actions">
           <a class="contact-btn ig" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener"
              aria-label="Instagram DM to @re.label.hair_eunju — opens in a new tab">
@@ -487,7 +513,7 @@
             <span class="contact-ic" aria-hidden="true">
               <svg viewBox="0 0 16 16" focusable="false"><path fill="#1FA855" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
             </span>
-            <span class="contact-txt"><b>WhatsApp</b><small>Message anytime</small></span>
+            <span class="contact-txt"><b>WhatsApp</b><small data-ko="언제든 메시지 주세요" data-ja="いつでもメッセージを" data-es="Escríbenos cuando quieras" data-fr="Écrivez quand vous voulez">Message anytime</small></span>
             <span class="contact-ar" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -495,33 +521,33 @@
     </section>
 
     <section class="place" aria-labelledby="placeTitle">
-      <p class="eyebrow">Find us</p>
-      <h2 id="placeTitle">Myeongdong, <em>one minute from Exit 6.</em></h2>
+      <p class="eyebrow" data-ko="오시는 길" data-ja="アクセス" data-es="Cómo llegar" data-fr="Accès">Find us</p>
+      <h2 id="placeTitle" data-ko="명동, <em>6번 출구에서 1분.</em>" data-ja="明洞、<em>6番出口から1分。</em>" data-es="Myeongdong, <em>a un minuto de la salida 6.</em>" data-fr="Myeongdong, <em>à une minute de la sortie 6.</em>">Myeongdong, <em>one minute from Exit 6.</em></h2>
       <div class="map-shell">
         <iframe
-          title="Map: RE.LABEL Hair, 6F above Ediya Coffee, 7 Myeongdong 8ga-gil, Jung-gu, Seoul"
+          title="Map: Parkjun Beauty Lab Myeongdong 2nd, 6F above Ediya Coffee, 7 Myeongdong 8ga-gil, Jung-gu, Seoul"
           src="https://maps.google.com/maps?q=7+Myeongdong+8ga-gil+Jung-gu+Seoul&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
           loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <div class="place-body">
-        <p class="addr">
+        <p class="addr" data-ko="박준뷰티랩 명동2호점 6층<br>서울 중구 명동8가길 7<br><span>서울 중구 명동8가길 7, 6층</span>" data-ja="パクジュンビューティーラボ 明洞2号店 6階<br>ソウル 中区 明洞8街路 7<br><span>서울 중구 명동8가길 7, 6층</span>" data-es="6.º piso, Parkjun Beauty Lab Myeongdong 2.ª<br>7 Myeongdong 8ga-gil, Jung-gu, Seúl<br><span>서울 중구 명동8가길 7, 6층</span>" data-fr="6e étage, Parkjun Beauty Lab Myeongdong 2e<br>7 Myeongdong 8ga-gil, Jung-gu, Séoul<br><span>서울 중구 명동8가길 7, 6층</span>">
           6F, Parkjun Beauty Lab Myeongdong 2nd<br>
           7 Myeongdong 8ga-gil, Jung-gu, Seoul<br>
           <span>서울 중구 명동8가길 7, 6층</span>
         </p>
-        <p class="walk">Myeongdong Station (Line 4), Exit 6 or 8 — straight past Nature Republic, right at the ConverSe corner to Ediya Coffee, then the lift beside Ediya Coffee up to the 6th floor.</p>
+        <p class="walk" data-ko="명동역 4호선 6번 또는 8번 출구 — 네이처리퍼블릭을 지나 직 진, 컨버스 코너에서 오른쪽으로 에디야커피, 그 옆 엘리베이터로 6층." data-ja="明洞駅4号線6番または8番出口——Nature Republicを通り過ぎて直進、コンバースの角を右へ進むとEDIYA COFFEE、その横のエレベーターで6階へ。" data-es="Estación de Myeongdong (línea 4), salida 6 u 8 — todo recto pasando Nature Republic, a la derecha en la esquina de ConverSe hasta Ediya Coffee y el ascensor junto a Ediya Coffee hasta el 6.º piso." data-fr="Station Myeongdong (ligne 4), sortie 6 ou 8 — tout droit après Nature Republic, à droite à l'angle ConverSe jusqu'à Ediya Coffee, puis l'ascenseur à côté d'Ediya Coffee jusqu'au 6e étage.">Myeongdong Station (Line 4), Exit 6 or 8 — straight past Nature Republic, right at the ConverSe corner to Ediya Coffee, then the lift beside Ediya Coffee up to the 6th floor.</p>
         <div class="place-actions">
-          <a class="btn ghost sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <a class="btn ghost sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener" data-ko="구글 지도에서 길찾기 ↗" data-ja="Google マップで経路 ↗" data-es="Abrir en Google Maps ↗" data-fr="Ouvrir dans Google Maps ↗">Open in Google Maps ↗</a>
           <a class="btn ghost sm" href="tel:+8223187555">02-318-7555</a>
         </div>
-        <p class="hours">Mon–Wed, Fri–Sun 10:00–19:00 &nbsp;·&nbsp; Thu 10:00–20:00</p>
+        <p class="hours" data-ko="월–수, 금–일 10:00–19:00 · 목 10:00–20:00" data-ja="月〜水・金〜日 10:00–19:00 ・ 木 10:00–20:00" data-es="Lun–mié, vie–dom 10:00–19:00 · Jue 10:00–20:00" data-fr="Lun–mer, ven–dim 10:00–19:00 · Jeu 10:00–20:00">Mon–Wed, Fri–Sun 10:00–19:00 &nbsp;·&nbsp; Thu 10:00–20:00</p>
       </div>
     </section>
 
     <section class="questions" aria-labelledby="qTitle">
-      <p class="eyebrow">Questions</p>
-      <h2 id="qTitle">Questions? <em>Contact Eunju directly.</em></h2>
-      <p class="questions-note">Anything before you book — a service question, hair advice, or directions. Message Eunju on Instagram or WhatsApp; she answers in English.</p>
+      <p class="eyebrow" data-ko="문의" data-ja="お問い合わせ" data-es="Preguntas" data-fr="Questions">Questions</p>
+      <h2 id="qTitle" data-ko="궁금한 점이 있으신가요? <em>편하게 연락 주세요.</em>" data-ja="ご不明な点はありますか？<em>お気軽にご連絡ください。</em>" data-es="¿Alguna duda? <em>Escríbele a Eunju.</em>" data-fr="Une question ? <em>Écrivez à Eunju.</em>">Questions? <em>Contact Eunju directly.</em></h2>
+      <p class="questions-note" data-ko="예약 전 궁금한 점, 시술 상담, 오시는 길 — 인스타그램이나 왓츠앱으로 편하게 물어보세요. 영어로 답해 드립니다." data-ja="ご予約前のご質問、施術のご相談、アクセス——InstagramかWhatsAppでお気軽にどうぞ。英語でお答えします。" data-es="Cualquier duda antes de reservar — un servicio, un consejo para tu pelo o cómo llegar. Escríbele a Eunju por Instagram o WhatsApp; responde en inglés." data-fr="Une question avant de réserver — une prestation, un consejo o l'accès. Écrivez à Eunju sur Instagram ou WhatsApp ; elle répond en anglais.">Anything before you book — a service question, hair advice, or directions. Message Eunju on Instagram or WhatsApp; she answers in English.</p>
       <div class="contact-actions">
         <a class="contact-btn ig" href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener"
            aria-label="Instagram DM to @re.label.hair_eunju — opens in a new tab">
@@ -550,7 +576,7 @@
           <span class="contact-ic" aria-hidden="true">
             <svg viewBox="0 0 16 16" focusable="false"><path fill="#1FA855" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
           </span>
-          <span class="contact-txt"><b>WhatsApp</b><small>Message anytime</small></span>
+          <span class="contact-txt"><b>WhatsApp</b><small data-ko="언제든 메시지 주세요" data-ja="いつでもメッセージを" data-es="Escríbenos cuando quieras" data-fr="Écrivez quand vous voulez">Message anytime</small></span>
           <span class="contact-ar" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -558,7 +584,7 @@
   </main>
 
   <footer>
-    <a class="more" href="https://seoul-hair.com/">View salon photos &amp; full info →</a>
+    <a class="more" href="https://seoul-hair.com/" data-ko="살롱 사진·정보 더 보기 →" data-ja="サロン写真・詳細を見る →" data-es="Ver fotos e información del salón →" data-fr="Voir les photos et infos du salon →">View salon photos &amp; full info →</a>
     <p class="foot"><a href="https://www.instagram.com/re.label.hair_eunju/" target="_blank" rel="noopener">@re.label.hair_eunju</a> · Myeongdong, Seoul</p>
   </footer>
 </div>
@@ -568,54 +594,177 @@
   "use strict";
 
   /* ---------- price data (mirrors index.html / the salon price list) ---------- */
-  var CATS = [
-    { id: "scalp", en: "Head Spa", items: [
-      { id: "spa9",  en: "Full · 9 Steps",  sub: "Scalp care · approx. 60 min",  price: 120000 },
-      { id: "spa15", en: "MAX · 15 Steps",  sub: "Approx. 90 min", price: 180000 },
-      { id: "spa18", en: "MAX+ · 18 Steps", sub: "Approx. 100 min", price: 250000 }
+  var CATS = [    { id: "scalp", n: {"en": "Head Spa", "ko": "헤드스파", "ja": "ヘッドスパ", "es": "Head spa", "fr": "Head spa"}, items: [
+      { id: "spa9", n: {"en": "Full · 9 Steps", "ko": "풀 9단계", "ja": "フル 9ステップ", "es": "Full · 9 pasos", "fr": "Full · 9 étapes"},
+        s: {"en": "Scalp care · approx. 60 min", "ko": "스캘프 케어 · 약 60분", "ja": "スカルプケア・約60分", "es": "Cuidado del cuero cabelludo · aprox. 60 min", "fr": "Soin du cuir chevelu · env. 60 min"},
+        price: 120000 },
+      { id: "spa15", n: {"en": "MAX · 15 Steps", "ko": "맥스 15단계", "ja": "MAX 15ステップ", "es": "MAX · 15 pasos", "fr": "MAX · 15 étapes"},
+        s: {"en": "Approx. 90 min", "ko": "약 90분", "ja": "約90分", "es": "Aprox. 90 min", "fr": "Env. 90 min"},
+        price: 180000 },
+      { id: "spa18", n: {"en": "MAX+ · 18 Steps", "ko": "맥스+ 18단계", "ja": "MAX+ 18ステップ", "es": "MAX+ · 18 pasos", "fr": "MAX+ · 18 étapes"},
+        s: {"en": "Approx. 100 min", "ko": "약 100분", "ja": "約100分", "es": "Aprox. 100 min", "fr": "Env. 100 min"},
+        price: 250000 }
     ]},
-    { id: "cut", en: "Cut", items: [
-      { id: "healing", en: "Healing Cut", sub: "Scalp diagnosis · massage · wash · styling", price: 70000 },
-      { id: "cut",     en: "Hair Cut · Eunju", sub: "Master director", price: 45000 }
+    { id: "cut", n: {"en": "Cut", "ko": "커트", "ja": "カット", "es": "Corte", "fr": "Coupe"}, items: [
+      { id: "healing", n: {"en": "Healing Cut", "ko": "힐링 커트", "ja": "ヒーリングカット", "es": "Corte Healing", "fr": "Coupe Healing"},
+        s: {"en": "Scalp diagnosis · massage · wash · styling", "ko": "두피 진단 · 마사지 · 세정 · 스타일링", "ja": "頭皮診断・マッサージ・シャンプー・スタイリング", "es": "Diagnóstico · masaje · lavado · peinado", "fr": "Diagnostic · massage · shampooing · coiffage"},
+        price: 70000 },
+      { id: "cut", n: {"en": "Hair Cut · Eunju", "ko": "은주 커트", "ja": "ウンジュのカット", "es": "Corte · Eunju", "fr": "Coupe · Eunju"},
+        s: {"en": "Master director", "ko": "마스터 디렉터", "ja": "マスターディレクター", "es": "Directora máster", "fr": "Master director"},
+        price: 45000 }
     ]},
-    { id: "perm", en: "Perm", items: [
-      { id: "texture",  en: "Texture Perm", sub: "For men · cut included", sizes: { S: 130000, M: 150000, L: 170000 } },
-      { id: "digital",  en: "Digital Setting Perm", sub: "Korean digital perm · cut included", sizes: { S: 180000, M: 210000, L: 230000 } },
-      { id: "magic",    en: "Magic Straight Perm", sub: "Cut included", sizes: { S: 200000, M: 230000, L: 260000 } },
-      { id: "wavystr",  en: "Wavy & Straight Perm", sub: "Straight + C or S curl · cut included", sizes: { S: 250000, M: 280000, L: 310000 } },
-      { id: "wavyiron", en: "Wavy & Iron Volume Perm", sub: "Natural wave + volume · cut included", sizes: { S: 350000, M: 380000, L: 410000 } }
+    { id: "perm", n: {"en": "Perm", "ko": "펌", "ja": "パーマ", "es": "Permanente", "fr": "Perm"}, items: [
+      { id: "texture", n: {"en": "Texture Perm", "ko": "텍스처 펌", "ja": "テクスチャーパーマ", "es": "Permanente texturizada", "fr": "Perm texturé"},
+        s: {"en": "For men · cut included", "ko": "남성 · 커트 포함", "ja": "メンズ・カット込み", "es": "Para hombre · corte incluido", "fr": "Homme · coupe incluse"},
+        sizes: { S: 130000, M: 150000, L: 170000 } },
+      { id: "digital", n: {"en": "Digital Setting Perm", "ko": "디지털 펌", "ja": "デジタルパーマ", "es": "Permanente digital", "fr": "Perm digital"},
+        s: {"en": "Korean digital perm · cut included", "ko": "코리안 디지털 펌 · 커트 포함", "ja": "韓国式デジタルパーマ・カット込み", "es": "Perm digital coreano · corte incluido", "fr": "Perm digital coréen · coupe incluse"},
+        sizes: { S: 180000, M: 210000, L: 230000 } },
+      { id: "magic", n: {"en": "Magic Straight Perm", "ko": "매직 스트레이트", "ja": "マジックストレート", "es": "Alisado Magic", "fr": "Lissage Magic"},
+        s: {"en": "Cut included", "ko": "커트 포함", "ja": "カット込み", "es": "Corte incluido", "fr": "Coupe incluse"},
+        sizes: { S: 200000, M: 230000, L: 260000 } },
+      { id: "wavystr", n: {"en": "Wavy & Straight Perm", "ko": "매직 세팅", "ja": "ウェーブ＆ストレート", "es": "Permanente ondulada y lisa", "fr": "Perm ondulé et lisse"},
+        s: {"en": "Straight + C or S curl · cut included", "ko": "스트레이트 + C/S 컬 · 커트 포함", "ja": "ストレート＋C/Sカール・カット込み", "es": "Liso + rizo C o S · corte incluido", "fr": "Lisse + boucle C ou S · coupe incluse"},
+        sizes: { S: 250000, M: 280000, L: 310000 } },
+      { id: "wavyiron", n: {"en": "Wavy & Iron Volume Perm", "ko": "웨이브 & 아이론 볼륨 펌", "ja": "ウェーブ＆アイロンボリュームパーマ", "es": "Ondas & volumen con plancha", "fr": "Ondulé & volume au fer"},
+        s: {"en": "Natural wave + volume · cut included", "ko": "자연스러운 웨이브 + 볼륨 · 커트 포함", "ja": "自然なウェーブ＋ボリューム・カット込み", "es": "Onda natural + volumen · corte incluido", "fr": "Ondulation naturelle + volume · coupe incluse"},
+        sizes: { S: 350000, M: 380000, L: 410000 } }
     ]},
-    { id: "treatment", en: "Treatment", items: [
-      { id: "basic",      en: "Basic Treatment", price: 80000 },
-      { id: "shiseido",   en: "Shiseido Treatment", sizes: { S: 140000, M: 160000, L: 180000 } },
-      { id: "cinderella", en: "Cinderella Clinic", sub: "Luxury straightening", sizes: { S: 250000, M: 300000, L: 350000 } }
+    { id: "treatment", n: {"en": "Treatment", "ko": "클리닉", "ja": "トリートメント", "es": "Tratamiento", "fr": "Soin"}, items: [
+      { id: "basic", n: {"en": "Basic Treatment", "ko": "베이직", "ja": "ベーシックトリートメント", "es": "Tratamiento básico", "fr": "Soin basique"},
+        price: 80000 },
+      { id: "shiseido", n: {"en": "Shiseido Treatment", "ko": "시세이도", "ja": "資生堂トリートメント", "es": "Tratamiento Shiseido", "fr": "Soin Shiseido"},
+        sizes: { S: 140000, M: 160000, L: 180000 } },
+      { id: "cinderella", n: {"en": "Cinderella Clinic", "ko": "신데렐라", "ja": "シンデレラクリニック", "es": "Clínica Cenicienta", "fr": "Clinique Cendrillon"},
+        s: {"en": "Luxury straightening", "ko": "럭셔리 스트레이트", "ja": "ラグジュアリーストレート", "es": "Alisado de lujo", "fr": "Lissage de luxe"},
+        sizes: { S: 250000, M: 300000, L: 350000 } }
     ]},
-    { id: "color", en: "Colour", items: [
-      { id: "root",       en: "Root · Re-touch", sub: "1–2 cm", price: 70000, priceMax: 100000 },
-      { id: "bleach",     en: "Bleach", sizes: { S: 140000, M: 160000, L: 180000 } },
-      { id: "basiccolor", en: "Basic Color", sizes: { S: 140000, M: 160000, L: 180000 } },
-      { id: "balayage",   en: "Balayage", sub: "Paper or design colour", sizes: { S: 180000, M: 210000 } },
-      { id: "highlight",  en: "Highlight Design Balayage", sub: "1 bleach + 1 colour or toning", sizes: { S: 270000, M: 330000, L: 390000 } },
-      { id: "toning",     en: "Toning", sizes: { S: 80000, M: 90000, L: 100000 } }
+    { id: "color", n: {"en": "Colour", "ko": "컬러", "ja": "カラー", "es": "Color", "fr": "Coloration"}, items: [
+      { id: "root", n: {"en": "Root · Re-touch", "ko": "뿌리염색", "ja": "リタッチ", "es": "Raíz · retoque", "fr": "Racines · retouche"},
+        s: {"en": "1–2 cm", "ko": "1~2cm", "ja": "1〜2cm", "es": "1–2 cm", "fr": "1–2 cm"},
+        price: 70000, priceMax: 100000 },
+      { id: "bleach", n: {"en": "Bleach", "ko": "블리치", "ja": "ブリーチ", "es": "Decoloración", "fr": "Décoloration"},
+        sizes: { S: 140000, M: 160000, L: 180000 } },
+      { id: "basiccolor", n: {"en": "Basic Color", "ko": "기본 염색", "ja": "ベーシックカラー", "es": "Color básico", "fr": "Coloration basique"},
+        sizes: { S: 140000, M: 160000, L: 180000 } },
+      { id: "balayage", n: {"en": "Balayage", "ko": "발레아주", "ja": "バレイヤージュ", "es": "Balayage", "fr": "Balayage"},
+        s: {"en": "Paper or design colour", "ko": "포일 또는 디자인 컬러", "ja": "ホイルまたはデザインカラー", "es": "Papel o color de diseño", "fr": "Papier ou couleur design"},
+        sizes: { S: 180000, M: 210000 } },
+      { id: "highlight", n: {"en": "Highlight Design Balayage", "ko": "하이라이트 발레아주", "ja": "ハイライトデザインバレイヤージュ", "es": "Balayage de diseño con reflejos", "fr": "Balayage design à mèches"},
+        s: {"en": "1 bleach + 1 colour or toning", "ko": "블리치 1회 + 컬러 또는 톤다운 1회", "ja": "ブリーチ1回＋カラーまたはトーン1回", "es": "1 decoloración + 1 color o matiz", "fr": "1 décoloration + 1 couleur ou toning"},
+        sizes: { S: 270000, M: 330000, L: 390000 } },
+      { id: "toning", n: {"en": "Toning", "ko": "톤 다운", "ja": "トーンダウン", "es": "Matizado", "fr": "Ton sur ton"},
+        sizes: { S: 80000, M: 90000, L: 100000 } }
     ]},
-    { id: "styling", en: "Styling", items: [
-      { id: "style_w",  en: "Only Styling · Woman", price: 30000 },
-      { id: "style_m",  en: "Only Styling · Man", price: 25000 },
-      { id: "up_semi",  en: "Up Style · Semi", price: 45000 },
-      { id: "up_full",  en: "Up Style · Full", price: 70000 },
-      { id: "straightstyling", en: "Straight Styling", price: 50000 },
-      { id: "pcolor",   en: "Personal Colour Analysis", price: 80000 },
-      { id: "special",  en: "Special Straight", sub: "For men", sizes: { S: 250000, M: 300000, L: 350000 } },
-      { id: "downperm", en: "Down Perm", price: 20000, priceMax: 50000 },
-      { id: "bangperm", en: "Bang Perm", price: 30000 },
-      { id: "bangmagic",en: "Bang Magic Perm", price: 50000 },
-      { id: "rootvol",  en: "Root Volume Perm", price: 100000 },
-      { id: "ironvol",  en: "Iron Volume Perm", price: 150000 },
-      { id: "makeup_w", en: "Make-up · Women", sub: "Reservation required", price: 130000 },
-      { id: "makeup_m", en: "Make-up · Men", sub: "Reservation required", price: 100000 },
-      { id: "room",     en: "Room Charge", price: 50000 }
+    { id: "styling", n: {"en": "Styling", "ko": "스타일링", "ja": "スタイリング", "es": "Estilismo", "fr": "Coiffage"}, items: [
+      { id: "style_w", n: {"en": "Only Styling · Woman", "ko": "스타일링 · 여성", "ja": "スタイリングのみ・レディース", "es": "Solo peinado · mujer", "fr": "Coiffage seul · femme"},
+        price: 30000 },
+      { id: "style_m", n: {"en": "Only Styling · Man", "ko": "스타일링 · 남성", "ja": "スタイリングのみ・メンズ", "es": "Solo peinado · hombre", "fr": "Coiffage seul · homme"},
+        price: 25000 },
+      { id: "up_semi", n: {"en": "Up Style · Semi", "ko": "업스타일 · 세미", "ja": "アップスタイル・セミ", "es": "Recogido · semi", "fr": "Chignon · semi"},
+        price: 45000 },
+      { id: "up_full", n: {"en": "Up Style · Full", "ko": "업스타일 · 풀", "ja": "アップスタイル・フル", "es": "Recogido · completo", "fr": "Chignon · complet"},
+        price: 70000 },
+      { id: "straightstyling", n: {"en": "Straight Styling", "ko": "스트레이트 스타일링", "ja": "ストレートスタイリング", "es": "Peinado liso", "fr": "Brushing lisse"},
+        price: 50000 },
+      { id: "pcolor", n: {"en": "Personal Colour Analysis", "ko": "퍼스널 컬러", "ja": "パーソナルカラー診断", "es": "Análisis de color personal", "fr": "Analyse colorimétrique"},
+        price: 80000 },
+      { id: "special", n: {"en": "Special Straight", "ko": "스페셜 스트레이트", "ja": "スペシャルストレート", "es": "Liso especial", "fr": "Lissage spécial"},
+        s: {"en": "For men", "ko": "남성", "ja": "メンズ", "es": "Para hombre", "fr": "Homme"},
+        sizes: { S: 250000, M: 300000, L: 350000 } },
+      { id: "downperm", n: {"en": "Down Perm", "ko": "다운펌", "ja": "ダウンパーマ", "es": "Down perm", "fr": "Down perm"},
+        price: 20000, priceMax: 50000 },
+      { id: "bangperm", n: {"en": "Bang Perm", "ko": "앞머리 펌", "ja": "前髪パーマ", "es": "Permanente de flequillo", "fr": "Perm de frange"},
+        price: 30000 },
+      { id: "bangmagic", n: {"en": "Bang Magic Perm", "ko": "앞머리 매직", "ja": "前髪ストレート", "es": "Flequillo Magic", "fr": "Frange Magic"},
+        price: 50000 },
+      { id: "rootvol", n: {"en": "Root Volume Perm", "ko": "뿌리 볼륨 펌", "ja": "根元ボリュームパーマ", "es": "Volumen en raíz", "fr": "Volume racines"},
+        price: 100000 },
+      { id: "ironvol", n: {"en": "Iron Volume Perm", "ko": "아이론 볼륨 펌", "ja": "アイロンボリュームパーマ", "es": "Volumen con plancha", "fr": "Volume au fer"},
+        price: 150000 },
+      { id: "makeup_w", n: {"en": "Make-up · Women", "ko": "메이크업 · 여성", "ja": "メイク・レディース", "es": "Maquillaje · mujer", "fr": "Maquillage · femme"},
+        s: {"en": "Reservation required", "ko": "예약 필수", "ja": "要予約", "es": "Requiere reserva", "fr": "Sur réservation"},
+        price: 130000 },
+      { id: "makeup_m", n: {"en": "Make-up · Men", "ko": "메이크업 · 남성", "ja": "メイク・メンズ", "es": "Maquillaje · hombre", "fr": "Maquillage · homme"},
+        s: {"en": "Reservation required", "ko": "예약 필수", "ja": "要予約", "es": "Requiere reserva", "fr": "Sur réservation"},
+        price: 100000 },
+      { id: "room", n: {"en": "Room Charge", "ko": "룸 차지", "ja": "ルームチャージ", "es": "Cargo por sala privada", "fr": "Supplément salon privé"},
+        price: 50000 }
     ]}
   ];
+  var LANGS = ["en", "ko", "ja", "es", "fr"];
+  var LANG_NAMES = { en: "English", ko: "한국어", ja: "日本語", es: "Español", fr: "Français" };
+  var PICK_LABEL = { en: "Language", ko: "언어", ja: "言語", es: "Idioma", fr: "Langue" };
+  var lang = "en";
+  var langSelect = document.getElementById("langSelect");
+  var translatable = document.querySelectorAll("[data-ko],[data-ja],[data-es],[data-fr],[data-en]");
+  translatable.forEach(function (el) { if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML); });
+
+  var STR = {
+    guestOne:    { en: "1 Guest", ko: "1명", ja: "1名", es: "1 persona", fr: "1 personne" },
+    guestMany:   { en: "{n} Guests", ko: "{n}명", ja: "{n}名", es: "{n} personas", fr: "{n} personnes" },
+    guests4:     { en: "4+ Guests", ko: "4명 이상", ja: "4名以上", es: "4+ personas", fr: "4+ personnes" },
+    guestName:   { en: "Guest {n}", ko: "{n}번 손님", ja: "お客様{n}", es: "Persona {n}", fr: "Personne {n}" },
+    hintMulti:   { en: "{g} — tap to add", ko: "{g} · 시술을 골라 주세요", ja: "{g} · メニューを選択", es: "{g} — elige un servicio", fr: "{g} — choisissez une prestation" },
+    hintSingle:  { en: "Tap to add · S / M / L = hair length", ko: "여러 개 선택 가능 · 기장은 S/M/L", ja: "複数選択可・S / M / L は長さ", es: "Varios a la vez · S / M / L = largo", fr: "Plusieurs choix · S / M / L = longueur" },
+    addGuest:    { en: "+ Add guest", ko: "+ 손님 추가", ja: "＋ お客様を追加", es: "+ Añadir persona", fr: "+ Ajouter une personne" },
+    tagRecommend:{ en: "recommend", ko: "추천 희망", ja: "おまかせ", es: "a recomendar", fr: "à conseiller" },
+    tagOne:      { en: "1 service", ko: "1개", ja: "1件", es: "1 servicio", fr: "1 prestation" },
+    tagMany:     { en: "{n} services", ko: "{n}개", ja: "{n}件", es: "{n} servicios", fr: "{n} prestations" },
+    tagNone:     { en: "none yet", ko: "미정", ja: "未定", es: "sin elegir", fr: "à définir" },
+    unsureRow:   { en: "Not sure yet — Eunju will recommend", ko: "아직 미정 — 은주 추천", ja: "まだ未定 — ウンジュがご提案", es: "Aún no lo sé — Eunju te recomienda", fr: "Pas encore décidé — Eunju conseille" },
+    unsureRowEm: { en: "at the salon", ko: "매장에서", ja: "サロンにて", es: "en el salón", fr: "au salon" },
+    noServices:  { en: "No services yet.", ko: "아직 고른 시술이 없습니다.", ja: "まだ施術が選ばれていません。", es: "Todavía no hay servicios.", fr: "Aucune prestation pour l'instant." },
+    noServicesSel: { en: "No services selected yet.", ko: "아직 선택한 시술이 없습니다.", ja: "まだ施術が選ばれていません。", es: "Aún no has elegido servicios.", fr: "Aucune prestation choisie." },
+    quoteAtSalon:{ en: "Quote at salon", ko: "매장에서 안내", ja: "サロンにてご案内", es: "Presupuesto en el salón", fr: "Tarif au salon" },
+    countMulti:  { en: "{g} guests · {n} services", ko: "{g}명 · {n}개", ja: "{g}名 · {n}件", es: "{g} personas · {n} servicios", fr: "{g} personnes · {n} prestations" },
+    hoursThu:    { en: "Last booking 20:00", ko: "마지막 예약 20:00", ja: "最終予約 20:00", es: "Última reserva 20:00", fr: "Dernière réservation 20:00" },
+    hoursStd:    { en: "Last booking 19:00", ko: "마지막 예약 19:00", ja: "最終予約 19:00", es: "Última reserva 19:00", fr: "Dernière réservation 19:00" },
+    slotThu:     { en: "Thursdays add a 20:00 slot.", ko: "목요일은 20:00 타임이 추가로 열립니다.", ja: "木曜日は20:00の枠も承ります。", es: "Los jueves se añade la franja de 20:00.", fr: "Le jeudi, un créneau de 20:00 s'ajoute." },
+    slotStd:     { en: "Open daily 10:00–19:00. Thursdays add a 20:00 slot.", ko: "매일 10:00–19:00. 목요일은 20:00 추가.", ja: "毎日10:00–19:00。木曜は20:00の枠も。", es: "Todos los días 10:00–19:00. Jueves, también 20:00.", fr: "Tous les jours 10:00–19:00. Le jeudi, 20:00 aussi." },
+    pickService: { en: "Please choose a service — or tap “Not sure yet”.", ko: "시술을 하나 이상 골라 주세요 — 모르면 ‘아직 모르겠어요’를 눌러 주세요.", ja: "メニューを1つ以上お選びください。「まだ決めていない」も選べます。", es: "Elige un servicio — o pulsa “Aún no lo sé”.", fr: "Choisissez une prestation — ou « Je ne sais pas encore »." },
+    pickDate:    { en: "Please choose a date.", ko: "날짜를 골라 주세요.", ja: "日付をお選びください。", es: "Elige una fecha.", fr: "Choisissez une date." },
+    pickName:    { en: "Please add your name or Instagram handle.", ko: "이름 또는 인스타 아이디를 적어 주세요.", ja: "お名前またはInstagram IDをご記入ください。", es: "Añade tu nombre o tu Instagram.", fr: "Indiquez votre nom ou votre Instagram." },
+    pickContact: { en: "Please leave an Instagram, TikTok or WhatsApp contact so we can confirm your booking.", ko: "예약 확인을 위해 인스타·틱톡·왓츠앱 중 최소 1곳을 남겨 주세요.", ja: "ご予約確認のため、Instagram・TikTok・WhatsAppのいずれかをご記入ください。", es: "Deja un contacto de Instagram, TikTok o WhatsApp para confirmar tu reserva.", fr: "Laissez un contact Instagram, TikTok ou WhatsApp pour confirmer votre réservation." },
+    offline:     { en: "Check your internet connection and try again.", ko: "인터넷 연결을 확인해 주세요.", ja: "インターネット接続をご確認ください。", es: "Comprueba tu conexión y vuelve a intentarlo.", fr: "Vérifiez votre connexion et réessayez." },
+    reco:        { en: "To be recommended by Eunju", ko: "은주 추천", ja: "ウンジュにおまかせ", es: "A recomendar por Eunju", fr: "Conseillé par Eunju" },
+    noServiceChosen: { en: "No service chosen", ko: "미정", ja: "未定", es: "Sin elegir", fr: "À définir" },
+    lblServices: { en: "Services", ko: "시술", ja: "メニュー", es: "Servicios", fr: "Prestations" },
+    lblGuests:   { en: "Guests", ko: "인원", ja: "人数", es: "Personas", fr: "Personnes" },
+    lblDate:     { en: "Date", ko: "날짜", ja: "日付", es: "Fecha", fr: "Date" },
+    lblTime:     { en: "Time", ko: "시간", ja: "時間", es: "Hora", fr: "Heure" },
+    lblName:     { en: "Name", ko: "이름", ja: "お名前", es: "Nombre", fr: "Nom" },
+    doneGuests:  { en: "{n} people", ko: "{n}명", ja: "{n}名", es: "{n} personas", fr: "{n} personnes" },
+    doneQuoted:  { en: "Quoted at the salon", ko: "매장에서 안내", ja: "サロンにてご案内", es: "Presupuesto en el salón", fr: "Tarif au salon" }
+  };
+  function t(key) { var o = STR[key]; if (!o) return key; return o[lang] || o.en; }
+  function tf(key, vars) {
+    var out = t(key);
+    Object.keys(vars).forEach(function (k) { out = out.split("{" + k + "}").join(vars[k]); });
+    return out;
+  }
+  function itemName(it) { return it.n[lang] || it.n.en; }
+  function itemSub(it) { return it.s ? (it.s[lang] || it.s.en) : ""; }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) === -1) next = "en";
+    lang = next;
+    document.documentElement.lang = next;
+    translatable.forEach(function (el) {
+      var val = el.getAttribute("data-" + next);
+      el.innerHTML = (val !== null ? val : el.getAttribute("data-en"));
+    });
+    if (langSelect) {
+      langSelect.value = next;
+      langSelect.setAttribute("aria-label", PICK_LABEL[next] + " · " + LANG_NAMES[next]);
+    }
+    document.querySelectorAll("[data-ph-" + next + "]").forEach(function (el) {
+      el.setAttribute("placeholder", el.getAttribute("data-ph-" + next));
+    });
+    try { sessionStorage.setItem("relabel_lang", next); } catch (e) {}
+    renderAll();
+  }
+  if (langSelect) langSelect.addEventListener("change", function () { setLang(langSelect.value); });
 
   var SLOTS = ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
   var THU_SLOT = "20:00";
@@ -665,7 +814,7 @@
   function weekdayKey(s) { if (!s) return -1; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
   function isThursday(s) { return weekdayKey(s) === 4; }
   function money(n) { return n.toLocaleString("en-US") + " KRW"; }
-  function guestName(i) { return "Guest " + (i + 1); }
+  function guestName(i) { return tf("guestName", { n: i + 1 }); }
   function curGuest() { return guests[activeGuest]; }
 
   function findSel(id) {
@@ -680,7 +829,13 @@
   function priceLabel(it) {
     if (it.sizes) {
       var ks = Object.keys(it.sizes);
-      return (ks.length > 1 ? "from " : "") + money(it.sizes[ks[0]]);
+      var from = money(it.sizes[ks[0]]);
+      if (ks.length < 2) return from;
+      if (lang === "ko") return from + "~";
+      if (lang === "ja") return from + "〜";
+      if (lang === "es") return "desde " + from;
+      if (lang === "fr") return "dès " + from;
+      return "from " + from;
     }
     if (it.priceMax) return money(it.price) + " – " + money(it.priceMax).replace(" KRW", "");
     return money(it.price);
@@ -726,15 +881,15 @@
       b.type = "button";
       b.className = "guest-pill";
       b.setAttribute("aria-pressed", guestPill === n ? "true" : "false");
-      b.textContent = n === 4 ? "4+ Guests" : n + (n === 1 ? " Guest" : " Guests");
+      b.textContent = n === 4 ? t("guests4") : (n === 1 ? t("guestOne") : tf("guestMany", { n: n }));
       b.addEventListener("click", function () { setGuestCount(n); });
       guestRow.appendChild(b);
     });
 
     var multi = guests.length > 1;
     servicesHint.textContent = multi
-      ? guestName(activeGuest) + " — tap to add"
-      : "Tap to add · S / M / L = hair length";
+      ? tf("hintMulti", { g: guestName(activeGuest) })
+      : t("hintSingle");
 
     if (!multi) { guestTabs.hidden = true; guestTabs.innerHTML = ""; return; }
     guestTabs.hidden = false;
@@ -754,7 +909,7 @@
       var add = document.createElement("button");
       add.type = "button";
       add.className = "guest-tab guest-add";
-      add.textContent = "+ Add guest";
+      add.textContent = t("addGuest");
       add.addEventListener("click", function () {
         guests.push(makeGuest());
         activeGuest = guests.length - 1;
@@ -773,7 +928,7 @@
       b.className = "cat-tab";
       b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", c.id === activeCat ? "true" : "false");
-      b.textContent = c.en;
+      b.textContent = c.n[lang] || c.n.en;
       b.addEventListener("click", function () { activeCat = c.id; renderCats(); renderPicker(); });
       catTabs.appendChild(b);
     });
@@ -794,8 +949,8 @@
       main.type = "button";
       main.className = "pick-main";
       main.setAttribute("aria-pressed", sel ? "true" : "false");
-      main.innerHTML = '<span class="pick-name"><span>' + it.en +
-        (it.sub ? '<span class="pick-sub">' + it.sub + "</span>" : "") + "</span></span>" +
+      main.innerHTML = '<span class="pick-name"><span>' + itemName(it) +
+        (itemSub(it) ? '<span class="pick-sub">' + itemSub(it) + "</span>" : "") + "</span></span>" +
         '<span class="pick-price">' + (sel ? money(priceOf(it, sel.size)) : priceLabel(it)) + "</span>";
       main.addEventListener("click", function () {
         var g = curGuest();
@@ -853,7 +1008,8 @@
       if (multi) {
         var head = document.createElement("div");
         head.className = "sel-guest";
-        var tag = g.unsure ? "recommend" : (g.sel.length ? g.sel.length + (g.sel.length === 1 ? " service" : " services") : "none yet");
+        var tag = g.unsure ? t("tagRecommend")
+          : (g.sel.length ? (g.sel.length === 1 ? t("tagOne") : tf("tagMany", { n: g.sel.length })) : t("tagNone"));
         head.innerHTML = "<span>" + guestName(gi) + "</span><span class=\"sel-guest-tag\">" + tag + "</span>";
         selectionList.appendChild(head);
       }
@@ -861,7 +1017,7 @@
       if (g.unsure) {
         var u = document.createElement("div");
         u.className = "sel-row";
-        u.innerHTML = '<div class="sel-name">Not sure yet — Eunju will recommend<em>at the salon</em></div>' +
+        u.innerHTML = '<div class="sel-name">' + t("unsureRow") + "<em>" + t("unsureRowEm") + "</em></div>" +
           '<div class="sel-right"><span class="sel-price">—</span></div>';
         selectionList.appendChild(u);
         rows++;
@@ -872,7 +1028,7 @@
         if (multi) {
           var e = document.createElement("p");
           e.className = "sel-empty";
-          e.textContent = "No services yet.";
+          e.textContent = t("noServices");
           selectionList.appendChild(e);
         }
         return;
@@ -884,7 +1040,7 @@
         rows++;
         var row = document.createElement("div");
         row.className = "sel-row";
-        row.innerHTML = '<div class="sel-name">' + it.en + (s.size ? "<em>" + s.size + "</em>" : "") +
+        row.innerHTML = '<div class="sel-name">' + itemName(it) + (s.size ? "<em>" + s.size + "</em>" : "") +
           '</div><div class="sel-right"><span class="sel-price">' + money(priceOf(it, s.size)) +
           '</span><button class="sel-x" type="button" aria-label="Remove">×</button></div>';
         row.querySelector(".sel-x").addEventListener("click", function () {
@@ -898,7 +1054,7 @@
     if (!rows && !multi) {
       var empty = document.createElement("p");
       empty.className = "sel-empty";
-      empty.textContent = "No services selected yet.";
+      empty.textContent = t("noServicesSel");
       selectionList.appendChild(empty);
     }
 
@@ -906,13 +1062,13 @@
     var unsure = anyUnsure();
     totalVal.textContent = total
       ? money(total) + (unsure ? " +" : "")
-      : (unsure ? "Quote at salon" : "—");
+      : (unsure ? t("quoteAtSalon") : "—");
 
     if (multi) {
       var n = guests.reduce(function (a, g) { return a + g.sel.length; }, 0);
-      countHint.textContent = guests.length + " guests · " + n + (n === 1 ? " service" : " services");
+      countHint.textContent = tf("countMulti", { g: guests.length, n: n });
     } else {
-      countHint.textContent = guests[0].sel.length + (guests[0].sel.length === 1 ? " service" : " services");
+      countHint.textContent = guests[0].sel.length === 1 ? t("tagOne") : tf("tagMany", { n: guests[0].sel.length });
     }
   }
 
@@ -921,10 +1077,8 @@
     var thu = isThursday(dateInput.value);
     var list = thu ? SLOTS.concat([THU_SLOT]) : SLOTS.slice();
     if (list.indexOf(selectedTime) === -1) selectedTime = thu ? THU_SLOT : "19:00";
-    hoursHint.textContent = thu ? "Last booking 20:00" : "Last booking 19:00";
-    slotNote.textContent = thu
-      ? "Thursdays add a 20:00 slot."
-      : "Open daily 10:00–19:00. Thursdays add a 20:00 slot.";
+    hoursHint.textContent = thu ? t("hoursThu") : t("hoursStd");
+    slotNote.textContent = thu ? t("slotThu") : t("slotStd");
     slotGrid.innerHTML = "";
     list.forEach(function (t) {
       var b = document.createElement("button");
@@ -937,13 +1091,29 @@
     });
   }
 
-  var WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  var MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var WD = {
+    en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+    ko: ["일","월","화","수","목","금","토"],
+    ja: ["日","月","火","水","木","金","土"],
+    es: ["dom","lun","mar","mié","jue","vie","sáb"],
+    fr: ["dim","lun","mar","mer","jeu","ven","sam"]
+  };
+  var MON = {
+    en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    es: ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
+    fr: ["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"]
+  };
   function prettyDate(s) {
     if (!s) return "—";
     var p = s.split("-");
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return WD[d.getDay()] + ", " + (+p[2]) + " " + MO[+p[1] - 1] + " " + p[0];
+    var y = +p[0], mo = +p[1], day = +p[2];
+    var w = (WD[lang] || WD.en)[d.getDay()];
+    if (lang === "ko") return y + "년 " + mo + "월 " + day + "일 (" + w + ")";
+    if (lang === "ja") return y + "年" + mo + "月" + day + "日（" + w + "）";
+    if (lang === "es") return w + ", " + day + " " + MON.es[mo - 1] + " " + y;
+    if (lang === "fr") return w + ". " + day + " " + MON.fr[mo - 1] + " " + y;
+    return w + ", " + day + " " + MON.en[mo - 1] + " " + y;
   }
 
   /* ---------- validation + submit to the salon's Google Form ---------- */
@@ -1045,14 +1215,14 @@
     var missing = -1;
     guests.forEach(function (g, i) { if (!g.sel.length && !g.unsure && missing === -1) missing = i; });
     if (missing !== -1) {
-      toast((guests.length > 1 ? guestName(missing) + ": " : "") + "Please choose a service — or tap “Not sure yet”.");
+      toast((guests.length > 1 ? guestName(missing) + ": " : "") + t("pickService"));
       catTabs.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (!dateInput.value) { toast("Please choose a date."); dateInput.focus(); return; }
-    if (!name) { toast("Please add your name or Instagram handle."); nameInput.focus(); return; }
-    if (!contactInput.value.trim()) { toast("Please leave an Instagram, TikTok or WhatsApp contact so we can confirm your booking."); contactInput.focus(); return; }
-    if (navigator.onLine === false) { toast("Check your internet connection and try again."); return; }
+    if (!dateInput.value) { toast(t("pickDate")); dateInput.focus(); return; }
+    if (!name) { toast(t("pickName")); nameInput.focus(); return; }
+    if (!contactInput.value.trim()) { toast(t("pickContact")); contactInput.focus(); return; }
+    if (navigator.onLine === false) { toast(t("offline")); return; }
 
     sending = true;
     bookBtn.disabled = true;
@@ -1097,12 +1267,12 @@
       party: guests.length,
       services: guests.map(function (g, i) {
         var names = g.unsure
-          ? ["To be recommended by Eunju"]
+          ? [t("reco")]
           : g.sel.map(function (s) {
               var it = itemsById[s.id];
-              return it ? it.en + (s.size ? " · " + s.size : "") : "";
+              return it ? itemName(it) + (s.size ? " · " + s.size : "") : "";
             }).filter(Boolean);
-        if (!names.length) names = ["No service chosen"];
+        if (!names.length) names = [t("noServiceChosen")];
         return (guests.length > 1 ? guestName(i) + " — " : "") + names.join(", ");
       }),
       total: total,
@@ -1124,18 +1294,18 @@
   function renderDone() {
     if (!lastBooking) return;
     var rows = [
-      ["Services", lastBooking.services.join("<br>")],
-      ["Date", prettyDate(lastBooking.date)],
-      ["Time", lastBooking.time],
-      ["Name", lastBooking.name]
+      [t("lblServices"), lastBooking.services.join("<br>")],
+      [t("lblDate"), prettyDate(lastBooking.date)],
+      [t("lblTime"), lastBooking.time],
+      [t("lblName"), lastBooking.name]
     ];
-    if (lastBooking.party > 1) rows.splice(1, 0, ["Guests", lastBooking.party + " people"]);
+    if (lastBooking.party > 1) rows.splice(1, 0, [t("lblGuests"), tf("doneGuests", { n: lastBooking.party })]);
     doneList.innerHTML = rows.map(function (r) {
       return '<div class="done-row"><dt>' + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
     }).join("");
     doneTotal.textContent = lastBooking.total
       ? money(lastBooking.total) + (lastBooking.unsure ? " +" : "")
-      : "Quoted at the salon";
+      : t("doneQuoted");
   }
 
   function renderAll() {
@@ -1148,10 +1318,18 @@
     if (lastBooking) renderDone();
   }
 
+  bookingForm.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "TEXTAREA" || tag === "BUTTON") return;
+    e.preventDefault();
+  });
   bookingForm.addEventListener("submit", function (e) {
     e.preventDefault();
     submitBooking();
   });
+  bookingDone.hidden = true;
+  bookingForm.hidden = false;
   document.getElementById("againBtn").addEventListener("click", function () {
     bookingDone.hidden = true;
     bookingForm.hidden = false;
@@ -1168,6 +1346,11 @@
 
   dateInput.addEventListener("change", renderSlots);
 
+  setLang("en");
+  try {
+    var savedLang = sessionStorage.getItem("relabel_lang");
+    if (savedLang && savedLang !== "en" && LANGS.indexOf(savedLang) !== -1) setLang(savedLang);
+  } catch (e) {}
   renderAll();
 })();
 </script>
