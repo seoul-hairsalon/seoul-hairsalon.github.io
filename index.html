@@ -412,6 +412,7 @@
     .ba-grid{gap:6px;row-gap:6px}
     .hero-media .ba-grid .ba{aspect-ratio:4/5}
     .ba-tag{font-size:8px;letter-spacing:.15em;padding:5px 8px}
+    .hero-media .ba-tag{white-space:nowrap}
     .hero .wrap{gap:24px}
     .hero-media{order:-1;max-width:none}
     .hero h1{font-size:clamp(30px,8.8vw,44px);margin:16px 0 16px}
@@ -579,6 +580,9 @@
   .about-visit .addr{font-family:var(--serif);font-size:clamp(15px,2.1vw,19px);line-height:1.45;color:var(--ink);margin:0}
   .about-visit .addr i{display:block;font-style:normal;font-family:var(--sans,inherit);font-size:12.5px;letter-spacing:.02em;line-height:1.6;color:var(--muted);margin-top:8px}
   .about-visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .about-visit-maps{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 100%}
+  .about-visit-maps .btn{flex:1 1 190px;min-width:0;padding-left:12px;padding-right:12px;letter-spacing:.12em}
+  .about-visit-actions>.btn{flex:1 1 190px;min-width:0}
   @media (max-width:820px){
     .about-grid{grid-template-columns:1fr}
     .facts{grid-template-columns:1fr}
@@ -865,7 +869,6 @@
   .field{display:block;margin-bottom:16px}
   .field:last-child{margin-bottom:0}
   .field>span.lbl,.field>span:first-child{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-  .field-note{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.55}
   input[type="text"],input[type="date"],textarea{
     width:100%;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink);
     background:#FDFAF4;border:1px solid var(--line);border-radius:2px;padding:13px 14px;
@@ -1202,7 +1205,7 @@
         <p class="ba-lead" data-ko="스타일리스트 · 헤드스파 · 매장" data-ja="スタイリスト・ヘッドスパ・サロン" data-es="Estilista · Head spa · Salón" data-fr="Coiffeuse · Head spa · Salon">Stylist · Head spa · Salon</p>
         <div class="ba-grid">
           <div class="ba">
-            <span class="ba-tag" data-ko="앞모습" data-ja="正面" data-es="Frente" data-fr="Face">Front</span>
+            <span class="ba-tag" data-ko="코리안 디지털 펌" data-ja="韓国デジタルパーマ" data-es="Perm digital" data-fr="Permanente coréenne">Korean digital perm</span>
             <img src="images/perm-wave-front.jpg" width="794" height="1400" class="pos-front"
                  loading="eager" fetchpriority="high" decoding="async"
                  alt="Front view: glossy C-curl wave perm on long dark hair, finished at Parkjun Beauty Lab Myeongdong 2nd">
@@ -1421,7 +1424,10 @@
           <p class="about-visit-kicker" data-ko="오시는 길 · 명동역 6번 출구" data-ja="アクセス・明洞駅6番出口" data-es="Cómo llegar · Salida 6" data-fr="Accès · Sortie 6">Finding the salon · Exit 6</p>
           <p class="addr" data-ko="서울 중구 명동8가길 7<i>에디아커피 건물 6층 · 명동역 6번 출구에서 1분</i>" data-ja="ソウル 中区 明洞8街路 7<i>EDIYA COFFEEのビル6階・明洞駅6番出口から徒歩1分</i>" data-es="7 Myeongdong 8ga-gil, Jung-gu, Seúl<i>6.º piso sobre EDIYA COFFEE · a 1 min de la salida 6</i>" data-fr="7 Myeongdong 8ga-gil, Jung-gu, Séoul<i>6e étage au-dessus d'EDIYA COFFEE · à 1 min de la sortie 6</i>">7 Myeongdong 8ga-gil, Jung-gu, Seoul<i>6F above EDIYA COFFEE · 1 min from Exit 6</i></p>
           <div class="about-visit-actions">
-            <a class="btn gold sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener" data-ko="구글 지도에서 길찾기 ↗" data-ja="Google マップで経路 ↗" data-es="Abrir en Google Maps ↗" data-fr="Ouvrir dans Google Maps ↗">Open in Google Maps ↗</a>
+            <div class="about-visit-maps">
+              <a class="btn gold sm" href="https://maps.app.goo.gl/oXCeVhxb2WkrHwmTA" target="_blank" rel="noopener" data-ko="구글 지도에서 길찾기 ↗" data-ja="Google マップで経路 ↗" data-es="Abrir en Google Maps ↗" data-fr="Ouvrir dans Google Maps ↗">Open in Google Maps ↗</a>
+              <a class="btn ghost sm" href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%998%EA%B0%80%EA%B8%B8%207" target="_blank" rel="noopener" data-ko="네이버 지도 열기 ↗" data-ja="NAVERマップで開く ↗" data-es="Abrir en Naver Map ↗" data-fr="Ouvrir dans Naver Map ↗">Open in Naver Map ↗</a>
+            </div>
             <a class="btn ghost sm" href="#visit" data-ko="걸어오는 길 보기 ↓" data-ja="徒歩ルートを見る ↓" data-es="Cómo llegar caminando ↓" data-fr="Itinéraire à pied ↓">Walking directions ↓</a>
           </div>
         </div>
@@ -1893,9 +1899,8 @@
                 <input type="text" id="nameInput" placeholder="e.g. Sarah (@sarah_travels)" autocomplete="name">
               </label>
               <label class="field">
-                <span data-ko="연락 가능한 곳 (인스타 / 틱톡 / 왓츠앱 · 선택)" data-ja="ご連絡先（Instagram / TikTok / WhatsApp・任意）" data-es="Contacto (Instagram / TikTok / WhatsApp — opcional)" data-fr="Contact (Instagram / TikTok / WhatsApp — facultatif)">Contact (Instagram / TikTok / WhatsApp — optional)</span>
+                <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱)" data-ja="ご連絡先（Instagram / TikTok / WhatsApp）" data-es="Contacto (Instagram / TikTok / WhatsApp)" data-fr="Contact (Instagram / TikTok / WhatsApp)">Contact (Instagram / TikTok / WhatsApp)</span>
                 <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" data-ph-en="e.g. @your_instagram or WhatsApp +1" data-ph-ja="例：@your_instagram または WhatsApp +1" data-ph-es="p. ej. @tu_instagram o WhatsApp +1" data-ph-fr="ex. @votre_instagram ou WhatsApp +1" data-ph-ko="@인스타그램 또는 WhatsApp 번호" autocomplete="off">
-                <small class="field-note" data-ko="선택 사항이에요 — 안내를 받으실 분만 남겨 주세요." data-ja="任意です — ご案内を受け取りたい方はご記入ください。" data-es="Opcional — déjalo si quieres que te escribamos." data-fr="Facultatif — laissez-le si vous souhaitez que nous vous écrivions.">Optional — leave one if you'd like us to message you back.</small>
               </label>
               <label class="field">
                 <span data-ko="모발 기장 · 요청사항" data-ja="髪の長さ・ご要望" data-es="Largo del pelo y peticiones" data-fr="Longueur & demandes">Hair length &amp; requests</span>
@@ -3140,6 +3145,15 @@
   var bookingForm = document.getElementById("bookingForm");
   var bookBtn = document.getElementById("bookBtn");
   var bookingDone = document.getElementById("bookingDone");
+
+  /* Scroll so the confirmation card starts just under the fixed header instead of
+     landing in the middle of it (the card is taller than a phone screen). */
+  function scrollToDoneTop() {
+    var head = document.getElementById("siteHead") || document.querySelector(".site-head");
+    var offset = Math.round(head ? head.getBoundingClientRect().height : 0) + 16;
+    var y = Math.max(0, bookingDone.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
   var doneList = document.getElementById("doneList");
   var doneTotal = document.getElementById("doneTotal");
   var lastBooking = null;
@@ -3271,7 +3285,9 @@
       window.bookingDoneShown = true;
       bookBtn.disabled = false;
       sending = false;
-      bookingDone.scrollIntoView({ behavior: "smooth", block: "center" });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(scrollToDoneTop);
+      });
     }, 700);
   }
 

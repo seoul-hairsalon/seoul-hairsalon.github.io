@@ -211,7 +211,6 @@
   .field{display:block;margin-bottom:14px}
   .field:last-child{margin-bottom:0}
   .field>span{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-  .field-note{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.55}
   input[type="text"],input[type="date"],textarea{
     width:100%;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink);
     background:#FDFAF4;border:1px solid var(--line);border-radius:2px;padding:12px 13px;
@@ -428,9 +427,8 @@
           <input type="text" id="nameInput" placeholder="e.g. Sarah (@sarah_travels)" autocomplete="name">
         </label>
         <label class="field">
-          <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱 · 선택)" data-ja="ご連絡先（Instagram / TikTok / WhatsApp・任意）" data-es="Contacto (Instagram / TikTok / WhatsApp — opcional)" data-fr="Contact (Instagram / TikTok / WhatsApp — facultatif)">Contact (Instagram / TikTok / WhatsApp — optional)</span>
+          <span data-ko="연락처 (인스타 / 틱톡 / 왓츠앱)" data-ja="ご連絡先（Instagram / TikTok / WhatsApp）" data-es="Contacto (Instagram / TikTok / WhatsApp)" data-fr="Contact (Instagram / TikTok / WhatsApp)">Contact (Instagram / TikTok / WhatsApp)</span>
           <input type="text" id="contactInput" placeholder="e.g. @your_instagram or WhatsApp +1" data-ph-en="e.g. @your_instagram or WhatsApp +1" data-ph-ko="@인스타그램 또는 WhatsApp 번호" data-ph-ja="例：@your_instagram または WhatsApp +1" data-ph-es="p. ej. @tu_instagram o WhatsApp +1" data-ph-fr="ex. @votre_instagram ou WhatsApp +1" autocomplete="off">
-          <small class="field-note" data-ko="선택 사항이에요 — 안내를 받으실 분만 남겨 주세요." data-ja="任意です — ご案内を受け取りたい方はご記入ください。" data-es="Opcional — déjalo si quieres que te escribamos." data-fr="Facultatif — laissez-le si vous souhaitez que nous vous écrivions.">Optional — leave one if you'd like us to message you back.</small>
         </label>
         <label class="field">
           <span data-ko="모발 기장 · 요청사항" data-ja="髪の長さ・ご要望" data-es="Largo del pelo y peticiones" data-fr="Longueur & demandes">Hair length &amp; requests</span>
@@ -804,6 +802,15 @@
   var bookingDone = document.getElementById("bookingDone");
   var doneList = document.getElementById("doneList");
   var doneTotal = document.getElementById("doneTotal");
+
+  /* Scroll so the confirmation card starts just under the sticky header instead of
+     landing in the middle of it (the card is taller than a phone screen). */
+  function scrollToDoneTop() {
+    var head = document.querySelector(".top");
+    var offset = Math.round(head ? head.getBoundingClientRect().height : 0) + 16;
+    var y = Math.max(0, bookingDone.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -1289,7 +1296,9 @@
       bookingDone.hidden = false;
       bookBtn.disabled = false;
       sending = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(scrollToDoneTop);
+      });
     }, 700);
   }
 
