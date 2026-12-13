@@ -381,12 +381,14 @@
     margin:0 0 10px;display:flex;align-items:center;gap:10px;
   }
   .hero-media .ba-lead::before{content:"";width:24px;height:1px;background:var(--gold);opacity:.7}
-  .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+  .ba-pair,.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+  .ba-grid{row-gap:clamp(8px,1.2vw,14px)}
   .ba{
     position:relative;overflow:hidden;background:#E7DDCB;border-radius:2px;
     aspect-ratio:4/5;
   }
   .ba img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .ba>a{display:block;width:100%;height:100%}
   .hero-media .ba{aspect-ratio:3/4}
   .ba img.pos-front{object-position:50% 26%}
   .ba img.pos-back{object-position:50% 34%}
@@ -406,6 +408,9 @@
   @media (max-width:760px){
     .hero{padding-top:calc(132px + 2vw);padding-bottom:clamp(28px,5vw,40px)}
     .hero-media figcaption.ba-cap{flex-direction:column;align-items:flex-start;row-gap:3px;font-size:9px;letter-spacing:.14em}
+    .ba-grid{gap:6px;row-gap:6px}
+    .hero-media .ba-grid .ba{aspect-ratio:4/5}
+    .ba-tag{font-size:8px;letter-spacing:.15em;padding:5px 8px}
     .hero .wrap{gap:24px}
     .hero-media{order:-1;max-width:none}
     .hero h1{font-size:clamp(30px,8.8vw,44px);margin:16px 0 16px}
@@ -1169,8 +1174,8 @@
       </div>
 
       <figure class="hero-media">
-        <p class="ba-lead" data-ko="스타일리스트와 시술" data-ja="スタイリストと施術" data-es="La estilista y su trabajo" data-fr="La coiffeuse et ses créations">Stylist &amp; work</p>
-        <div class="ba-pair">
+        <p class="ba-lead" data-ko="스타일리스트 · 헤드스파 · 매장" data-ja="スタイリスト・ヘッドスパ・サロン" data-es="Estilista · Head spa · Salón" data-fr="Coiffeuse · Head spa · Salon">Stylist · Head spa · Salon</p>
+        <div class="ba-grid">
           <div class="ba">
             <span class="ba-tag" data-ko="앞모습" data-ja="正面" data-es="Frente" data-fr="Face">Front</span>
             <img src="images/perm-wave-front.jpg" width="794" height="1400" class="pos-front"
@@ -1182,6 +1187,20 @@
             <img src="assets/stylist-eunju.jpg" width="1200" height="1500" class="pos-eunju"
                  loading="lazy" decoding="async"
                  alt="Eunju, the stylist at Parkjun Beauty Lab Myeongdong 2nd, Seoul, smiling in a grey checked blazer">
+          </div>
+          <div class="ba">
+            <span class="ba-tag" data-ko="헤드스파" data-ja="ヘッドスパ" data-es="HEAD SPA" data-fr="HEAD SPA">HEAD SPA</span>
+            <img src="assets/hero-headspa-waterfall.jpg" width="900" height="1200"
+                 loading="lazy" decoding="async"
+                 alt="Korean head spa at Parkjun Beauty Lab Myeongdong 2nd: a guest lying at the basin with a sheet mask while the waterfall tap rinses her hair, candles glowing behind">
+          </div>
+          <div class="ba">
+            <a href="#visit" aria-label="See the salon, directions and opening hours">
+              <span class="ba-tag" data-ko="명동 매장" data-ja="明洞サロン" data-es="SALÓN MYEONGDONG" data-fr="SALON MYEONGDONG">MYEONGDONG SALON</span>
+              <img src="assets/hero-salon-interior.jpg" width="900" height="1200"
+                   loading="lazy" decoding="async"
+                   alt="Inside the salon in Myeongdong: styling chairs along the mirror wall and a bright ceiling light above the wooden styling table">
+            </a>
           </div>
         </div>
         <figcaption class="ba-cap">
