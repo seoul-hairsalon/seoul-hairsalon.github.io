@@ -272,6 +272,22 @@
   .done-mark::before{content:"";width:24px;height:1px;background:var(--gold)}
   .done-title{font-family:var(--serif);font-size:27px;margin:11px 0 6px;line-height:1.12}
   .done-sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+
+  /* confirmation · change or cancel by Instagram DM / WhatsApp */
+  .change-note{margin:15px 0 0;padding:14px 15px;border:1px solid rgba(142,103,38,.5);border-left:2px solid var(--gold);background:#F6EFE1;border-radius:2px}
+  .change-note p{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+  .change-note p b{font-weight:500;color:var(--ink);white-space:nowrap}
+  .change-note .change-note-kicker{display:flex;align-items:center;gap:8px;margin:0;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .change-note-kicker::before{content:"";width:18px;height:1px;background:var(--gold);flex:0 0 auto}
+  .change-note-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .change-note-links a{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#FFFDF8;border:1px solid rgba(20,18,16,.3);
+    border-radius:2px;padding:8px 11px;font-size:9.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+  }
+  .change-note-links a:active{border-color:var(--gold);background:#F7F0E2}
+  .change-note-links a i{font-style:normal;color:var(--gold)}
+  .fine-change{margin-top:11px}
+  .fine-change a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
   .done-list{margin:16px 0 0;border-top:1px solid var(--line-soft)}
   .done-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
   .done-row dt{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
@@ -449,6 +465,7 @@
         </div>
         <p class="pay-note" data-ko="결제는 매장에서 하시면 됩니다 — 사전 결제 없음." data-ja="お支払いはサロンで（事前決済なし）。" data-es="Pago en el salón — sin pago previo." data-fr="Paiement au salon — sans acompte.">Payment at the salon — no prepayment needed.</p>
         <p class="fine" data-ko="오늘 예약을 원하시면 여기에 요청을 남기고 <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a>로 메시지를 주시면 빠르게 답해 드립니다." data-ja="本日のご予約は、ここにご希望を残して <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> へメッセージをお送りください。" data-es="¿Reserva para hoy? Deja tu solicitud aquí y escribe a <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> para una respuesta rápida." data-fr="Réservation pour aujourd'hui ? Laissez votre demande ici et écrivez à <a href=&quot;https://ig.me/m/re.label.hair_eunju&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;text-decoration:underline;text-underline-offset:3px&quot;>@re.label.hair_eunju</a> pour une réponse rapide.">Booking for today? Leave your request here and message <a href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">@re.label.hair_eunju</a> for a quick answer.</p>
+        <p class="fine fine-change" data-en="Need to change or cancel after booking? Please message us on Instagram DM (<a href=&quot;https://ig.me/m/re.label.hair_eunju&quot;>@re.label.hair_eunju</a>) or WhatsApp (<a href=&quot;https://wa.me/821051131405&quot;>+82 10-5113-1405</a>) — we'll adjust your spot right away." data-ko="예약 후 변경이나 취소가 필요하시면 인스타그램 DM(<a href=&quot;https://ig.me/m/re.label.hair_eunju&quot;>@re.label.hair_eunju</a>) 또는 WhatsApp(<a href=&quot;https://wa.me/821051131405&quot;>+82 10-5113-1405</a>)으로 꼭 연락 주세요. 바로 조정해 드립니다." data-ja="ご予約後に変更・キャンセルが必要な場合は、Instagram DM（<a href=&quot;https://ig.me/m/re.label.hair_eunju&quot;>@re.label.hair_eunju</a>）または WhatsApp（<a href=&quot;https://wa.me/821051131405&quot;>+82 10-5113-1405</a>）まで必ずご連絡ください。すぐに調整いたします。" data-es="¿Necesitarás cambiar o cancelar? Escríbenos por Instagram DM (<a href=&quot;https://ig.me/m/re.label.hair_eunju&quot;>@re.label.hair_eunju</a>) o WhatsApp (<a href=&quot;https://wa.me/821051131405&quot;>+82 10-5113-1405</a>) y lo ajustamos al momento." data-fr="Un changement ou une annulation après réservation ? Écrivez-nous sur Instagram DM (<a href=&quot;https://ig.me/m/re.label.hair_eunju&quot;>@re.label.hair_eunju</a>) ou WhatsApp (<a href=&quot;https://wa.me/821051131405&quot;>+82 10-5113-1405</a>) : nous ajustons tout de suite.">Need to change or cancel after booking? Please message us on Instagram DM (<a href="https://ig.me/m/re.label.hair_eunju">@re.label.hair_eunju</a>) or WhatsApp (<a href="https://wa.me/821051131405">+82 10-5113-1405</a>) — we'll adjust your spot right away.</p>
         <div class="toast" id="toast" role="status"></div>
       </section>
     </form>
@@ -456,7 +473,15 @@
     <section class="done" id="bookingDone" hidden aria-live="polite">
       <p class="done-mark" data-ko="예약 접수 완료" data-ja="予約を受け付けました" data-es="Reserva recibida" data-fr="Réservation reçue">Reservation received</p>
       <h2 class="done-title" data-ko="예약이 확정되었습니다!" data-ja="ご予約が確定しました！" data-es="¡Tu reserva está confirmada!" data-fr="Votre réservation est confirmée !">Your reservation is confirmed!</h2>
-      <p class="done-sub" data-ko="예약 내용이 은주에게 바로 전달되었습니다. 시간 변경이 필요하면 살롱으로 전화하시거나 인스타그램으로 메시지를 주세요." data-ja="ご予約内容はすぐにウンジュに届きました。時間の変更はサロンへお電話いただくか、Instagramでメッセージをお送りください。" data-es="Tu reserva ha llegado directamente a Eunju. Si necesitas cambiar la hora, llama al salón o escríbele por Instagram." data-fr="Votre réservation est arrivée directement à Eunju. Pour changer l'heure, appelez le salon ou envoyez-lui un message sur Instagram.">Your booking has gone straight to Eunju. If you need to change the time, call the salon or message her on Instagram.</p>
+      <p class="done-sub" data-en="Your booking has gone straight to Eunju." data-ko="예약 내용이 은주 원장님께 바로 전달되었습니다." data-ja="ご予約内容はすぐにウンジュに届きました。" data-es="Tu reserva ha llegado directamente a Eunju." data-fr="Votre réservation est arrivée directement à Eunju.">Your booking has gone straight to Eunju.</p>
+      <div class="change-note">
+        <p class="change-note-kicker" data-en="Change or cancel" data-ko="예약 변경 · 취소" data-ja="予約の変更・キャンセル" data-es="Cambiar o cancelar" data-fr="Modifier ou annuler">Change or cancel</p>
+        <p data-en="Need to change or cancel your booking? Please message us on Instagram DM (<b>@re.label.hair_eunju</b>) or WhatsApp (<b>+82 10-5113-1405</b>) so we can adjust your spot right away." data-ko="예약 변경이나 취소가 필요하시면 인스타그램 DM(<b>@re.label.hair_eunju</b>) 또는 WhatsApp(<b>+82 10-5113-1405</b>)으로 꼭 연락 주세요. 바로 자리를 조정해 드리겠습니다." data-ja="ご予約の変更・キャンセルは、Instagram DM（<b>@re.label.hair_eunju</b>）または WhatsApp（<b>+82 10-5113-1405</b>）までご連絡ください。すぐに調整いたします。" data-es="¿Necesitas cambiar o cancelar tu reserva? Escríbenos por Instagram DM (<b>@re.label.hair_eunju</b>) o WhatsApp (<b>+82 10-5113-1405</b>) y ajustamos tu cita al momento." data-fr="Besoin de modifier ou d'annuler votre réservation ? Écrivez-nous sur Instagram DM (<b>@re.label.hair_eunju</b>) ou WhatsApp (<b>+82 10-5113-1405</b>) : nous ajustons votre créneau tout de suite.">Need to change or cancel your booking? Please message us on Instagram DM (<b>@re.label.hair_eunju</b>) or WhatsApp (<b>+82 10-5113-1405</b>) so we can adjust your spot right away.</p>
+        <div class="change-note-links">
+          <a href="https://ig.me/m/re.label.hair_eunju" target="_blank" rel="noopener">Instagram DM <i aria-hidden="true">↗</i></a>
+          <a href="https://wa.me/821051131405" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
       <div class="done-visit">
         <p class="done-visit-kicker" data-ko="예약하신 매장" data-ja="ご予約の店舗" data-es="Tu salón" data-fr="Votre salon">Your salon</p>
         <p class="done-visit-name" data-ko="박준뷰티랩<br><em>명동2호점</em>" data-ja="パクジュンビューティーラボ<br><em>明洞2号店</em>" data-es="Parkjun Beauty Lab<br><em>2.ª sucursal de Myeongdong</em>" data-fr="Parkjun Beauty Lab<br><em>2e salon de Myeongdong</em>">Parkjun Beauty Lab<br><em>Myeongdong 2nd Branch</em></p>
