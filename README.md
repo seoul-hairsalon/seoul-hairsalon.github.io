@@ -10,7 +10,7 @@ English one-page site for stylist **Eunju**, a Seoul hair salon in Myeongdong (R
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole site — hero, stylist, Korean head spa, reels, official price list, booking form, map & directions, FAQ. |
-| `in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (canonical + OG URL differ). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
+| `in-myeongdong/index.html` | Generated copy of the same page at the keyword URL (relative asset paths one folder up; canonical, og:url and JSON-LD still point to `https://seoul-hair.com/` so it is not indexed as a duplicate). Rebuild with `python3 tools/build-landing.py` after editing `index.html`. |
 | `images/directions-map.jpg` | Walk-in directions graphic (Exit 6 → Nature Republic → LIFEWORK COFFEE → 6F above EDIYA COFFEE). |
 | `videos/perm-before-after.mp4` | Wave-perm before & after reel (the perm band on the page). |
 | `videos/balayage-featured.mp4` | Balayage film on the featured balayage band (just under the perm band). |
